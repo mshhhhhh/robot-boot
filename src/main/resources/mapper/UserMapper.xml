@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="work.qimi.youlai.system.mapper.UserMapper">
+<mapper namespace="work.qimi.robot.system.mapper.UserMapper">
 
 
     <!-- 用户认证信息映射 -->
-    <resultMap id="UserAuthMap" type="work.qimi.youlai.shared.auth.model.UserAuthInfo">
+    <resultMap id="UserAuthMap" type="work.qimi.robot.shared.auth.model.UserAuthInfo">
         <id property="userId" column="userId" jdbcType="BIGINT"/>
         <result property="username" column="username" jdbcType="VARCHAR"/>
         <result property="password" column="password" jdbcType="VARCHAR"/>

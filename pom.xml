@@ -6,8 +6,6 @@
     <groupId>work.qimi</groupId>
     <artifactId>robot-boot</artifactId>
     <version>1.0</version>
-    <name>youlai</name>
-    <description>youlai</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>

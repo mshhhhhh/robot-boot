@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="work.qimi.youlai.system.mapper.UserNoticeMapper">
+<mapper namespace="work.qimi.robot.system.mapper.UserNoticeMapper">
 
     <!-- 获取我的通知分页列表 -->
-    <select id="getMyNoticePage" resultType="work.qimi.youlai.system.model.vo.UserNoticePageVO">
+    <select id="getMyNoticePage" resultType="work.qimi.robot.system.model.vo.UserNoticePageVO">
         SELECT
             t2.id,
             t2.title,

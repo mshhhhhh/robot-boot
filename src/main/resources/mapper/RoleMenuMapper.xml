@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
-<mapper namespace="work.qimi.youlai.system.mapper.RoleMenuMapper">
+<mapper namespace="work.qimi.robot.system.mapper.RoleMenuMapper">
     <!-- 权限和拥有权限的角色的映射 -->
-    <resultMap id="PremRolesMap" type="work.qimi.youlai.system.model.bo.RolePermsBo">
+    <resultMap id="PremRolesMap" type="work.qimi.robot.system.model.bo.RolePermsBo">
         <result property="roleCode" column="role_code"/>
         <collection property="perms" ofType="string" javaType="java.util.Set">
             <result column="perm"/>
@@ -19,7 +19,7 @@
         INNER JOIN sys_role t2 ON t1.role_id = t2.id AND t2.is_deleted = 0 AND t2.`status` = 1
         INNER JOIN sys_menu t3 ON t1.menu_id = t3.id
         WHERE
-        type = '${@work.qimi.youlai.system.enums.MenuTypeEnum@BUTTON.getValue()}'
+        type = '${@work.qimi.robot.system.enums.MenuTypeEnum@BUTTON.getValue()}'
         <if test="roleCode!=null and roleCode.trim() neq ''">
             AND t2.`code` = #{roleCode}
         </if>

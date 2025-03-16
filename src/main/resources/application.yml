@@ -1,6 +1,6 @@
 spring:
   application:
-    name: my-youlai-boot
+    name: robot-boot
   profiles:
     active: dev
 
