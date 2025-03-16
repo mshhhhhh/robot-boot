@@ -21,8 +21,6 @@ import java.time.LocalDateTime;
 @Schema(name = "Team", description = "")
 public class Team implements Serializable {
 
-    private static final long serialVersionUID = -90542859351356338L;
-    
     @Schema(description = "${column.comment}")
     private Long id;
     

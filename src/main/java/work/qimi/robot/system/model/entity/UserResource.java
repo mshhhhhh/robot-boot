@@ -1,0 +1,47 @@
+package work.qimi.robot.system.model.entity;
+
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+/**
+ * (UserResource)实体类
+ *
+ * @author 木生火
+ * @since 2025-03-16 19:45:24
+ */
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Schema(name = "UserResource", description = "")
+public class UserResource implements Serializable {
+
+    @Schema(description = "${column.comment}")
+    private Long id;
+    
+    @Schema(description = "资源id")
+    private Long resourceId;
+    
+    @Schema(description = "用户id")
+    private Long userId;
+    
+    @Schema(description = "审批教师id")
+    private Long teacherId;
+    
+    @Schema(description = "借用时间")
+    private LocalDateTime borrowTime;
+    
+    @Schema(description = "是否归还")
+    private Integer isReturn;
+    
+    @Schema(description = "借用数量")
+    private Integer borrowNum;
+    
+
+}
+
