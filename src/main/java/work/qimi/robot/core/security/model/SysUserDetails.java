@@ -44,7 +44,7 @@ public class SysUserDetails implements UserDetails {
     /**
      * 部门ID
      */
-    private Long deptId;
+//    private Long deptId;
 
     /**
      * 数据权限范围
@@ -66,7 +66,7 @@ public class SysUserDetails implements UserDetails {
         this.username = user.getUsername();
         this.password = user.getPassword();
         this.enabled = ObjectUtil.equal(user.getStatus(), 1);
-        this.deptId = user.getDeptId();
+//        this.deptId = user.getDeptId();
         this.dataScope = user.getDataScope();
 
         // 初始化角色权限集合

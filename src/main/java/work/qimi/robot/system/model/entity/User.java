@@ -33,7 +33,7 @@ public class User extends BaseEntity {
     /**
      * 部门ID
      */
-    private Long deptId;
+//    private Long deptId;
 
     /**
      * 用户头像

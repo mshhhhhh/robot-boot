@@ -66,9 +66,9 @@ public class SecurityUtils {
      *
      * @return Long
      */
-    public static Long getDeptId() {
-        return getUser().map(SysUserDetails::getDeptId).orElse(null);
-    }
+//    public static Long getDeptId() {
+//        return getUser().map(SysUserDetails::getDeptId).orElse(null);
+//    }
 
     /**
      * 获取数据权限范围

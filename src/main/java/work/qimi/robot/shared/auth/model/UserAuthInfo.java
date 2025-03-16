@@ -29,7 +29,7 @@ public class UserAuthInfo {
     /**
      * 部门ID
      */
-    private Long deptId;
+//    private Long deptId;
 
     /**
      * 用户密码
