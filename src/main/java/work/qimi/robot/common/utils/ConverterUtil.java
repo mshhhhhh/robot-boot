@@ -2,15 +2,18 @@ package work.qimi.robot.common.utils;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.core.security.service.PermissionService;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 
-
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @author 木生火
@@ -38,6 +41,49 @@ public class ConverterUtil {
         }
 
         return userInfoVO;
+    }
+
+
+    /**
+     * 单个对象转成VO
+     *
+     * @param source      源对象
+     * @param targetClass 目标对象
+     * @param <T>
+     * @param <X>
+     * @return
+     */
+    public static <T, X> X convert(T source, Class<X> targetClass) {
+        if (source == null) {
+            return null;
+        }
+        try {
+            X target = targetClass.getDeclaredConstructor().newInstance();
+            BeanUtil.copyProperties(source, target);
+            return target;
+        } catch (Exception e) {
+            throw new BusinessException("对象转换失败", e);
+        }
+    }
+
+    /**
+     * 列表转换
+     */
+    public static <T, X> List<X> convertList(List<T> sourceList, Class<X> targetClass) {
+        if (sourceList == null) {
+            return null;
+        }
+        return sourceList.stream()
+                .map(source -> convert(source, targetClass))
+                .collect(Collectors.toList());
+    }
+
+    public static <T, X> Page<X> convertPage(Page<T> sourcePage, Class<X> targetClass) {
+        Page<X> page = new Page<>();
+        BeanUtil.copyProperties(sourcePage, page);
+        List<X> xList = convertList(page.getRecords(), targetClass);
+
+        return page.setRecords(xList);
     }
 
 

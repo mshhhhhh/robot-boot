@@ -5,8 +5,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import work.qimi.robot.common.base.BaseEntity;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
@@ -19,11 +19,8 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "Resource", description = "")
-public class Resource implements Serializable {
+public class Resource extends BaseEntity {
 
-    @Schema(description = "${column.comment}")
-    private Long id;
-    
     @Schema(description = "设备名称")
     private String name;
     
@@ -42,15 +39,9 @@ public class Resource implements Serializable {
     @Schema(description = "创建人ID")
     private Long createBy;
     
-    @Schema(description = "创建时间")
-    private LocalDateTime createTime;
-    
     @Schema(description = "更新人ID")
     private Long updateBy;
-    
-    @Schema(description = "更新时间")
-    private LocalDateTime updateTime;
-    
+
     @Schema(description = "是否删除（0: 未删除, 1: 已删除）")
     private Integer isDeleted;
     

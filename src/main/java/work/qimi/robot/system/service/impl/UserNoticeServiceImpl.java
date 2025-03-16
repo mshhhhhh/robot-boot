@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.system.mapper.UserNoticeMapper;
-import work.qimi.robot.system.model.dto.NoticePageQuery;
+import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.UserNotice;
 import work.qimi.robot.system.model.vo.NoticePageVO;
 import work.qimi.robot.system.model.vo.UserNoticePageVO;

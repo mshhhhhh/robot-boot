@@ -1,9 +1,15 @@
 package work.qimi.robot.system.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import work.qimi.robot.common.result.PageResult;
+import work.qimi.robot.system.model.query.TeamPageQuery;
+import work.qimi.robot.system.model.vo.TeamPageVo;
 import work.qimi.robot.system.service.TeamService;
 
 /**
@@ -13,12 +19,20 @@ import work.qimi.robot.system.service.TeamService;
  * @since 2025-03-16 19:45:28
  */
 @RestController
-@RequestMapping("/api/team")
+@RequestMapping("/api/v1/team")
 @Tag(name = "Team", description = "xx")
 public class TeamController {
 
     @Resource
     private TeamService teamService;
+
+    @Operation(summary = "所有团队列表")
+    @GetMapping("/list")
+    public PageResult<TeamPageVo> getAllTeamPage(TeamPageQuery teamPageQuery) {
+        IPage<TeamPageVo> result = teamService.getAllTeamPage(teamPageQuery);
+        return PageResult.success(result);
+
+    }
 
 }
 

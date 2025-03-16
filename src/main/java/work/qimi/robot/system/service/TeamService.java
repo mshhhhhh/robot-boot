@@ -1,7 +1,10 @@
 package work.qimi.robot.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Team;
+import work.qimi.robot.system.model.query.TeamPageQuery;
+import work.qimi.robot.system.model.vo.TeamPageVo;
 
 /**
  * @author 木生火
@@ -9,4 +12,5 @@ import work.qimi.robot.system.model.entity.Team;
  */
 public interface TeamService extends IService<Team> {
 
+    IPage<TeamPageVo> getAllTeamPage(TeamPageQuery teamPageQuery);
 }

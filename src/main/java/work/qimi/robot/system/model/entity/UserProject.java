@@ -5,8 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.io.Serializable;
+import work.qimi.robot.common.base.BaseEntity;
 
 /**
  * (UserProject)实体类
@@ -18,10 +17,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "UserProject", description = "")
-public class UserProject implements Serializable {
-
-    @Schema(description = "${column.comment}")
-    private Long id;
+public class UserProject extends BaseEntity {
     
     @Schema(description = "学生id")
     private Long userId;

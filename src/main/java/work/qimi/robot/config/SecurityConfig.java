@@ -22,14 +22,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import work.qimi.robot.core.security.util.JwtTokenUtil;
-import work.qimi.robot.core.security.exception.MyAccessDeniedHandler;
-import work.qimi.robot.core.security.exception.MyAuthenticationEntryPoint;
-import work.qimi.robot.core.security.filter.CaptchaValidationFilter;
-//import work.qimi.youlai.core.security.filter.JwtAuthenticationFilter;
 import work.qimi.robot.config.property.SecurityProperties;
+import work.qimi.robot.core.security.filter.CaptchaValidationFilter;
 import work.qimi.robot.core.security.filter.JwtAuthenticationFilter;
 import work.qimi.robot.core.security.service.SysUserDetailsService;
+import work.qimi.robot.core.security.util.JwtTokenUtil;
 
 /**
  * @author 木生火
@@ -76,20 +73,23 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .authorizeHttpRequests(requestMatcherRegistry -> {
-                            // 忽略认证的 URI 地址
-                            String[] ignoreUrls = securityProperties.getIgnoreUrls();
-                            if (ArrayUtil.isNotEmpty(ignoreUrls)) {
-                                requestMatcherRegistry.requestMatchers(ignoreUrls).permitAll();
-                            }
-                            // 其他请求都需要认证
-                            requestMatcherRegistry.anyRequest().authenticated();
-                        }
+                .authorizeHttpRequests(auth -> auth
+                        .anyRequest().permitAll() // 放行所有请求
                 )
-                .exceptionHandling(configurer -> configurer
-                        .authenticationEntryPoint(new MyAuthenticationEntryPoint()) // 未认证异常处理器
-                        .accessDeniedHandler(new MyAccessDeniedHandler()) // 无权限访问异常处理器
-                )
+//                .authorizeHttpRequests(requestMatcherRegistry -> {
+//                            // 忽略认证的 URI 地址
+//                            String[] ignoreUrls = securityProperties.getIgnoreUrls();
+//                            if (ArrayUtil.isNotEmpty(ignoreUrls)) {
+//                                requestMatcherRegistry.requestMatchers(ignoreUrls).permitAll();
+//                            }
+//                            // 其他请求都需要认证
+//                            requestMatcherRegistry.anyRequest().authenticated();
+//                        }
+//                )
+//                .exceptionHandling(configurer -> configurer
+//                        .authenticationEntryPoint(new MyAuthenticationEntryPoint()) // 未认证异常处理器
+//                        .accessDeniedHandler(new MyAccessDeniedHandler()) // 无权限访问异常处理器
+//                )
 
                 // 禁用默认的 Spring Security 特性（默认HTTP session 有状态），适用于前后端分离架构
                 .sessionManagement(configurer ->

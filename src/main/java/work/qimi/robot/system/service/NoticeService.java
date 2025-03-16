@@ -2,7 +2,7 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
-import work.qimi.robot.system.model.dto.NoticePageQuery;
+import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.Notice;
 import work.qimi.robot.system.model.vo.UserNoticePageVO;
 

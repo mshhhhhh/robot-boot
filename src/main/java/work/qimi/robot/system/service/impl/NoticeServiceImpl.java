@@ -7,7 +7,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.NoticeMapper;
-import work.qimi.robot.system.model.dto.NoticePageQuery;
+import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVO;
 import work.qimi.robot.system.service.NoticeService;
 import work.qimi.robot.system.service.UserNoticeService;

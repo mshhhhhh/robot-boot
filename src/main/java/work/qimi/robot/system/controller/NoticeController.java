@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import work.qimi.robot.common.result.PageResult;
-import work.qimi.robot.system.model.dto.NoticePageQuery;
+import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVO;
 import work.qimi.robot.system.service.NoticeService;
 

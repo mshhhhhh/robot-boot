@@ -1,4 +1,4 @@
-package work.qimi.robot.system.model.dto;
+package work.qimi.robot.system.model.query;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -7,6 +7,9 @@ import work.qimi.robot.common.base.BasePageQuery;
 
 import java.util.List;
 
+/**
+ * @author 木生火
+ */
 @Data
 @EqualsAndHashCode(callSuper = false)
 @Schema(description ="通知公告查询对象")
