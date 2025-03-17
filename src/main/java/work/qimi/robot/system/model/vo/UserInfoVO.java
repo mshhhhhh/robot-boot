@@ -21,8 +21,8 @@ public class UserInfoVO {
     @Schema(description="用户名")
     private String username;
 
-    @Schema(description="用户昵称")
-    private String nickname;
+    @Schema(description="姓名")
+    private String name;
 
     @Schema(description="头像地址")
     private String avatar;

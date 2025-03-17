@@ -18,7 +18,7 @@
     <select id="getUserAuthInfo" resultMap="UserAuthMap">
         SELECT t1.id userId,
                t1.username,
-               t1.nickname,
+               t1.name,
                t1.PASSWORD,
                t1.STATUS,
                t3.CODE

@@ -8,7 +8,7 @@
             t2.id,
             t2.title,
             t2.type,
-            t3.nickname publisherName,
+            t3.name publisherName,
             t2.publish_time,
             t1.is_read,
             t2.level

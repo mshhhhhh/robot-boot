@@ -53,7 +53,7 @@ public class ConverterUtil {
      * @param <X>
      * @return
      */
-    public static <T, X> X convert(T source, Class<X> targetClass) {
+    public <T, X> X convert(T source, Class<X> targetClass) {
         if (source == null) {
             return null;
         }
@@ -69,7 +69,7 @@ public class ConverterUtil {
     /**
      * 列表转换
      */
-    public static <T, X> List<X> convertList(List<T> sourceList, Class<X> targetClass) {
+    public <T, X> List<X> convertList(List<T> sourceList, Class<X> targetClass) {
         if (sourceList == null) {
             return null;
         }
@@ -78,7 +78,7 @@ public class ConverterUtil {
                 .collect(Collectors.toList());
     }
 
-    public static <T, X> Page<X> convertPage(Page<T> sourcePage, Class<X> targetClass) {
+    public <T, X> Page<X> convertPage(Page<T> sourcePage, Class<X> targetClass) {
         Page<X> page = new Page<>();
         BeanUtil.copyProperties(sourcePage, page);
         List<X> xList = convertList(page.getRecords(), targetClass);

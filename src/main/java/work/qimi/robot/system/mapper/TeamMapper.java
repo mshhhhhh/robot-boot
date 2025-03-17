@@ -21,7 +21,7 @@ public interface TeamMapper extends BaseMapper<Team> {
             SELECT
                         t.name,
                         t.introduce,
-                        te.nickname AS teacher_name
+                        te.name AS teacher_name
                     FROM sys_team t
                     LEFT JOIN sys_user te ON t.user_id = te.id
             """)

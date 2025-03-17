@@ -1,13 +1,19 @@
 package work.qimi.robot.system.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
+import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
+import work.qimi.robot.system.model.vo.UserPageVO;
 import work.qimi.robot.system.service.UserService;
 
 
@@ -47,6 +53,14 @@ public class UserController {
     public Result<UserInfoVO> getCurrentUserInfo() {
         UserInfoVO userInfoVO = userService.getCurrentUserInfo();
         return Result.success(userInfoVO);
+    }
+
+    @Operation(summary = "获取用户分页信息")
+    @GetMapping("/list")
+//    @Log(value = "获取当前登录用户信息", module = LogModuleEnum.USER)
+    public PageResult<UserPageVO> getUserPageInfo(UserPageQuery query) {
+        IPage<UserPageVO> result = userService.getUserPageInfo(query);
+        return PageResult.success(result);
     }
 
 }

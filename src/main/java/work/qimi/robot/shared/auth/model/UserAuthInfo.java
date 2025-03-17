@@ -51,7 +51,7 @@ public class UserAuthInfo {
 
 
     /**
-     * 昵称
+     * 姓名
      */
-    private String nickname;
+    private String name;
 }

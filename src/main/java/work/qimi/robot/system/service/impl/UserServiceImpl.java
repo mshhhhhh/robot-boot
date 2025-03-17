@@ -1,17 +1,21 @@
 package work.qimi.robot.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
+import work.qimi.robot.system.model.vo.UserPageVO;
 import work.qimi.robot.system.service.UserService;
-import org.springframework.stereotype.Service;
 
 
 /**
@@ -26,6 +30,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private ConverterUtil converterUtil;
+
     /**
      * 根据用户名获取认证用户信息
      *
@@ -53,12 +58,29 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .select(
                         User::getId,
                         User::getUsername,
-                        User::getNickname,
+                        User::getName,
                         User::getAvatar
                 )
         );
 
         return converterUtil.toUserInfoVo(user);
+    }
+
+    /**
+     * 获取用户分页列表
+     *
+     * @param query 分页信息
+     * @return 用户信息
+     */
+    @Override
+    public IPage<UserPageVO> getUserPageInfo(UserPageQuery query) {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper
+                .eq(query.getUsername() != null, User::getUsername, query.getUsername())
+                .eq(query.getName() != null, User::getName, query.getName());
+
+        Page<User> page = this.page(new Page<>(query.getPageNum(), query.getPageSize()), wrapper);
+        return converterUtil.convertPage(page, UserPageVO.class);
     }
 
 }
