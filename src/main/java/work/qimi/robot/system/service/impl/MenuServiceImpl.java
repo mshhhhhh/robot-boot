@@ -2,9 +2,12 @@ package work.qimi.robot.system.service.impl;
 
 
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -12,17 +15,24 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.constants.SystemConstants;
+import work.qimi.robot.common.model.KeyValue;
+import work.qimi.robot.common.model.Option;
+import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.enums.MenuTypeEnum;
 import work.qimi.robot.system.enums.StatusEnum;
 import work.qimi.robot.system.mapper.MenuMapper;
 import work.qimi.robot.system.model.entity.Menu;
+import work.qimi.robot.system.model.form.MenuForm;
+import work.qimi.robot.system.model.query.MenuQuery;
+import work.qimi.robot.system.model.vo.MenuVO;
 import work.qimi.robot.system.model.vo.RouteVO;
 import work.qimi.robot.system.service.MenuService;
 import work.qimi.robot.system.service.RoleMenuService;
 import work.qimi.robot.system.service.RoleService;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * 菜单服务实现类
@@ -38,6 +48,9 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
 
     @Autowired
     private RoleService roleService;
+
+    @Autowired
+    private ConverterUtil converterUtil;
 
     /**
      * 获取菜单路由列表
@@ -61,6 +74,178 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
             menuList = this.baseMapper.getMenusByRoleCodes(roleCodes);
         }
         return buildRoutes(SystemConstants.ROOT_NODE_ID, menuList);
+    }
+
+    @Override
+    public List<MenuVO> listMenus(MenuQuery queryParams) {
+
+        List<Menu> menus = this.list(new LambdaQueryWrapper<Menu>()
+                .like(StrUtil.isNotBlank(queryParams.getKeywords()), Menu::getName, queryParams.getKeywords())
+                .orderByAsc(Menu::getSort)
+        );
+        // 获取所有菜单ID
+        Set<Long> menuIds = menus.stream()
+                .map(Menu::getId)
+                .collect(Collectors.toSet());
+
+        // 获取所有父级ID
+        Set<Long> parentIds = menus.stream()
+                .map(Menu::getParentId)
+                .collect(Collectors.toSet());
+
+        // 获取根节点ID（递归的起点），即父节点ID中不包含在部门ID中的节点，注意这里不能拿顶级菜单 O 作为根节点，因为菜单筛选的时候 O 会被过滤掉
+        List<Long> rootIds = parentIds.stream()
+                .filter(id -> !menuIds.contains(id))
+                .toList();
+
+        // 使用递归函数来构建菜单树
+        return rootIds.stream()
+                .flatMap(rootId -> buildMenuTree(rootId, menus).stream())
+                .collect(Collectors.toList());
+
+    }
+
+    @Override
+    public List<Option<Long>> listMenuOptions(boolean onlyParent) {
+        List<Menu> menuList = this.list(new LambdaQueryWrapper<Menu>()
+                .in(onlyParent, Menu::getType, MenuTypeEnum.CATALOG.getValue(), MenuTypeEnum.MENU.getValue())
+                .orderByAsc(Menu::getSort)
+        );
+        return buildMenuOptions(SystemConstants.ROOT_NODE_ID, menuList);
+    }
+
+    @Override
+    public boolean saveMenu(MenuForm menuForm) {
+
+        MenuTypeEnum menuType = menuForm.getType();
+
+        if (menuType == MenuTypeEnum.CATALOG) {  // 如果是目录
+            String path = menuForm.getRoutePath();
+            if (menuForm.getParentId() == 0 && !path.startsWith("/")) {
+                menuForm.setRoutePath("/" + path); // 一级目录需以 / 开头
+            }
+            menuForm.setComponent("Layout");
+        } else if (menuType == MenuTypeEnum.EXTLINK) {   // 如果是外链
+
+            menuForm.setComponent(null);
+        }
+        if (Objects.equals(menuForm.getParentId(), menuForm.getId())) {
+            throw new RuntimeException("父级菜单不能为当前菜单");
+        }
+        Menu entity = converterUtil.convert(menuForm, Menu.class);
+        String treePath = generateMenuTreePath(menuForm.getParentId());
+        entity.setTreePath(treePath);
+
+        List<KeyValue> params = menuForm.getParams();
+        // 路由参数 [{key:"id",value:"1"}，{key:"name",value:"张三"}] 转换为 [{"id":"1"},{"name":"张三"}]
+        if (CollectionUtil.isNotEmpty(params)) {
+            entity.setParams(JSONUtil.toJsonStr(params.stream()
+                    .collect(Collectors.toMap(KeyValue::getKey, KeyValue::getValue))));
+        } else {
+            entity.setParams(null);
+        }
+        // 新增类型为菜单时候 路由名称唯一
+        if (MenuTypeEnum.MENU.equals(menuType)) {
+            Assert.isFalse(this.exists(new LambdaQueryWrapper<Menu>()
+                    .eq(Menu::getRouteName, entity.getRouteName())
+                    .ne(menuForm.getId() != null, Menu::getId, menuForm.getId())
+            ), "路由名称已存在");
+        } else {
+            // 其他类型时 给路由名称赋值为空
+            entity.setRouteName(null);
+        }
+
+        boolean result = this.saveOrUpdate(entity);
+        if (result) {
+            // 编辑刷新角色权限缓存
+            if (menuForm.getId() != null) {
+                roleMenuService.refreshRolePermsCache();
+            }
+        }
+        // 修改菜单如果有子菜单，则更新子菜单的树路径
+        updateChildrenTreePath(entity.getId(), treePath);
+        return result;
+    }
+
+    /**
+     * 部门路径生成
+     *
+     * @param parentId 父ID
+     * @return 父节点路径以英文逗号(, )分割，eg: 1,2,3
+     */
+    private String generateMenuTreePath(Long parentId) {
+        if (SystemConstants.ROOT_NODE_ID.equals(parentId)) {
+            return String.valueOf(parentId);
+        } else {
+            Menu parent = this.getById(parentId);
+            return parent != null ? parent.getTreePath() + "," + parent.getId() : null;
+        }
+    }
+
+    /**
+     * 更新子菜单树路径
+     *
+     * @param id       当前菜单ID
+     * @param treePath 当前菜单树路径
+     */
+    private void updateChildrenTreePath(Long id, String treePath) {
+        List<Menu> children = this.list(new LambdaQueryWrapper<Menu>().eq(Menu::getParentId, id));
+        if (CollectionUtil.isNotEmpty(children)) {
+            // 子菜单的树路径等于父菜单的树路径加上父菜单ID
+            String childTreePath = treePath + "," + id;
+            this.update(new LambdaUpdateWrapper<Menu>()
+                    .eq(Menu::getParentId, id)
+                    .set(Menu::getTreePath, childTreePath)
+            );
+            for (Menu child : children) {
+                // 递归更新子菜单
+                updateChildrenTreePath(child.getId(), childTreePath);
+            }
+        }
+    }
+
+
+    /**
+     * 递归生成菜单下拉层级列表
+     *
+     * @param parentId 父级ID
+     * @param menuList 菜单列表
+     * @return 菜单下拉列表
+     */
+    private List<Option<Long>> buildMenuOptions(Long parentId, List<Menu> menuList) {
+        List<Option<Long>> menuOptions = new ArrayList<>();
+
+        for (Menu menu : menuList) {
+            if (menu.getParentId().equals(parentId)) {
+                Option<Long> option = new Option<>(menu.getId(), menu.getName());
+                List<Option<Long>> subMenuOptions = buildMenuOptions(menu.getId(), menuList);
+                if (!subMenuOptions.isEmpty()) {
+                    option.setChildren(subMenuOptions);
+                }
+                menuOptions.add(option);
+            }
+        }
+
+        return menuOptions;
+    }
+
+    /**
+     * 递归生成菜单列表
+     *
+     * @param parentId 父级ID
+     * @param menuList 菜单列表
+     * @return 菜单列表
+     */
+    private List<MenuVO> buildMenuTree(Long parentId, List<Menu> menuList) {
+        return CollectionUtil.emptyIfNull(menuList)
+                .stream()
+                .filter(menu -> menu.getParentId().equals(parentId))
+                .map(entity -> {
+                    MenuVO menuVO = converterUtil.convert(entity, MenuVO.class);
+                    List<MenuVO> children = buildMenuTree(entity.getId(), menuList);
+                    menuVO.setChildren(children);
+                    return menuVO;
+                }).toList();
     }
 
     /**

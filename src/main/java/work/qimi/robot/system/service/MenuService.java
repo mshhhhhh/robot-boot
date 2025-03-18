@@ -1,7 +1,11 @@
 package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Menu;
+import work.qimi.robot.system.model.form.MenuForm;
+import work.qimi.robot.system.model.query.MenuQuery;
+import work.qimi.robot.system.model.vo.MenuVO;
 import work.qimi.robot.system.model.vo.RouteVO;
 
 
@@ -20,4 +24,9 @@ public interface MenuService extends IService<Menu> {
      */
     List<RouteVO> getCurrentUserRoutes();
 
+    List<MenuVO> listMenus(MenuQuery queryParams);
+
+    List<Option<Long>> listMenuOptions(boolean onlyParent);
+
+    boolean saveMenu(MenuForm menuForm);
 }
