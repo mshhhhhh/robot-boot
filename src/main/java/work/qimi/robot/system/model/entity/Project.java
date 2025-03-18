@@ -25,7 +25,7 @@ public class Project  extends BaseEntity {
     private String name;
 
     @Schema(description = "项目介绍")
-    private String introduce;
+    private String introduction;
 
     @Schema(description = "项目状态")
     private String status;

@@ -20,7 +20,7 @@ public interface TeamMapper extends BaseMapper<Team> {
     @Select("""
             SELECT
                         t.name,
-                        t.introduce,
+                        t.introduction,
                         te.name AS teacher_name
                     FROM sys_team t
                     LEFT JOIN sys_user te ON t.user_id = te.id

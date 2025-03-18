@@ -16,7 +16,7 @@ public class TeamPageVo {
     private String name;
 
     @Schema(description = "团队介绍")
-    private String introduce;
+    private String introduction;
 
     @Schema(description = "带队教师")
     private String teacherName;

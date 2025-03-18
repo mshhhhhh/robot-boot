@@ -15,6 +15,7 @@ import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
+import work.qimi.robot.system.model.vo.UserProfileVO;
 import work.qimi.robot.system.service.UserService;
 
 
@@ -81,6 +82,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         Page<User> page = this.page(new Page<>(query.getPageNum(), query.getPageSize()), wrapper);
         return converterUtil.convertPage(page, UserPageVO.class);
+    }
+
+    @Override
+    public UserProfileVO getUserProfile(Long userId) {
+        User user = this.getById(userId);
+        return converterUtil.convert(user, UserProfileVO.class);
     }
 
 }

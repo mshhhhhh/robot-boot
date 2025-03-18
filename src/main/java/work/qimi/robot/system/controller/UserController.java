@@ -11,9 +11,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
+import work.qimi.robot.core.security.util.SecurityUtils;
+import work.qimi.robot.system.enums.LogModuleEnum;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
+import work.qimi.robot.system.model.vo.UserProfileVO;
 import work.qimi.robot.system.service.UserService;
 
 
@@ -61,6 +64,15 @@ public class UserController {
     public PageResult<UserPageVO> getUserPageInfo(UserPageQuery query) {
         IPage<UserPageVO> result = userService.getUserPageInfo(query);
         return PageResult.success(result);
+    }
+
+    @Operation(summary = "获取个人中心用户信息")
+    @GetMapping("/profile")
+//    @Log(value = "获取个人中心用户信息", module = LogModuleEnum.USER)
+    public Result<UserProfileVO> getUserProfile() {
+        Long userId = SecurityUtils.getUserId();
+        UserProfileVO userProfile = userService.getUserProfile(userId);
+        return Result.success(userProfile);
     }
 
 }

@@ -71,7 +71,18 @@ public class User extends BaseEntity {
     private Integer isDeleted;
 
     /**
-     * 微信 OpenID
+     * 学校
      */
-    private String openid;
+    private String institute;
+
+    /**
+     * 专业
+     */
+    private String major;
+
+    /**
+     * 班级
+     */
+    private String grade;
+
 }

@@ -7,6 +7,7 @@ import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
+import work.qimi.robot.system.model.vo.UserProfileVO;
 
 /**
  * 用户信息表(User)表服务接口
@@ -23,4 +24,5 @@ public interface UserService extends IService<User> {
 
     IPage<UserPageVO> getUserPageInfo(UserPageQuery query);
 
+    UserProfileVO getUserProfile(Long userId);
 }

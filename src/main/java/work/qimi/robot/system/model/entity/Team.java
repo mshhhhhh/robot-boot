@@ -26,7 +26,7 @@ public class Team extends BaseEntity {
     private String name;
     
     @Schema(description = "团队介绍")
-    private String introduce;
+    private String introduction;
 
     @Schema(description = "逻辑删除(0: 未删除, 1: 已删除)")
     private Integer isDeleted;
