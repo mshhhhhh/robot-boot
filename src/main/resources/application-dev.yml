@@ -122,6 +122,33 @@ logging:
     root: INFO
 
 
+# springdoc配置： https://springdoc.org/properties.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: '系统管理'
+      paths-to-match: "/**"
+      packages-to-scan:
+        - work.qimi.robot.system.controller
+        - work.qimi.robot.shared.auth.controller
+#        - work.qimi.robot.shared.file.controller
+#        - work.qimi.robot.shared.codegen.controller
+  default-flat-param-object: true
+
+# knife4j 接口文档配置
+knife4j:
+  # 是否开启 Knife4j 增强功能
+  enable: true  # 设置为 true 表示开启增强功能
+  # 生产环境配置
+  production: false  # 设置为 true 表示在生产环境中不显示文档，为 false 表示显示文档（通常在开发环境中使用）
+  setting:
+    language: zh_cn
+
 #xxl:
 #  job:
 #    admin:
