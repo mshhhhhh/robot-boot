@@ -84,6 +84,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return converterUtil.convertPage(page, UserPageVO.class);
     }
 
+    /**
+     * 个人信息
+     * @param userId 用户id
+     * @return 个人信息
+     */
     @Override
     public UserProfileVO getUserProfile(Long userId) {
         User user = this.getById(userId);

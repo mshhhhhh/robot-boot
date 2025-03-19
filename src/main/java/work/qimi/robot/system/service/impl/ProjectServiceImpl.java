@@ -9,9 +9,16 @@ import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.Project;
+import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.service.ProjectService;
+import work.qimi.robot.system.service.UserService;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * (Project)表服务实现类
@@ -23,16 +30,15 @@ import work.qimi.robot.system.service.ProjectService;
 public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> implements ProjectService {
     @Autowired
     private ConverterUtil converterUtil;
+    @Autowired
+    private UserService userService;
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
         Page<Project> projectPage = new Page<>(query.getPageNum(), query.getPageSize());
-        LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
-        wrapper
-                .like(query.getName() != null, Project::getName, query.getName())
-                .eq(query.getTeacherId() != null, Project::getUserId, query.getTeacherId());
-        Page<Project> page = this.page(projectPage, wrapper);
-        return converterUtil.convertPage(page, ProjectPageVo.class);
+
+//        return this.getBaseMapper().getProjectPageList(projectPage, query);
+        return null;
     }
 }
 

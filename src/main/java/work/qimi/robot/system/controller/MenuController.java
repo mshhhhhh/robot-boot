@@ -65,4 +65,43 @@ public class MenuController {
         boolean result = menuService.saveMenu(menuForm);
         return Result.judge(result);
     }
+
+    @Operation(summary = "菜单表单数据")
+    @GetMapping("/{id}/form")
+    public Result<MenuForm> getMenuForm(@Parameter(description = "菜单ID") @PathVariable Long id) {
+        MenuForm menu = menuService.getMenuForm(id);
+        return Result.success(menu);
+    }
+
+    @Operation(summary = "修改菜单")
+    @PutMapping(value = "/{id}")
+    @PreAuthorize("@ss.hasPerm('sys:menu:edit')")
+    public Result<?> updateMenu(
+            @RequestBody MenuForm menuForm
+    ) {
+        boolean result = menuService.saveMenu(menuForm);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "删除菜单")
+    @DeleteMapping("/{id}")
+    @PreAuthorize("@ss.hasPerm('sys:menu:delete')")
+    public Result<?> deleteMenu(
+            @Parameter(description = "菜单ID，多个以英文(,)分割") @PathVariable("id") Long id
+    ) {
+        boolean result = menuService.deleteMenu(id);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "修改菜单显示状态")
+    @PatchMapping("/{menuId}")
+    public Result<?> updateMenuVisible(
+            @Parameter(description = "菜单ID") @PathVariable Long menuId,
+            @Parameter(description = "显示状态(1:显示;0:隐藏)") Integer visible
+
+    ) {
+        boolean result = menuService.updateMenuVisible(menuId, visible);
+        return Result.judge(result);
+    }
+
 }

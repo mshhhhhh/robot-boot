@@ -31,7 +31,6 @@ public class ProjectController {
 
     @Operation(summary = "项目列表")
     @GetMapping("/list")
-    // 如果这里跳过了认证，则不能鉴权
     public PageResult<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
         IPage<ProjectPageVo> page = projectService.getProjectPageList(query);
         return PageResult.success(page);

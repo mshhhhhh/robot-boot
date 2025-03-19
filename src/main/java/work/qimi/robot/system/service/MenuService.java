@@ -29,4 +29,10 @@ public interface MenuService extends IService<Menu> {
     List<Option<Long>> listMenuOptions(boolean onlyParent);
 
     boolean saveMenu(MenuForm menuForm);
+
+    MenuForm getMenuForm(Long id);
+
+    boolean deleteMenu(Long id);
+
+    boolean updateMenuVisible(Long menuId, Integer visible);
 }

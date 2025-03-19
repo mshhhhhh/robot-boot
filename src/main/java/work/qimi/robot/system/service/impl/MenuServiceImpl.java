@@ -13,6 +13,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.constants.SystemConstants;
 import work.qimi.robot.common.model.KeyValue;
@@ -76,6 +77,12 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return buildRoutes(SystemConstants.ROOT_NODE_ID, menuList);
     }
 
+
+    /**
+     * 菜单列表
+     *
+     * @param queryParams {@link MenuQuery}
+     */
     @Override
     public List<MenuVO> listMenus(MenuQuery queryParams) {
 
@@ -105,6 +112,11 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
 
     }
 
+    /**
+     * 菜单下拉数据
+     *
+     * @param onlyParent 是否只查询父级菜单 如果为true，排除按钮
+     */
     @Override
     public List<Option<Long>> listMenuOptions(boolean onlyParent) {
         List<Menu> menuList = this.list(new LambdaQueryWrapper<Menu>()
@@ -114,6 +126,10 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return buildMenuOptions(SystemConstants.ROOT_NODE_ID, menuList);
     }
 
+    /**
+     * 新增/修改菜单
+     */
+    @CacheEvict(cacheNames = "menu", key = "'routes'")
     @Override
     public boolean saveMenu(MenuForm menuForm) {
 
@@ -165,6 +181,80 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         // 修改菜单如果有子菜单，则更新子菜单的树路径
         updateChildrenTreePath(entity.getId(), treePath);
         return result;
+    }
+
+    /**
+     * 获取菜单表单数据
+     *
+     * @param id 菜单ID
+     * @return 菜单表单数据
+     */
+    @Override
+    public MenuForm getMenuForm(Long id) {
+        Menu entity = this.getById(id);
+        Assert.isTrue(entity != null, "菜单不存在");
+        MenuForm formData = converterUtil.convert(entity, MenuForm.class);
+        // 路由参数字符串 {"id":"1","name":"张三"} 转换为 [{key:"id", value:"1"}, {key:"name", value:"张三"}]
+        String params = entity.getParams();
+        if (StrUtil.isNotBlank(params)) {
+            ObjectMapper objectMapper = new ObjectMapper();
+            try {
+                // 解析 JSON 字符串为 Map<String, String>
+                Map<String, String> paramMap = objectMapper.readValue(params, new TypeReference<>() {
+                });
+
+                // 转换为 List<KeyValue> 格式 [{key:"id", value:"1"}, {key:"name", value:"张三"}]
+                List<KeyValue> transformedList = paramMap.entrySet().stream()
+                        .map(entry -> new KeyValue(entry.getKey(), entry.getValue()))
+                        .toList();
+
+                // 将转换后的列表存入 MenuForm
+                formData.setParams(transformedList);
+            } catch (Exception e) {
+                throw new RuntimeException("解析参数失败", e);
+            }
+        }
+
+
+        return formData;
+    }
+
+    /**
+     * 删除菜单
+     *
+     * @param id 菜单ID
+     * @return 是否删除成功
+     */
+    @CacheEvict(cacheNames = "menu", key = "'routes'")
+    @Override
+    public boolean deleteMenu(Long id) {
+        boolean result = this.remove(new LambdaQueryWrapper<Menu>()
+                .eq(Menu::getId, id)
+                .or()
+                .apply("CONCAT (',',tree_path,',') LIKE CONCAT('%,',{0},',%')", id));
+
+
+        // 刷新角色权限缓存
+        if (result) {
+            roleMenuService.refreshRolePermsCache();
+        }
+        return result;
+    }
+
+    /**
+     * 修改菜单显示状态
+     *
+     * @param menuId  菜单ID
+     * @param visible 是否显示(1->显示；2->隐藏)
+     * @return 是否修改成功
+     */
+    @CacheEvict(cacheNames = "menu", key = "'routes'")
+    @Override
+    public boolean updateMenuVisible(Long menuId, Integer visible) {
+        return this.update(new LambdaUpdateWrapper<Menu>()
+                .eq(Menu::getId, menuId)
+                .set(Menu::getVisible, visible)
+        );
     }
 
     /**

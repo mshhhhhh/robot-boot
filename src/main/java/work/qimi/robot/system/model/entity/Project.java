@@ -17,7 +17,7 @@ import work.qimi.robot.common.base.BaseEntity;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "Project", description = "")
-public class Project  extends BaseEntity {
+public class Project extends BaseEntity {
     @Schema(description = "教师id")
     private Long userId;
 
@@ -32,6 +32,9 @@ public class Project  extends BaseEntity {
 
     @Schema(description = "项目进度")
     private String progress;
+
+    @Schema(description = "项目人数")
+    private String num;
 
     @Schema(description = "逻辑删除标识(0-未删除 1-已删除)")
     private Integer isDeleted;

@@ -18,4 +18,7 @@ public class UserPageQuery extends BasePageQuery {
 
     @Schema(description = "姓名")
     private String name;
+
+    @Schema(description = "老师/学生  0/1???????????")
+    private Integer flag;
 }
