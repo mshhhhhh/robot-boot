@@ -57,4 +57,15 @@ public class RoleMenuServiceImpl extends ServiceImpl<RoleMenuMapper, RoleMenu> i
         }
     }
 
+    /**
+     * 获取角色拥有的菜单ID集合
+     *
+     * @param roleId 角色ID
+     * @return 菜单ID集合
+     */
+    @Override
+    public List<Long> listMenuIdsByRoleId(Long roleId) {
+        return this.baseMapper.listMenuIdsByRoleId(roleId);
+    }
+
 }

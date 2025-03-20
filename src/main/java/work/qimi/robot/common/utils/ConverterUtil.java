@@ -3,14 +3,20 @@ package work.qimi.robot.common.utils;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import work.qimi.robot.common.exception.BusinessException;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.core.security.service.PermissionService;
 import work.qimi.robot.core.security.util.SecurityUtils;
+import work.qimi.robot.system.model.entity.Role;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -78,6 +84,9 @@ public class ConverterUtil {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * 分页对象转换
+     */
     public <T, X> Page<X> convertPage(Page<T> sourcePage, Class<X> targetClass) {
         Page<X> page = new Page<>();
         BeanUtil.copyProperties(sourcePage, page);
@@ -86,32 +95,29 @@ public class ConverterUtil {
         return page.setRecords(xList);
     }
 
+    /**
+     * 列表转成选项
+     * id对应name
+     */
+    public <T> List<Option<Long>> toOptions(List<T> sourceList) {
+        List<Option<Long>> list = new ArrayList<>(sourceList.size());
 
-//    public List<TaskFrontVo> taskListToVo(List<TTask> taskList) {
-//        //用户id对应名
-//        List<String> userIds = taskList.stream().map(TTask::getUserId).toList();
-//        Map<String, String> userMap = tUserService
-//                .listByIds(userIds)
-//                .stream()
-//                .collect(Collectors.toMap(TUser::getId, TUser::getName));
-//
-//        //地点id对应地点
-//        List<String> placeIds = taskList.stream()
-//                .flatMap(task -> Stream.of(task.getPlaceStart(), task.getPlaceEnd()))
-//                .distinct()
-//                .toList();
-//        List<TPlace> tPlaces = tPlaceService.listByIds(placeIds);
-//        List<PlaceVo> placeVos = this.placeListToVo(tPlaces);
-//        Map<String, PlaceVo> placeMap = placeVos.stream().collect(Collectors.toMap(PlaceVo::getId, item -> item));
-//
-//        return taskList.stream().map(item -> {
-//            TaskFrontVo taskFrontVo = new TaskFrontVo();
-//            BeanUtil.copyProperties(item, taskFrontVo);
-//            taskFrontVo.setUsername(userMap.get(item.getUserId()));
-//            taskFrontVo.setTPlaceStart(placeMap.get(item.getPlaceStart()));
-//            taskFrontVo.setTPlaceEnd(placeMap.get(item.getPlaceEnd()));
-//            return taskFrontVo;
-//        }).toList();
-//    }
+        for (T item : sourceList) {
+            try {
+                Method getIdMethod = item.getClass().getMethod("getId");
+                Method getNameMethod = item.getClass().getMethod("getName");
+
+                Long id = (Long) getIdMethod.invoke(item);
+                String name = (String) getNameMethod.invoke(item);
+                list.add(new Option<>(id, name));
+            } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
+                // todo这里抛出异常需要改
+                throw new RuntimeException(e);
+            }
+
+        }
+        return list;
+    }
+
 
 }
