@@ -2,8 +2,10 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.validation.Valid;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
@@ -25,4 +27,12 @@ public interface UserService extends IService<User> {
     IPage<UserPageVO> getUserPageInfo(UserPageQuery query);
 
     UserProfileVO getUserProfile(Long userId);
+
+    UserForm getUserFormData(Long userId);
+
+    boolean saveUser(@Valid UserForm userForm);
+
+    boolean updateUser(Long userId, @Valid UserForm userForm);
+
+    boolean deleteUsers(String ids);
 }

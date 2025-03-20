@@ -26,10 +26,6 @@ public class UserAuthInfo {
      */
     private Integer status;
 
-    /**
-     * 部门ID
-     */
-//    private Long deptId;
 
     /**
      * 用户密码

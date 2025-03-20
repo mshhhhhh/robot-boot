@@ -17,7 +17,6 @@ public enum LogModuleEnum {
     EXCEPTION("异常"),
     LOGIN("登录"),
     USER("用户"),
-    DEPT("部门"),
     ROLE("角色"),
     MENU("菜单"),
     DICT("字典"),

@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
 @Schema(description ="用户分页视图对象")
 @Data
 public class UserPageVO {
+    @Schema(description="用户ID")
+    private Long id;
 
     @Schema(description="用户名")
     private String username;

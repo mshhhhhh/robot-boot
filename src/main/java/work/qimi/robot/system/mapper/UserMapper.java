@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import org.apache.ibatis.annotations.Mapper;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.UserForm;
 
 /**
  * 用户持久层
@@ -23,4 +24,11 @@ public interface UserMapper extends BaseMapper<User> {
     UserAuthInfo getUserAuthInfo(String username);
 
 
+    /**
+     * 获取用户表单详情
+     *
+     * @param userId 用户ID
+     * @return 用户表单详情
+     */
+    UserForm getUserFormData(Long userId);
 }

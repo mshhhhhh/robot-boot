@@ -1,18 +1,21 @@
 package work.qimi.robot.system.controller;
 
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.enums.LogModuleEnum;
+import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
@@ -59,7 +62,7 @@ public class UserController {
     }
 
     @Operation(summary = "获取用户分页信息")
-    @GetMapping("/list")
+    @GetMapping("/page")
 //    @Log(value = "获取当前登录用户信息", module = LogModuleEnum.USER)
     public PageResult<UserPageVO> getUserPageInfo(UserPageQuery query) {
         IPage<UserPageVO> result = userService.getUserPageInfo(query);
@@ -73,6 +76,65 @@ public class UserController {
         Long userId = SecurityUtils.getUserId();
         UserProfileVO userProfile = userService.getUserProfile(userId);
         return Result.success(userProfile);
+    }
+
+    @Operation(summary = "用户表单数据")
+    @GetMapping("/{userId}/form")
+//    @Log(value = "用户表单数据", module = LogModuleEnum.USER)
+    public Result<UserForm> getUserForm(
+            @Parameter(description = "用户ID") @PathVariable Long userId
+    ) {
+        UserForm formData = userService.getUserFormData(userId);
+        return Result.success(formData);
+    }
+
+    @Operation(summary = "新增用户")
+    @PostMapping
+    @PreAuthorize("@ss.hasPerm('sys:user:add')")
+//    @RepeatSubmit
+//    @Log(value = "新增用户", module = LogModuleEnum.USER)
+    public Result<?> saveUser(
+            @RequestBody @Valid UserForm userForm
+    ) {
+        boolean result = userService.saveUser(userForm);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "修改用户")
+    @PutMapping(value = "/{userId}")
+    @PreAuthorize("@ss.hasPerm('sys:user:edit')")
+//    @Log(value = "修改用户", module = LogModuleEnum.USER)
+    public Result<Void> updateUser(
+            @Parameter(description = "用户ID") @PathVariable Long userId,
+            @RequestBody @Valid UserForm userForm
+    ) {
+        boolean result = userService.updateUser(userId, userForm);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "删除用户")
+    @DeleteMapping("/{ids}")
+    @PreAuthorize("@ss.hasPerm('sys:user:delete')")
+//    @Log(value = "删除用户", module = LogModuleEnum.USER)
+    public Result<Void> deleteUsers(
+            @Parameter(description = "用户ID，多个以英文逗号(,)分割") @PathVariable String ids
+    ) {
+        boolean result = userService.deleteUsers(ids);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "修改用户状态")
+    @PatchMapping(value = "/{userId}/status")
+//    @Log(value = "修改用户状态", module = LogModuleEnum.USER)
+    public Result<Void> updateUserStatus(
+            @Parameter(description = "用户ID") @PathVariable Long userId,
+            @Parameter(description = "用户状态(1:启用;0:禁用)") @RequestParam Integer status
+    ) {
+        boolean result = userService.update(new LambdaUpdateWrapper<User>()
+                .eq(User::getId, userId)
+                .set(User::getStatus, status)
+        );
+        return Result.judge(result);
     }
 
 }
