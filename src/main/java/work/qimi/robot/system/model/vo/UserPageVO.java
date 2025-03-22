@@ -11,31 +11,34 @@ import java.time.LocalDateTime;
  * @author 木生火
  * @since 2025年1月6日
  */
-@Schema(description ="用户分页视图对象")
+@Schema(description = "用户分页视图对象")
 @Data
 public class UserPageVO {
-    @Schema(description="用户ID")
+    @Schema(description = "用户ID")
     private Long id;
 
-    @Schema(description="用户名")
+    @Schema(description = "用户名")
     private String username;
 
-    @Schema(description="头像地址")
+    @Schema(description = "头像地址")
     private String avatar;
 
-    @Schema(description="姓名")
+    @Schema(description = "姓名")
     private String name;
 
-    @Schema(description="邮箱")
+    @Schema(description = "邮箱")
     private String email;
 
-    @Schema(description="性别")
-    private String gender;
+    @Schema(description = "手机号")
+    private String mobile;
 
-    @Schema(description="注册时间")
+    @Schema(description = "性别")
+    private Boolean gender;
+
+    @Schema(description = "注册时间")
     private LocalDateTime createTime;
 
-    @Schema(description="更新时间")
+    @Schema(description = "更新时间")
     private LocalDateTime updateTime;
 
 
