@@ -18,7 +18,21 @@ import work.qimi.robot.system.model.vo.ProjectPageVo;
 @Mapper
 public interface ProjectMapper extends BaseMapper<Project> {
 
-//    @Select()
-//    IPage<ProjectPageVo> getProjectPageList(Page<Project> projectPage, ProjectPageQuery query);
+    @Select("""
+                SELECT
+                    p.id, p.name, p.user_id,p.create_time,p.status,p.num,
+                    pn.name AS progress,
+                    u.name AS teacher_name
+                FROM sys_project p
+                LEFT JOIN sys_project_node pn
+                    ON pn.project_id = p.id
+                    AND pn.current_node = true
+                left join sys_user u
+                    on u.id = p.user_id
+                WHERE
+                    (#{query.name} IS NULL OR p.name LIKE CONCAT('%', #{query.name}, '%'))
+                    AND (#{query.userId} IS NULL OR p.user_id = #{query.userId})
+            """)
+    IPage<ProjectPageVo> getProjectPageList(Page<Project> projectPage, ProjectPageQuery query);
 }
 

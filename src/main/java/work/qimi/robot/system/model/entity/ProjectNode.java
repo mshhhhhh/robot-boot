@@ -20,14 +20,20 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @Schema(name = "ProjectNode", description = "")
 public class ProjectNode extends BaseEntity {
-    
+
     @Schema(description = "项目id")
     private Long projectId;
-    
+
     @Schema(description = "节点名")
     private String name;
-    
+
+    @Schema(description = "节点序号")
+    private Integer sort;
+
+    @Schema(description = "当前节点")
+    private Integer currentNode;
+
     @Schema(description = "逻辑删除标识(0-未删除 1-已删除)")
     private Integer isDeleted;
-    
+
 }

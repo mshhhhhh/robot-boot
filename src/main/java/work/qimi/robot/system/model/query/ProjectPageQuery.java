@@ -17,6 +17,6 @@ public class ProjectPageQuery extends BasePageQuery {
     private String name;
 
     @Schema(description = "负责教师")
-    private Long teacherId;
+    private Long userId;
 
 }

@@ -12,6 +12,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class ProjectPageVo {
+    @Schema(description = "项目id")
+    private String id;
 
     @Schema(description = "项目名")
     private String name;

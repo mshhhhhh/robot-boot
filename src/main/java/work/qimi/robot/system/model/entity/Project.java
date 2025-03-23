@@ -30,9 +30,6 @@ public class Project extends BaseEntity {
     @Schema(description = "项目状态")
     private String status;
 
-    @Schema(description = "项目进度")
-    private String progress;
-
     @Schema(description = "项目人数")
     private String num;
 

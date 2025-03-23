@@ -37,8 +37,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
         Page<Project> projectPage = new Page<>(query.getPageNum(), query.getPageSize());
 
-//        return this.getBaseMapper().getProjectPageList(projectPage, query);
-        return null;
+        return this.getBaseMapper().getProjectPageList(projectPage, query);
     }
 }
 
