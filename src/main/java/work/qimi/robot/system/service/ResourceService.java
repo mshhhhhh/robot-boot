@@ -1,7 +1,10 @@
 package work.qimi.robot.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Resource;
+import work.qimi.robot.system.model.query.ResourcePageQuery;
+import work.qimi.robot.system.model.vo.ResourcePageVo;
 
 /**
  * (Resource)表服务接口
@@ -11,5 +14,12 @@ import work.qimi.robot.system.model.entity.Resource;
  */
 public interface ResourceService extends IService<Resource> {
 
+    /**
+     * 管理员获取资源列表
+     *
+     * @param resourcePageQuery 查询条件
+     * @return 分页结果
+     */
+    IPage<ResourcePageVo> getAllResourcePage(ResourcePageQuery resourcePageQuery);
 }
 

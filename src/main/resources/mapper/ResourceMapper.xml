@@ -8,7 +8,7 @@
         <result property="number" column="number" jdbcType="INTEGER"/>
         <result property="produceTime" column="produce_time" jdbcType="TIMESTAMP"/>
         <result property="producer" column="producer" jdbcType="VARCHAR"/>
-        <result property="isSupplies" column="is_supplies" jdbcType="INTEGER"/>
+        <result property="isSupplies" column="is_supplies" jdbcType="BOOLEAN"/>
         <result property="location" column="location" jdbcType="VARCHAR"/>
         <result property="remainNum" column="remain_num" jdbcType="INTEGER"/>
         <result property="qualityTime" column="quality_time" jdbcType="VARCHAR"/>
