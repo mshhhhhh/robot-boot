@@ -96,13 +96,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public IPage<UserPageVO> getUserPageInfo(UserPageQuery query) {
-        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper
-                .eq(query.getUsername() != null, User::getUsername, query.getUsername())
-                .eq(query.getName() != null, User::getName, query.getName());
+//        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+//        wrapper
+//                .eq(query.getUsername() != null, User::getUsername, query.getUsername())
+//                .eq(query.getName() != null, User::getName, query.getName());
+//
+//        Page<User> page = this.page(new Page<>(query.getPageNum(), query.getPageSize()), wrapper);
 
-        Page<User> page = this.page(new Page<>(query.getPageNum(), query.getPageSize()), wrapper);
-        return converterUtil.convertPage(page, UserPageVO.class);
+        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(),query.getPageSize()),query);
     }
 
     /**

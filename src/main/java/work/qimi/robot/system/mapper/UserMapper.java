@@ -1,10 +1,15 @@
 package work.qimi.robot.system.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Select;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
+import work.qimi.robot.system.model.query.UserPageQuery;
+import work.qimi.robot.system.model.vo.UserPageVO;
 
 /**
  * 用户持久层
@@ -31,4 +36,26 @@ public interface UserMapper extends BaseMapper<User> {
      * @return 用户表单详情
      */
     UserForm getUserFormData(Long userId);
+
+    /**
+     * @param objectPage 分页数据
+     * @param query      查询条件
+     * @return 分页结果
+     */
+    @Select("""
+            select
+                *
+            from sys_user user
+            
+            left join sys_user_role user_role on user.id = user_role.user_id
+            left join sys_role role on user_role.role_id = role.id
+            
+            where role.name =  CASE
+                                       WHEN #{query.flag} = 0 THEN '超级管理员'
+                                       WHEN #{query.flag} = 1 THEN '系统管理员'
+                                   END
+            
+            """)
+    IPage<UserPageVO> getUserPageInfo(Page<Object> objectPage, UserPageQuery query);
+
 }

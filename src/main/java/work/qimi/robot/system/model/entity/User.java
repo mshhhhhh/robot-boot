@@ -30,10 +30,12 @@ public class User extends BaseEntity {
      */
     private String password;
 
+
+
     /**
-     * 部门ID
+     * 个人介绍
      */
-//    private Long deptId;
+    private String introduction;
 
     /**
      * 用户头像
