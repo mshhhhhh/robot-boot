@@ -6,6 +6,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import work.qimi.robot.system.model.entity.Team;
+import work.qimi.robot.system.model.query.TeamPageQuery;
 import work.qimi.robot.system.model.vo.TeamPageVo;
 
 /**
@@ -20,11 +21,15 @@ public interface TeamMapper extends BaseMapper<Team> {
     @Select("""
             SELECT
                         t.name,
-                        t.introduction,
-                        te.name AS teacher_name
+                        t.user_num,
+                        t.project_num,
+                        u.name AS teacher_name
                     FROM sys_team t
-                    LEFT JOIN sys_user te ON t.user_id = te.id
+                    LEFT JOIN sys_user u ON t.user_id = u.id
+            WHERE
+                    (#{query.name} IS NULL OR t.name LIKE CONCAT('%', #{query.name}, '%'))
+                    AND (#{query.userId} IS NULL OR t.user_id = #{query.userId})
             """)
-    IPage<TeamPageVo> getAllTeamPage(Page<TeamPageVo> teamPageQuery);
+    IPage<TeamPageVo> getAllTeamPage(Page<TeamPageVo> page, TeamPageQuery query);
 }
 

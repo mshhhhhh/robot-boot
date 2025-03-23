@@ -28,6 +28,12 @@ public class Team extends BaseEntity {
     @Schema(description = "团队介绍")
     private String introduction;
 
+    @Schema(description = "项目数量")
+    private Integer projectNum;
+
+    @Schema(description = "团队人数")
+    private Integer userNum;
+
     @Schema(description = "逻辑删除(0: 未删除, 1: 已删除)")
     private Integer isDeleted;
     

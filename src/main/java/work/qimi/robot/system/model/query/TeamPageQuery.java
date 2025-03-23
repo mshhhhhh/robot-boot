@@ -13,6 +13,9 @@ import work.qimi.robot.common.base.BasePageQuery;
 @EqualsAndHashCode(callSuper = false)
 @Schema(description ="团队信息分页查询对象")
 public class TeamPageQuery extends BasePageQuery {
-    @Schema(description = "通知标题")
-    private String title;
+    @Schema(description = "教师id")
+    private Long userId;
+
+    @Schema(description = "团队名称")
+    private Long name;
 }

@@ -20,5 +20,7 @@ public class ResourceController   {
     @Resource
     private ResourceService resourceService;
 
+
+
 }
 

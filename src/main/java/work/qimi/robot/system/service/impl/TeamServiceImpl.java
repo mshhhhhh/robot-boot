@@ -22,7 +22,7 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team> implements Te
     @Override
     public IPage<TeamPageVo> getAllTeamPage(TeamPageQuery teamPageQuery) {
 
-        return this.getBaseMapper().getAllTeamPage(new Page<>(teamPageQuery.getPageNum(), teamPageQuery.getPageSize()));
+        return this.getBaseMapper().getAllTeamPage(new Page<>(teamPageQuery.getPageNum(), teamPageQuery.getPageSize()),teamPageQuery);
     }
 }
 

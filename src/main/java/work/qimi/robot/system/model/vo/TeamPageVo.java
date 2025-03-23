@@ -15,9 +15,15 @@ public class TeamPageVo {
     @Schema(description = "团队名称")
     private String name;
 
-    @Schema(description = "团队介绍")
-    private String introduction;
+//    @Schema(description = "团队介绍")
+//    private String introduction;
 
     @Schema(description = "带队教师")
     private String teacherName;
+
+    @Schema(description = "项目数量")
+    private Integer projectNum;
+
+    @Schema(description = "团队人数")
+    private Integer userNum;
 }

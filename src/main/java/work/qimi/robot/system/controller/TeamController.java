@@ -29,7 +29,7 @@ public class TeamController {
 
 
     @Operation(summary = "所有团队列表")
-    @GetMapping("/list")
+    @GetMapping("/page")
     public PageResult<TeamPageVo> getAllTeamPage(TeamPageQuery teamPageQuery) {
         IPage<TeamPageVo> result = teamService.getAllTeamPage(teamPageQuery);
         return PageResult.success(result);
