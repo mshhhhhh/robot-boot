@@ -18,7 +18,7 @@ import work.qimi.robot.common.base.BaseEntity;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class RoleMenu extends BaseEntity {
+public class RoleMenu {
     /**
      * 角色ID
      */
@@ -29,6 +29,4 @@ public class RoleMenu extends BaseEntity {
      */
     private Long menuId;
 
-    @TableField(exist = false)
-    private static final long serialVersionUID = 1L;
 }

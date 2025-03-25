@@ -43,17 +43,19 @@ public interface UserMapper extends BaseMapper<User> {
      * @return 分页结果
      */
     @Select("""
-            select
-                *
+            select DISTINCT
+                user.*
             from sys_user user
             
             left join sys_user_role user_role on user.id = user_role.user_id
             left join sys_role role on user_role.role_id = role.id
             
-            where role.name =  CASE
-                                       WHEN #{query.flag} = 0 THEN '超级管理员'
-                                       WHEN #{query.flag} = 1 THEN '系统管理员'
-                                   END
+            WHERE (
+                (#{query.flag} = 0 AND role.name = '教师')
+                OR (#{query.flag} = 1 AND role.name IN ('学生', '队长'))
+                OR (#{query.flag} IS NULL) -- 其他情况查询所有角色
+            )
+            
             
             """)
     IPage<UserPageVO> getUserPageInfo(Page<Object> objectPage, UserPageQuery query);
