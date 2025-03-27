@@ -27,7 +27,7 @@ import java.util.List;
  * @author 木生火
  * @since 2025年1月6日
  */
-@Tag(name = "06.字典接口")
+@Tag(name = "05.字典接口")
 @RestController
 @RequestMapping("/api/v1/dict")
 public class DictController {

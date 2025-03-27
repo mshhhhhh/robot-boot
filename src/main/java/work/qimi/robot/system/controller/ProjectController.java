@@ -21,9 +21,9 @@ import work.qimi.robot.system.service.ProjectService;
  * @author 木生火
  * @since 2025-03-16 17:16:54
  */
+@Tag(name = "07.项目信息接口")
 @RestController
 @RequestMapping("/api/v1/project")
-@Tag(name = "Project", description = "xx")
 public class ProjectController {
 
     @Autowired

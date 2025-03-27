@@ -20,9 +20,9 @@ import work.qimi.robot.system.service.ResourceService;
  * @author 木生火
  * @since 2025-03-16 19:45:29
  */
+@Tag(name = "09.设备接口")
 @RestController
 @RequestMapping("/api/v1/resource")
-@Tag(name = "Resource", description = "xx")
 public class ResourceController   {
 
     @Resource

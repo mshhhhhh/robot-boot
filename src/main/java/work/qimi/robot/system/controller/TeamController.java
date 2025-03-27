@@ -21,7 +21,7 @@ import work.qimi.robot.system.service.TeamService;
  */
 @RestController
 @RequestMapping("/api/v1/team")
-@Tag(name = "Team", description = "xx")
+@Tag(name = "11.团队接口")
 public class TeamController {
 
     @Resource

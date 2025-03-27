@@ -12,9 +12,9 @@ import work.qimi.robot.system.service.UserResourceService;
  * @author 木生火
  * @since 2025-03-16 19:45:26
  */
+@Tag(name = "10.借用记录接口")
 @RestController
-@RequestMapping("/api/userResource")
-@Tag(name = "UserResource", description = "xx")
+@RequestMapping("/api/v1/userResource")
 public class UserResourceController   {
 
     @Resource

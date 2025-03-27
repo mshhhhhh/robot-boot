@@ -24,9 +24,9 @@ import java.util.List;
  * 字典数据控制层
  *
  * @author 木生火
- * @since 2.9.0
+ * @since 2025年3月27日
  */
-@Tag(name = "07.字典数据接口")
+@Tag(name = "06.字典数据接口")
 @RestController
 @RequestMapping("/api/v1/dict-data")
 public class DictDataController {
