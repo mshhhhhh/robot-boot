@@ -42,22 +42,7 @@ public interface UserMapper extends BaseMapper<User> {
      * @param query      查询条件
      * @return 分页结果
      */
-    @Select("""
-            select DISTINCT
-                user.*
-            from sys_user user
-            
-            left join sys_user_role user_role on user.id = user_role.user_id
-            left join sys_role role on user_role.role_id = role.id
-            
-            WHERE (
-                (#{query.flag} = 0 AND role.name = '教师')
-                OR (#{query.flag} = 1 AND role.name IN ('学生', '队长'))
-                OR (#{query.flag} IS NULL) -- 其他情况查询所有角色
-            )
-            
-            
-            """)
-    IPage<UserPageVO> getUserPageInfo(Page<Object> objectPage, UserPageQuery query);
+
+    IPage<UserPageVO> getUserPageInfo(Page<Object> objectPage, UserPageQuery query,Long userId);
 
 }

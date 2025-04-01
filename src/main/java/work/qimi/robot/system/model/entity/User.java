@@ -11,6 +11,11 @@ import work.qimi.robot.common.base.BaseEntity;
 @Data
 public class User extends BaseEntity {
     /**
+     * 绑定的教师id
+     */
+    private Long teacherId;
+
+    /**
      * 用户名
      */
     private String username;
@@ -29,7 +34,6 @@ public class User extends BaseEntity {
      * 密码
      */
     private String password;
-
 
 
     /**

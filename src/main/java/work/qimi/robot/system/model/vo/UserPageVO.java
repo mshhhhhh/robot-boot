@@ -35,11 +35,13 @@ public class UserPageVO {
     @Schema(description = "性别")
     private Boolean gender;
 
+    @Schema(description = "角色")
+    private String role;
+
+    @Schema(description = "状态")
+    private Integer status;
+
     @Schema(description = "注册时间")
     private LocalDateTime createTime;
-
-    @Schema(description = "更新时间")
-    private LocalDateTime updateTime;
-
 
 }

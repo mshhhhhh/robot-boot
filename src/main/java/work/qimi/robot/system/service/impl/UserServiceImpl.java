@@ -18,12 +18,15 @@ import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
+import work.qimi.robot.system.model.entity.Role;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.entity.UserRole;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
 import work.qimi.robot.system.model.vo.UserProfileVO;
+import work.qimi.robot.system.service.RoleService;
 import work.qimi.robot.system.service.UserRoleService;
 import work.qimi.robot.system.service.UserService;
 
@@ -48,6 +51,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private UserRoleService userRoleService;
+
+    @Autowired
+    private RoleService roleService;
 
     @Autowired
     @Lazy  // 避免循环依赖
@@ -96,14 +102,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public IPage<UserPageVO> getUserPageInfo(UserPageQuery query) {
-//        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-//        wrapper
-//                .eq(query.getUsername() != null, User::getUsername, query.getUsername())
-//                .eq(query.getName() != null, User::getName, query.getName());
-//
-//        Page<User> page = this.page(new Page<>(query.getPageNum(), query.getPageSize()), wrapper);
-
-        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(),query.getPageSize()),query);
+        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(),query.getPageSize()),query,SecurityUtils.getUserId());
     }
 
     /**

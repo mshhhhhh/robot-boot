@@ -63,5 +63,27 @@
         WHERE
             id = #{userId} AND is_deleted = 0
     </select>
+
+    <select id="getUserPageInfo" resultType="work.qimi.robot.system.model.vo.UserPageVO">
+        SELECT u.* FROM sys_user u
+        <where>
+            <if test="query.username != null and query.username.trim() != ''">
+                AND u.username LIKE CONCAT('%', #{query.username}, '%')
+            </if>
+            <if test="query.name != null and query.name.trim() != ''">
+                AND u.name LIKE CONCAT('%', #{query.name}, '%')
+            </if>
+            <if test="query.flag == 0">
+                AND u.username != 'root'
+            </if>
+            <if test="query.flag == 1">
+                AND u.teacher_id = #{userId}
+            </if>
+            <if test="query.flag == 2">
+                AND u.teacher_id = (SELECT teacher_id FROM sys_user WHERE id = #{userId})
+            </if>
+        </where>
+    </select>
+
 </mapper>
 

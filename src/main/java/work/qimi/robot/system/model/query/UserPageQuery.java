@@ -11,7 +11,7 @@ import work.qimi.robot.common.base.BasePageQuery;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@Schema(description ="用户信息分页查询对象")
+@Schema(description = "用户信息分页查询对象")
 public class UserPageQuery extends BasePageQuery {
     @Schema(description = "用户名")
     private String username;
@@ -19,6 +19,6 @@ public class UserPageQuery extends BasePageQuery {
     @Schema(description = "姓名")
     private String name;
 
-    @Schema(description = "0老师/1学生")
+    @Schema(description = "0管理员/1老师/2学生")
     private Integer flag;
 }

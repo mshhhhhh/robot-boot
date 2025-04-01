@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 
@@ -18,9 +19,11 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserRole {
+    // 手动添加 Getter 以检查问题
     /**
      * 用户ID
      */
+    @Getter
     private Long userId;
 
     /**
@@ -28,6 +31,5 @@ public class UserRole {
      */
     private Long roleId;
 
-    @TableField(exist = false)
-    private static final long serialVersionUID = 1L;
+
 }
