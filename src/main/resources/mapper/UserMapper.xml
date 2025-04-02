@@ -39,31 +39,38 @@
         <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
         <result property="email" column="email" jdbcType="VARCHAR"/>
         <result property="status" column="status" jdbcType="BOOLEAN"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="introduction" column="introduction" jdbcType="VARCHAR"/>
+        <result property="institute" column="institute" jdbcType="VARCHAR"/>
+        <result property="major" column="major" jdbcType="VARCHAR"/>
+        <result property="grade" column="grade" jdbcType="VARCHAR"/>
         <collection
                 property="roleIds"
                 column="id"
-                select="work.qimi.robot.system.mapper.UserRoleMapper.listRoleIdsByUserId" >
-            <result column="role_id" />
+                select="work.qimi.robot.system.mapper.UserRoleMapper.listRoleIdsByUserId">
+            <result column="role_id"/>
         </collection>
     </resultMap>
 
     <!-- 根据用户ID获取用户详情 -->
     <select id="getUserFormData" resultMap="UserFormMap">
-        SELECT
-            id,
-            username,
-            name,
-            mobile,
-            gender,
-            avatar,
-            email,
-            status
-        FROM
-            sys_user
-        WHERE
-            id = #{userId} AND is_deleted = 0
+        SELECT id,
+               username,
+               name,
+               mobile,
+               gender,
+               avatar,
+               email,
+               status,
+               create_time,
+               introduction,
+               institute,
+               major,
+               grade
+        FROM sys_user
+        WHERE id = #{userId}
+          AND is_deleted = 0
     </select>
-
 
 
     <select id="getUserPageInfo" resultType="work.qimi.robot.system.model.vo.UserPageVO">

@@ -6,7 +6,9 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.hibernate.validator.constraints.Range;
+import work.qimi.robot.system.model.entity.Project;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Schema(description = "用户表单对象")
@@ -38,6 +40,21 @@ public class UserForm {
     @Schema(description="邮箱")
     private String email;
 
+    @Schema(description="创建时间")
+    private LocalDateTime createTime;
+
+    @Schema(description="个人简介")
+    private String introduction;
+
+    @Schema(description="学院")
+    private String institute;
+
+    @Schema(description="专业")
+    private String major;
+
+    @Schema(description="班级")
+    private String grade;
+
     @Schema(description="用户状态(1:正常;0:禁用)")
     @Range(min = 0, max = 1, message = "用户状态不正确")
     private Integer status;
@@ -45,5 +62,9 @@ public class UserForm {
     @Schema(description="角色ID集合")
     @NotEmpty(message = "用户角色不能为空")
     private List<Long> roleIds;
+
+    @Schema(description="参加过的项目")
+    @NotEmpty(message = "用户角色不能为空")
+    private List<Project> projectList;
 
 }

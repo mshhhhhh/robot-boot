@@ -77,7 +77,7 @@ public class User extends BaseEntity {
     private Integer isDeleted;
 
     /**
-     * 学校
+     * 学院
      */
     private String institute;
 
