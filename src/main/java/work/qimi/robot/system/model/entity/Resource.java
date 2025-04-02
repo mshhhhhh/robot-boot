@@ -30,20 +30,11 @@ public class Resource extends BaseEntity {
     @Schema(description = "剩余数量")
     private String remainNum;
 
-    @Schema(description = "生产时间")
-    private LocalDateTime produceTime;
-
-    @Schema(description = "生产商")
-    private String producer;
-
     @Schema(description = "存放位置")
     private String location;
 
     @Schema(description = "是否是消耗品")
     private Boolean isSupplies;
-
-    @Schema(description = "保质期")
-    private String qualityTime;
 
     @Schema(description = "创建人ID")
     private Long createBy;

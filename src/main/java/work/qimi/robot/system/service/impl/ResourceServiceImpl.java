@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ResourceMapper;
 import work.qimi.robot.system.model.entity.Resource;
+import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
@@ -46,6 +47,18 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
         //转换并返回
         return converterUtil.convertPage(resourcePage, ResourcePageVo.class);
+    }
+
+    /**
+     * 获取资源表单
+     *
+     * @param resourceId 资源id
+     * @return 表单数据
+     */
+    @Override
+    public ResourceFrom getResourceFormData(Long resourceId) {
+        Resource resource = this.getById(resourceId);
+        return converterUtil.convert(resource, ResourceFrom.class);
     }
 }
 
