@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.hibernate.validator.constraints.Range;
 import work.qimi.robot.system.model.entity.Project;
+import work.qimi.robot.system.model.vo.ProjectVo;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -33,6 +34,9 @@ public class UserForm {
 
     @Schema(description="性别")
     private Integer gender;
+
+    @Schema(description="负责教师")
+    private String teacherName;
 
     @Schema(description="用户头像")
     private String avatar;
@@ -65,6 +69,6 @@ public class UserForm {
 
     @Schema(description="参加过的项目")
     @NotEmpty(message = "用户角色不能为空")
-    private List<Project> projectList;
+    private List<ProjectVo> projectList;
 
 }

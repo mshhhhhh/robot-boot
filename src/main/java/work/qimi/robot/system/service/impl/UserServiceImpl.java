@@ -1,5 +1,6 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -18,20 +19,19 @@ import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
-import work.qimi.robot.system.model.entity.Role;
-import work.qimi.robot.system.model.entity.User;
-import work.qimi.robot.system.model.entity.UserRole;
+import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
+import work.qimi.robot.system.model.vo.ProjectVo;
 import work.qimi.robot.system.model.vo.UserInfoVO;
 import work.qimi.robot.system.model.vo.UserPageVO;
 import work.qimi.robot.system.model.vo.UserProfileVO;
-import work.qimi.robot.system.service.RoleService;
-import work.qimi.robot.system.service.UserRoleService;
-import work.qimi.robot.system.service.UserService;
+import work.qimi.robot.system.service.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -54,6 +54,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private RoleService roleService;
+
+    @Autowired
+    @Lazy  // 避免循环依赖
+    private ProjectService projectService;
+
+    @Autowired
+    private UserProjectService userProjectService;
 
     @Autowired
     @Lazy  // 避免循环依赖
@@ -102,11 +109,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public IPage<UserPageVO> getUserPageInfo(UserPageQuery query) {
-        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(),query.getPageSize()),query,SecurityUtils.getUserId());
+        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(), query.getPageSize()), query, SecurityUtils.getUserId());
     }
 
     /**
      * 个人信息
+     *
      * @param userId 用户id
      * @return 个人信息
      */
@@ -124,7 +132,47 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public UserForm getUserFormData(Long userId) {
-        return this.baseMapper.getUserFormData(userId);
+        // 当前登录用户对象
+        User user = this.getById(userId);
+        UserForm userForm = converterUtil.convert(user, UserForm.class);
+
+        // 获取当前用户的角色id集合
+        LambdaQueryWrapper<UserRole> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(UserRole::getUserId, userId);
+        List<Long> roleIds = userRoleService.list(wrapper).stream().map(UserRole::getRoleId).toList();
+        userForm.setRoleIds(roleIds);
+
+        // 当前登录用户对应的教师
+        Long teacherId = user.getTeacherId();
+        if (teacherId != null) {
+            User teacher = this.getById(teacherId);
+            userForm.setTeacherName(teacher.getUsername());
+        }
+
+        // 获取当前登录用户参与的项目信息
+        LambdaQueryWrapper<UserProject> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(UserProject::getUserId, userId);
+        List<Long> projectIds = userProjectService.list(queryWrapper).stream().map(UserProject::getProjectId).toList();
+
+        // 如果项目id为空,则说明没有参与项目
+        if (projectIds.isEmpty()) {
+            return userForm;
+        }
+        List<Project> projects = projectService.listByIds(projectIds);
+        Set<Long> teacherIds = projects.stream().map(Project::getUserId).collect(Collectors.toSet());
+        List<User> teacherList = this.listByIds(teacherIds);
+        Map<Long, String> map = teacherList.stream().collect(Collectors.toMap(User::getId, User::getName));
+
+        List<ProjectVo> projectVos = projects.stream().map(item -> {
+            ProjectVo projectVo = new ProjectVo();
+            BeanUtil.copyProperties(item, projectVo);
+            projectVo.setTeacherName(map.get(item.getUserId()));
+            return projectVo;
+        }).toList();
+
+        userForm.setProjectList(projectVos);
+
+        return userForm;
     }
 
     /**

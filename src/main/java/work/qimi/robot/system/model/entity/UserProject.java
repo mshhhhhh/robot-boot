@@ -17,14 +17,14 @@ import work.qimi.robot.common.base.BaseEntity;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "UserProject", description = "")
-public class UserProject extends BaseEntity {
-    
+public class UserProject {
+
     @Schema(description = "学生id")
     private Long userId;
-    
+
     @Schema(description = "项目id")
     private Long projectId;
-    
+
 
 }
 
