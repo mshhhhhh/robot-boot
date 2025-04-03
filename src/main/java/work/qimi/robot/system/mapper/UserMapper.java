@@ -4,12 +4,11 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
-import work.qimi.robot.system.model.vo.UserPageVO;
+import work.qimi.robot.system.model.vo.UserPageVo;
 
 /**
  * 用户持久层
@@ -43,6 +42,6 @@ public interface UserMapper extends BaseMapper<User> {
      * @return 分页结果
      */
 
-    IPage<UserPageVO> getUserPageInfo(Page<Object> objectPage, UserPageQuery query,Long userId);
+    IPage<UserPageVo> getUserPageInfo(Page<Object> objectPage, UserPageQuery query, Long userId);
 
 }

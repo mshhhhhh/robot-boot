@@ -13,7 +13,7 @@ import java.util.Set;
  */
 @Schema(description ="当前登录用户视图对象")
 @Data
-public class UserInfoVO {
+public class UserInfoVo {
 
     @Schema(description="用户ID")
     private Long userId;

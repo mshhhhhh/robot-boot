@@ -30,6 +30,9 @@ public class ProjectNode extends BaseEntity {
     @Schema(description = "节点序号")
     private Integer sort;
 
+    @Schema(description = "节点描述")
+    private String description;
+
     @Schema(description = "当前节点")
     private Integer currentNode;
 

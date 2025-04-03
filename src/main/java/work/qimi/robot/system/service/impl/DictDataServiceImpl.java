@@ -11,7 +11,7 @@ import work.qimi.robot.system.mapper.DictDataMapper;
 import work.qimi.robot.system.model.entity.DictData;
 import work.qimi.robot.system.model.form.DictDataForm;
 import work.qimi.robot.system.model.query.DictDataPageQuery;
-import work.qimi.robot.system.model.vo.DictDataPageVO;
+import work.qimi.robot.system.model.vo.DictDataPageVo;
 import work.qimi.robot.system.service.DictDataService;
 
 import java.util.Arrays;
@@ -51,10 +51,10 @@ public class DictDataServiceImpl extends ServiceImpl<DictDataMapper, DictData> i
      * @return
      */
     @Override
-    public Page<DictDataPageVO> getDictDataPage(DictDataPageQuery queryParams) {
+    public Page<DictDataPageVo> getDictDataPage(DictDataPageQuery queryParams) {
         int pageNum = queryParams.getPageNum();
         int pageSize = queryParams.getPageSize();
-        Page<DictDataPageVO> page = new Page<>(pageNum, pageSize);
+        Page<DictDataPageVo> page = new Page<>(pageNum, pageSize);
 
         return this.baseMapper.getDictDataPage(page, queryParams);
     }

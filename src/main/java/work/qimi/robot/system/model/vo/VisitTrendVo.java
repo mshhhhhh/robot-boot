@@ -16,7 +16,7 @@ import java.util.List;
 @Schema(description = "访问趋势VO")
 @Getter
 @Setter
-public class VisitTrendVO {
+public class VisitTrendVo {
 
     @Schema(description = "日期列表")
     private List<String> dates;

@@ -6,8 +6,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.UserNotice;
-import work.qimi.robot.system.model.vo.NoticePageVO;
-import work.qimi.robot.system.model.vo.UserNoticePageVO;
+import work.qimi.robot.system.model.vo.NoticePageVo;
+import work.qimi.robot.system.model.vo.UserNoticePageVo;
 
 /**
  * 用户公告状态服务类
@@ -24,5 +24,5 @@ public interface UserNoticeService extends IService<UserNotice> {
      * @param queryParams 查询参数
      * @return 我的通知公告分页列表
      */
-    IPage<UserNoticePageVO> getMyNoticePage(Page<NoticePageVO> page, NoticePageQuery queryParams);
+    IPage<UserNoticePageVo> getMyNoticePage(Page<NoticePageVo> page, NoticePageQuery queryParams);
 }

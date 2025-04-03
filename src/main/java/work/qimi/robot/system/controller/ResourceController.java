@@ -12,11 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ResourceFrom;
-import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
-import work.qimi.robot.system.model.query.TeamPageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
-import work.qimi.robot.system.model.vo.TeamPageVo;
 import work.qimi.robot.system.service.ResourceService;
 
 /**

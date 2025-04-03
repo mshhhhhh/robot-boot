@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.system.model.query.NoticePageQuery;
-import work.qimi.robot.system.model.vo.UserNoticePageVO;
+import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
 
 
@@ -29,10 +29,10 @@ public class NoticeController {
 
     @Operation(summary = "获取我的通知公告分页列表")
     @GetMapping("/my-page")
-    public PageResult<UserNoticePageVO> getMyNoticePage(
+    public PageResult<UserNoticePageVo> getMyNoticePage(
             NoticePageQuery queryParams
     ) {
-        IPage<UserNoticePageVO> result = noticeService.getMyNoticePage(queryParams);
+        IPage<UserNoticePageVo> result = noticeService.getMyNoticePage(queryParams);
         return PageResult.success(result);
     }
 }

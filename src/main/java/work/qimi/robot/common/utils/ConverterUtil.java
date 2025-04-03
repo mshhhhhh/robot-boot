@@ -3,16 +3,14 @@ package work.qimi.robot.common.utils;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.core.security.service.PermissionService;
 import work.qimi.robot.core.security.util.SecurityUtils;
-import work.qimi.robot.system.model.entity.Role;
 import work.qimi.robot.system.model.entity.User;
-import work.qimi.robot.system.model.vo.UserInfoVO;
+import work.qimi.robot.system.model.vo.UserInfoVo;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -31,8 +29,8 @@ public class ConverterUtil {
     @Autowired
     private PermissionService permissionService;
 
-    public UserInfoVO toUserInfoVo(User user) {
-        UserInfoVO userInfoVO = new UserInfoVO();
+    public UserInfoVo toUserInfoVo(User user) {
+        UserInfoVo userInfoVO = new UserInfoVo();
         BeanUtil.copyProperties(user, userInfoVO);
         userInfoVO.setUserId(user.getId());
 

@@ -1,5 +1,6 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -8,16 +9,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ProjectMapper;
-import work.qimi.robot.system.model.entity.Project;
-import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.entity.*;
+import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
+import work.qimi.robot.system.model.vo.ProjectNodeVo;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
-import work.qimi.robot.system.service.ProjectService;
-import work.qimi.robot.system.service.UserService;
+import work.qimi.robot.system.model.vo.TaskVo;
+import work.qimi.robot.system.model.vo.UserProjectVo;
+import work.qimi.robot.system.service.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -32,12 +35,97 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     private ConverterUtil converterUtil;
     @Autowired
     private UserService userService;
+    @Autowired
+    private ProjectNodeService projectNodeService;
+    @Autowired
+    private UserProjectService userProjectService;
+    @Autowired
+    private TaskService taskService;
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
         Page<Project> projectPage = new Page<>(query.getPageNum(), query.getPageSize());
 
         return this.getBaseMapper().getProjectPageList(projectPage, query);
+    }
+
+    /**
+     * 获取项目表单数据
+     * @param projectId 项目id
+     * @return 项目表单数据
+     */
+    @Override
+    public ProjectForm getProjectFormData(Long projectId) {
+        // 获取传入的项目信息
+        Project project = this.getById(projectId);
+        ProjectForm projectForm = new ProjectForm();
+        BeanUtil.copyProperties(project, projectForm);
+
+        // 教师id
+        Long teacherId = project.getTeacherId();
+        User teacher = userService.getById(teacherId);
+        projectForm.setTeacherName(teacher.getName());
+
+        // 队长id
+        Long captainId = project.getCaptainId();
+        if (captainId != null) {
+            User captain = userService.getById(captainId);
+            projectForm.setCaptainName(captain.getName());
+        }
+
+        // 项目节点
+        LambdaQueryWrapper<ProjectNode> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(ProjectNode::getProjectId, projectId);
+        List<ProjectNode> nodeList = projectNodeService.list(wrapper);
+        List<ProjectNodeVo> projectNodeVos = converterUtil.convertList(nodeList, ProjectNodeVo.class);
+        projectForm.setProjectNodes(projectNodeVos);
+
+        // 项目成员
+        LambdaQueryWrapper<UserProject> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(UserProject::getProjectId, projectId);
+        List<UserProject> userProjectList = userProjectService.list(queryWrapper);
+        List<Long> userList = userProjectList.stream().map(UserProject::getUserId).collect(Collectors.toCollection(ArrayList::new));
+        // 移除教师
+        userList.remove(teacherId);
+        if (userList.isEmpty()) {
+            return projectForm;
+        }
+        List<User> users = userService.listByIds(userList);
+
+        // 各个成员的任务
+        LambdaQueryWrapper<Task> lambdaQueryWrapper = new LambdaQueryWrapper<>();
+        lambdaQueryWrapper.eq(Task::getProjectId, projectId);
+        lambdaQueryWrapper.in(Task::getUserId, userList);
+        List<Task> tasks = taskService.list(lambdaQueryWrapper);
+        // 如果任务列表为空直接返回成员
+        if (tasks.isEmpty()){
+            List<UserProjectVo> userProjectVos = converterUtil.convertList(users, UserProjectVo.class);
+            projectForm.setUsers(userProjectVos);
+            return projectForm;
+        }
+        // 用户id对应任务集合
+        Map<Long, List<TaskVo>> map = tasks.stream()
+                .collect(Collectors.groupingBy(
+                        // 先按 userId 分组
+                        Task::getUserId,
+                        Collectors.mapping(task -> {
+                            TaskVo taskVo = new TaskVo();
+                            BeanUtil.copyProperties(task, taskVo);
+                            return taskVo;
+                        }, Collectors.toList())
+                ));
+
+
+        List<UserProjectVo> list = users.stream().map(user -> {
+            UserProjectVo vo = new UserProjectVo();
+            BeanUtil.copyProperties(user, vo);
+            vo.setTasks(map.get(user.getId()));
+            return vo;
+        }).toList();
+
+        projectForm.setUsers(list);
+
+        return projectForm;
     }
 }
 

@@ -26,8 +26,8 @@ import work.qimi.robot.system.mapper.MenuMapper;
 import work.qimi.robot.system.model.entity.Menu;
 import work.qimi.robot.system.model.form.MenuForm;
 import work.qimi.robot.system.model.query.MenuQuery;
-import work.qimi.robot.system.model.vo.MenuVO;
-import work.qimi.robot.system.model.vo.RouteVO;
+import work.qimi.robot.system.model.vo.MenuVo;
+import work.qimi.robot.system.model.vo.RouteVo;
 import work.qimi.robot.system.service.MenuService;
 import work.qimi.robot.system.service.RoleMenuService;
 import work.qimi.robot.system.service.RoleService;
@@ -57,7 +57,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
      * 获取菜单路由列表
      */
     @Override
-    public List<RouteVO> getCurrentUserRoutes() {
+    public List<RouteVo> getCurrentUserRoutes() {
 
         Set<String> roleCodes = SecurityUtils.getRoles();
 
@@ -84,7 +84,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
      * @param queryParams {@link MenuQuery}
      */
     @Override
-    public List<MenuVO> listMenus(MenuQuery queryParams) {
+    public List<MenuVo> listMenus(MenuQuery queryParams) {
 
         List<Menu> menus = this.list(new LambdaQueryWrapper<Menu>()
                 .like(StrUtil.isNotBlank(queryParams.getKeywords()), Menu::getName, queryParams.getKeywords())
@@ -326,13 +326,13 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
      * @param menuList 菜单列表
      * @return 菜单列表
      */
-    private List<MenuVO> buildMenuTree(Long parentId, List<Menu> menuList) {
+    private List<MenuVo> buildMenuTree(Long parentId, List<Menu> menuList) {
         return CollectionUtil.emptyIfNull(menuList)
                 .stream()
                 .filter(menu -> menu.getParentId().equals(parentId))
                 .map(entity -> {
-                    MenuVO menuVO = converterUtil.convert(entity, MenuVO.class);
-                    List<MenuVO> children = buildMenuTree(entity.getId(), menuList);
+                    MenuVo menuVO = converterUtil.convert(entity, MenuVo.class);
+                    List<MenuVo> children = buildMenuTree(entity.getId(), menuList);
                     menuVO.setChildren(children);
                     return menuVO;
                 }).toList();
@@ -345,13 +345,13 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
      * @param menuList 菜单列表
      * @return 路由层级列表
      */
-    private List<RouteVO> buildRoutes(Long parentId, List<Menu> menuList) {
-        List<RouteVO> routeList = new ArrayList<>();
+    private List<RouteVo> buildRoutes(Long parentId, List<Menu> menuList) {
+        List<RouteVo> routeList = new ArrayList<>();
 
         for (Menu menu : menuList) {
             if (menu.getParentId().equals(parentId)) {
-                RouteVO routeVO = toRouteVo(menu);
-                List<RouteVO> children = buildRoutes(menu.getId(), menuList);
+                RouteVo routeVO = toRouteVo(menu);
+                List<RouteVo> children = buildRoutes(menu.getId(), menuList);
                 if (!children.isEmpty()) {
                     routeVO.setChildren(children);
                 }
@@ -365,8 +365,8 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
     /**
      * 根据Route创建RouteVO
      */
-    private RouteVO toRouteVo(Menu menu) {
-        RouteVO routeVO = new RouteVO();
+    private RouteVo toRouteVo(Menu menu) {
+        RouteVo routeVO = new RouteVo();
         // 获取路由名称
         String routeName = menu.getRouteName();
         if (StrUtil.isBlank(routeName)) {
@@ -381,7 +381,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         routeVO.setRedirect(menu.getRedirect());
         routeVO.setComponent(menu.getComponent());
 
-        RouteVO.Meta meta = new RouteVO.Meta();
+        RouteVo.Meta meta = new RouteVo.Meta();
         meta.setTitle(menu.getName());
         meta.setIcon(menu.getIcon());
         meta.setHidden(StatusEnum.DISABLE.getValue().equals(menu.getVisible()));

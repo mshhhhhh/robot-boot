@@ -3,8 +3,8 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Log;
-import work.qimi.robot.system.model.vo.VisitStatsVO;
-import work.qimi.robot.system.model.vo.VisitTrendVO;
+import work.qimi.robot.system.model.vo.VisitStatsVo;
+import work.qimi.robot.system.model.vo.VisitTrendVo;
 
 import java.time.LocalDate;
 
@@ -22,11 +22,11 @@ public interface LogService extends IService<Log> {
      * @param startDate 开始时间
      * @param endDate   结束时间
      */
-    VisitTrendVO getVisitTrend(LocalDate startDate, LocalDate endDate);
+    VisitTrendVo getVisitTrend(LocalDate startDate, LocalDate endDate);
 
     /**
      * 获取访问统计
      */
-    VisitStatsVO getVisitStats();
+    VisitStatsVo getVisitStats();
 
 }

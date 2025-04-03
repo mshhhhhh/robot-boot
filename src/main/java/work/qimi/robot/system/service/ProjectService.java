@@ -3,6 +3,7 @@ package work.qimi.robot.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Project;
+import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 
@@ -15,5 +16,12 @@ import work.qimi.robot.system.model.vo.ProjectPageVo;
 public interface ProjectService extends IService<Project> {
 
     IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query);
+
+    /**
+     * 获取项目表单数据
+     * @param projectId 项目id
+     * @return 表单数据
+     */
+    ProjectForm getProjectFormData(Long projectId);
 }
 

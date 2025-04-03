@@ -4,6 +4,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 
 /**
  * @author 木生火
@@ -24,8 +26,8 @@ public class ProjectPageVo {
     @Schema(description = "项目人数")
     private Integer num;
 
-    @Schema(description = "项目进度")
-    private String progress;
+    @Schema(description = "归档时间")
+    private LocalDateTime archivedTime;
 
     @Schema(description = "项目状态")
     private String status;

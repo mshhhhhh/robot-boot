@@ -6,8 +6,8 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.form.DictForm;
 import work.qimi.robot.system.model.query.DictPageQuery;
-import work.qimi.robot.system.model.vo.DictPageVO;
-import work.qimi.robot.system.model.vo.DictVO;
+import work.qimi.robot.system.model.vo.DictPageVo;
+import work.qimi.robot.system.model.vo.DictVo;
 
 import java.util.List;
 
@@ -25,7 +25,7 @@ public interface DictService extends IService<Dict> {
      *
      * @return 字典列表
      */
-    List<DictVO> getAllDictWithData();
+    List<DictVo> getAllDictWithData();
 
     /**
      * 字典分页列表
@@ -33,7 +33,7 @@ public interface DictService extends IService<Dict> {
      * @param queryParams 分页查询对象
      * @return 字典分页列表
      */
-    Page<DictPageVO> getDictPage(DictPageQuery queryParams);
+    Page<DictPageVo> getDictPage(DictPageQuery queryParams);
 
     /**
      * 获取字典表单详情

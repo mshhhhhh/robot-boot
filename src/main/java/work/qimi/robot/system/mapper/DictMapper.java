@@ -6,8 +6,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.query.DictPageQuery;
-import work.qimi.robot.system.model.vo.DictPageVO;
-import work.qimi.robot.system.model.vo.DictVO;
+import work.qimi.robot.system.model.vo.DictPageVo;
+import work.qimi.robot.system.model.vo.DictVo;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public interface DictMapper extends BaseMapper<Dict> {
      *
      * @return 字典列表
      */
-    List<DictVO> getAllDictWithData();
+    List<DictVo> getAllDictWithData();
 
 
     /**
@@ -36,7 +36,7 @@ public interface DictMapper extends BaseMapper<Dict> {
      * @param queryParams 查询参数
      * @return 字典分页列表
      */
-    Page<DictPageVO> getDictPage(Page<DictPageVO> page, DictPageQuery queryParams);
+    Page<DictPageVo> getDictPage(Page<DictPageVo> page, DictPageQuery queryParams);
 
 }
 

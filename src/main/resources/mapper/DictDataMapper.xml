@@ -4,7 +4,7 @@
 
 
     <!-- 根据字典编码获取字典数据列表 -->
-    <select id="getDictDataList" resultType="work.qimi.robot.system.model.vo.DictVO$DictData">
+    <select id="getDictDataList" resultType="work.qimi.robot.system.model.vo.DictVo$DictData">
         SELECT value,
                label,
                tag_type
@@ -16,7 +16,7 @@
 
 
     <!-- 获取字典数据分页列表 -->
-    <select id="getDictDataPage" resultType="work.qimi.robot.system.model.vo.DictDataPageVO">
+    <select id="getDictDataPage" resultType="work.qimi.robot.system.model.vo.DictDataPageVo">
         SELECT
         id,
         dict_code,

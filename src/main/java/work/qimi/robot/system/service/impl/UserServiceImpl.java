@@ -23,9 +23,9 @@ import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.ProjectVo;
-import work.qimi.robot.system.model.vo.UserInfoVO;
-import work.qimi.robot.system.model.vo.UserPageVO;
-import work.qimi.robot.system.model.vo.UserProfileVO;
+import work.qimi.robot.system.model.vo.UserInfoVo;
+import work.qimi.robot.system.model.vo.UserPageVo;
+import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.*;
 
 import java.util.Arrays;
@@ -80,10 +80,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     /**
      * 获取登录用户信息
      *
-     * @return {@link UserInfoVO}   用户信息
+     * @return {@link UserInfoVo}   用户信息
      */
     @Override
-    public UserInfoVO getCurrentUserInfo() {
+    public UserInfoVo getCurrentUserInfo() {
 
         String username = SecurityUtils.getUsername();
 
@@ -108,7 +108,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * @return 用户信息
      */
     @Override
-    public IPage<UserPageVO> getUserPageInfo(UserPageQuery query) {
+    public IPage<UserPageVo> getUserPageInfo(UserPageQuery query) {
         return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(), query.getPageSize()), query, SecurityUtils.getUserId());
     }
 
@@ -119,9 +119,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      * @return 个人信息
      */
     @Override
-    public UserProfileVO getUserProfile(Long userId) {
+    public UserProfileVo getUserProfile(Long userId) {
         User user = this.getById(userId);
-        return converterUtil.convert(user, UserProfileVO.class);
+        return converterUtil.convert(user, UserProfileVo.class);
     }
 
     /**
@@ -132,7 +132,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public UserForm getUserFormData(Long userId) {
-        // 当前登录用户对象
+        // 要查询的用户对象
         User user = this.getById(userId);
         UserForm userForm = converterUtil.convert(user, UserForm.class);
 
@@ -159,14 +159,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             return userForm;
         }
         List<Project> projects = projectService.listByIds(projectIds);
-        Set<Long> teacherIds = projects.stream().map(Project::getUserId).collect(Collectors.toSet());
+        Set<Long> teacherIds = projects.stream().map(Project::getTeacherId).collect(Collectors.toSet());
         List<User> teacherList = this.listByIds(teacherIds);
         Map<Long, String> map = teacherList.stream().collect(Collectors.toMap(User::getId, User::getName));
 
         List<ProjectVo> projectVos = projects.stream().map(item -> {
             ProjectVo projectVo = new ProjectVo();
             BeanUtil.copyProperties(item, projectVo);
-            projectVo.setTeacherName(map.get(item.getUserId()));
+            projectVo.setTeacherName(map.get(item.getTeacherId()));
             return projectVo;
         }).toList();
 

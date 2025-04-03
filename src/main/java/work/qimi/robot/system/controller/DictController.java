@@ -11,11 +11,10 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.enums.LogModuleEnum;
 import work.qimi.robot.system.model.form.DictForm;
 import work.qimi.robot.system.model.query.DictPageQuery;
-import work.qimi.robot.system.model.vo.DictPageVO;
-import work.qimi.robot.system.model.vo.DictVO;
+import work.qimi.robot.system.model.vo.DictPageVo;
+import work.qimi.robot.system.model.vo.DictVo;
 import work.qimi.robot.system.service.DictService;
 
 import java.util.Arrays;
@@ -37,18 +36,18 @@ public class DictController {
 
     @Operation(summary = "所有字典列表")
     @GetMapping("/list")
-    public Result<List<DictVO>> getAllDictWithData() {
-        List<DictVO> list = dictService.getAllDictWithData();
+    public Result<List<DictVo>> getAllDictWithData() {
+        List<DictVo> list = dictService.getAllDictWithData();
         return Result.success(list);
     }
 
     @Operation(summary = "字典分页列表")
     @GetMapping("/page")
 //    @Log( value = "字典分页列表",module = LogModuleEnum.DICT)
-    public PageResult<DictPageVO> getDictPage(
+    public PageResult<DictPageVo> getDictPage(
             DictPageQuery queryParams
     ) {
-        Page<DictPageVO> result = dictService.getDictPage(queryParams);
+        Page<DictPageVo> result = dictService.getDictPage(queryParams);
         return PageResult.success(result);
     }
 

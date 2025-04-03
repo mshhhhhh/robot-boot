@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.Notice;
-import work.qimi.robot.system.model.vo.UserNoticePageVO;
+import work.qimi.robot.system.model.vo.UserNoticePageVo;
 
 /**
  * 通知公告服务类
@@ -20,5 +20,5 @@ public interface NoticeService extends IService<Notice> {
      * @param queryParams 查询参数
      * @return 通知公告分页列表
      */
-    IPage<UserNoticePageVO> getMyNoticePage(NoticePageQuery queryParams);
+    IPage<UserNoticePageVo> getMyNoticePage(NoticePageQuery queryParams);
 }

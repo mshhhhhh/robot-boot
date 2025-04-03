@@ -5,8 +5,8 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Menu;
 import work.qimi.robot.system.model.form.MenuForm;
 import work.qimi.robot.system.model.query.MenuQuery;
-import work.qimi.robot.system.model.vo.MenuVO;
-import work.qimi.robot.system.model.vo.RouteVO;
+import work.qimi.robot.system.model.vo.MenuVo;
+import work.qimi.robot.system.model.vo.RouteVo;
 
 
 import java.util.List;
@@ -22,9 +22,9 @@ public interface MenuService extends IService<Menu> {
     /**
      * 获取路由列表
      */
-    List<RouteVO> getCurrentUserRoutes();
+    List<RouteVo> getCurrentUserRoutes();
 
-    List<MenuVO> listMenus(MenuQuery queryParams);
+    List<MenuVo> listMenus(MenuQuery queryParams);
 
     List<Option<Long>> listMenuOptions(boolean onlyParent);
 

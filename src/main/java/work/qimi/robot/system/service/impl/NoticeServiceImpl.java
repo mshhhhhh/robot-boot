@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.NoticeMapper;
 import work.qimi.robot.system.model.query.NoticePageQuery;
-import work.qimi.robot.system.model.vo.UserNoticePageVO;
+import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
 import work.qimi.robot.system.service.UserNoticeService;
 import work.qimi.robot.system.model.entity.Notice;
@@ -32,7 +32,7 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
      * @return 通知公告分页列表
      */
     @Override
-    public IPage<UserNoticePageVO> getMyNoticePage(NoticePageQuery queryParams) {
+    public IPage<UserNoticePageVo> getMyNoticePage(NoticePageQuery queryParams) {
         queryParams.setUserId(SecurityUtils.getUserId());
         return userNoticeService.getMyNoticePage(
                 new Page<>(queryParams.getPageNum(), queryParams.getPageSize()),

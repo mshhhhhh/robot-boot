@@ -12,10 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.enums.LogModuleEnum;
 import work.qimi.robot.system.model.form.RoleForm;
 import work.qimi.robot.system.model.query.RolePageQuery;
-import work.qimi.robot.system.model.vo.RolePageVO;
+import work.qimi.robot.system.model.vo.RolePageVo;
 import work.qimi.robot.system.service.RoleService;
 
 import java.util.List;
@@ -37,10 +36,10 @@ public class RoleController {
     @Operation(summary = "角色分页列表")
     @GetMapping("/page")
 //    @Log(value = "角色分页列表", module = LogModuleEnum.ROLE)
-    public PageResult<RolePageVO> getRolePage(
+    public PageResult<RolePageVo> getRolePage(
             RolePageQuery queryParams
     ) {
-        Page<RolePageVO> result = roleService.getRolePage(queryParams);
+        Page<RolePageVo> result = roleService.getRolePage(queryParams);
         return PageResult.success(result);
     }
 

@@ -7,10 +7,9 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Role;
 import work.qimi.robot.system.model.form.RoleForm;
 import work.qimi.robot.system.model.query.RolePageQuery;
-import work.qimi.robot.system.model.vo.RolePageVO;
+import work.qimi.robot.system.model.vo.RolePageVo;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * 角色业务接口层
@@ -26,7 +25,7 @@ public interface RoleService extends IService<Role> {
      * @param queryParams
      * @return
      */
-    Page<RolePageVO> getRolePage(RolePageQuery queryParams);
+    Page<RolePageVo> getRolePage(RolePageQuery queryParams);
 
 
     /**

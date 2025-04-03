@@ -7,8 +7,8 @@ import work.qimi.robot.system.mapper.LogMapper;
 import work.qimi.robot.system.model.bo.VisitCount;
 import work.qimi.robot.system.model.bo.VisitStatsBO;
 import work.qimi.robot.system.model.entity.Log;
-import work.qimi.robot.system.model.vo.VisitStatsVO;
-import work.qimi.robot.system.model.vo.VisitTrendVO;
+import work.qimi.robot.system.model.vo.VisitStatsVo;
+import work.qimi.robot.system.model.vo.VisitTrendVo;
 import work.qimi.robot.system.service.LogService;
 
 import java.time.LocalDate;
@@ -34,8 +34,8 @@ public class LogServiceImpl extends ServiceImpl<LogMapper, Log> implements LogSe
      * @return
      */
     @Override
-    public VisitTrendVO getVisitTrend(LocalDate startDate, LocalDate endDate) {
-        VisitTrendVO visitTrend = new VisitTrendVO();
+    public VisitTrendVo getVisitTrend(LocalDate startDate, LocalDate endDate) {
+        VisitTrendVo visitTrend = new VisitTrendVo();
         List<String> dates = new ArrayList<>();
 
         // 获取日期范围内的日期
@@ -72,8 +72,8 @@ public class LogServiceImpl extends ServiceImpl<LogMapper, Log> implements LogSe
      * 访问量统计
      */
     @Override
-    public VisitStatsVO getVisitStats() {
-        VisitStatsVO result = new VisitStatsVO();
+    public VisitStatsVo getVisitStats() {
+        VisitStatsVo result = new VisitStatsVo();
 
         // 访客数统计(UV)
         VisitStatsBO uvStats = this.baseMapper.getUvStats();

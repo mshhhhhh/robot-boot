@@ -13,13 +13,12 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.core.security.util.SecurityUtils;
-import work.qimi.robot.system.enums.LogModuleEnum;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
-import work.qimi.robot.system.model.vo.UserInfoVO;
-import work.qimi.robot.system.model.vo.UserPageVO;
-import work.qimi.robot.system.model.vo.UserProfileVO;
+import work.qimi.robot.system.model.vo.UserInfoVo;
+import work.qimi.robot.system.model.vo.UserPageVo;
+import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.UserService;
 
 
@@ -56,25 +55,25 @@ public class UserController {
     @Operation(summary = "获取当前登录用户信息")
     @GetMapping("/me")
 //    @Log(value = "获取当前登录用户信息", module = LogModuleEnum.USER)
-    public Result<UserInfoVO> getCurrentUserInfo() {
-        UserInfoVO userInfoVO = userService.getCurrentUserInfo();
+    public Result<UserInfoVo> getCurrentUserInfo() {
+        UserInfoVo userInfoVO = userService.getCurrentUserInfo();
         return Result.success(userInfoVO);
     }
 
     @Operation(summary = "获取用户分页信息")
     @GetMapping("/page")
 //    @Log(value = "获取当前登录用户信息", module = LogModuleEnum.USER)
-    public PageResult<UserPageVO> getUserPageInfo(UserPageQuery query) {
-        IPage<UserPageVO> result = userService.getUserPageInfo(query);
+    public PageResult<UserPageVo> getUserPageInfo(UserPageQuery query) {
+        IPage<UserPageVo> result = userService.getUserPageInfo(query);
         return PageResult.success(result);
     }
 
     @Operation(summary = "获取个人中心用户信息")
     @GetMapping("/profile")
 //    @Log(value = "获取个人中心用户信息", module = LogModuleEnum.USER)
-    public Result<UserProfileVO> getUserProfile() {
+    public Result<UserProfileVo> getUserProfile() {
         Long userId = SecurityUtils.getUserId();
-        UserProfileVO userProfile = userService.getUserProfile(userId);
+        UserProfileVo userProfile = userService.getUserProfile(userId);
         return Result.success(userProfile);
     }
 

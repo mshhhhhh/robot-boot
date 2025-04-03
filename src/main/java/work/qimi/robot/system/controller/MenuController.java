@@ -12,8 +12,8 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.MenuForm;
 import work.qimi.robot.system.model.query.MenuQuery;
-import work.qimi.robot.system.model.vo.MenuVO;
-import work.qimi.robot.system.model.vo.RouteVO;
+import work.qimi.robot.system.model.vo.MenuVo;
+import work.qimi.robot.system.model.vo.RouteVo;
 import work.qimi.robot.system.service.MenuService;
 
 import java.util.List;
@@ -34,16 +34,16 @@ public class MenuController {
 
     @Operation(summary = "菜单路由列表")
     @GetMapping("/routes")
-    public Result<List<RouteVO>> getCurrentUserRoutes() {
-        List<RouteVO> routeList = menuService.getCurrentUserRoutes();
+    public Result<List<RouteVo>> getCurrentUserRoutes() {
+        List<RouteVo> routeList = menuService.getCurrentUserRoutes();
         return Result.success(routeList);
     }
 
     @Operation(summary = "菜单列表")
     @GetMapping
 //    @Log( value = "菜单列表",module = LogModuleEnum.MENU)
-    public Result<List<MenuVO>> listMenus(MenuQuery queryParams) {
-        List<MenuVO> menuList = menuService.listMenus(queryParams);
+    public Result<List<MenuVo>> listMenus(MenuQuery queryParams) {
+        List<MenuVo> menuList = menuService.listMenus(queryParams);
         return Result.success(menuList);
     }
 

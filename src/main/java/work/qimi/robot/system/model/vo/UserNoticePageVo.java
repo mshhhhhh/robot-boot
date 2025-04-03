@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @Schema(description = "用户公告VO")
-public class UserNoticePageVO {
+public class UserNoticePageVo {
 
     @Schema(description = "通知ID")
     private Long id;

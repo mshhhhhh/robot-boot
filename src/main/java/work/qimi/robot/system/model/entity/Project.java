@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import work.qimi.robot.common.base.BaseEntity;
 
+import java.time.LocalDateTime;
+
 /**
  * (Project)实体类
  *
@@ -19,7 +21,10 @@ import work.qimi.robot.common.base.BaseEntity;
 @Schema(name = "Project", description = "")
 public class Project extends BaseEntity {
     @Schema(description = "教师id")
-    private Long userId;
+    private Long teacherId;
+
+    @Schema(description = "队长id")
+    private Long captainId;
 
     @Schema(description = "项目名称")
     private String name;
@@ -28,13 +33,16 @@ public class Project extends BaseEntity {
     private String introduction;
 
     @Schema(description = "项目状态")
-    private String status;
+    private Integer status;
 
     @Schema(description = "项目人数")
-    private String num;
+    private Integer num;
 
     @Schema(description = "逻辑删除标识(0-未删除 1-已删除)")
     private Integer isDeleted;
+
+    @Schema(description = "归档时间")
+    private LocalDateTime archivedTime;
 
 
 }

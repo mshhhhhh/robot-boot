@@ -6,7 +6,6 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.hibernate.validator.constraints.Range;
-import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.vo.ProjectVo;
 
 import java.time.LocalDateTime;

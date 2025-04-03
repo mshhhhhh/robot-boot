@@ -12,10 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.enums.LogModuleEnum;
 import work.qimi.robot.system.model.form.DictDataForm;
 import work.qimi.robot.system.model.query.DictDataPageQuery;
-import work.qimi.robot.system.model.vo.DictDataPageVO;
+import work.qimi.robot.system.model.vo.DictDataPageVo;
 import work.qimi.robot.system.service.DictDataService;
 
 import java.util.List;
@@ -46,10 +45,10 @@ public class DictDataController {
     @Operation(summary = "字典数据分页列表")
     @GetMapping("/page")
 //    @Log( value = "字典数据分页列表",module = LogModuleEnum.DICT)
-    public PageResult<DictDataPageVO> getDictDataPage(
+    public PageResult<DictDataPageVo> getDictDataPage(
             DictDataPageQuery queryParams
     ) {
-        Page<DictDataPageVO> result = dictDataService.getDictDataPage(queryParams);
+        Page<DictDataPageVo> result = dictDataService.getDictDataPage(queryParams);
         return PageResult.success(result);
     }
 

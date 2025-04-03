@@ -2,7 +2,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="work.qimi.robot.system.mapper.DictMapper">
 
-    <resultMap id="DictWithDataMap" type="work.qimi.robot.system.model.vo.DictVO">
+    <resultMap id="DictWithDataMap" type="work.qimi.robot.system.model.vo.DictVo">
         <result column="name" property="name"/>
         <result column="dict_code" property="dictCode"/>
         <collection property="dictDataList"
@@ -26,7 +26,7 @@
 
 
     <!-- 字典分页列表 -->
-    <select id="getDictPage" resultType="work.qimi.robot.system.model.vo.DictPageVO">
+    <select id="getDictPage" resultType="work.qimi.robot.system.model.vo.DictPageVo">
         SELECT
         t1.id,
         t1.name,

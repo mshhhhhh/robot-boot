@@ -7,9 +7,9 @@ import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
-import work.qimi.robot.system.model.vo.UserInfoVO;
-import work.qimi.robot.system.model.vo.UserPageVO;
-import work.qimi.robot.system.model.vo.UserProfileVO;
+import work.qimi.robot.system.model.vo.UserInfoVo;
+import work.qimi.robot.system.model.vo.UserPageVo;
+import work.qimi.robot.system.model.vo.UserProfileVo;
 
 /**
  * 用户信息表(User)表服务接口
@@ -22,11 +22,11 @@ public interface UserService extends IService<User> {
 
     UserAuthInfo getByUsername(String username);
 
-    UserInfoVO getCurrentUserInfo();
+    UserInfoVo getCurrentUserInfo();
 
-    IPage<UserPageVO> getUserPageInfo(UserPageQuery query);
+    IPage<UserPageVo> getUserPageInfo(UserPageQuery query);
 
-    UserProfileVO getUserProfile(Long userId);
+    UserProfileVo getUserProfile(Long userId);
 
     UserForm getUserFormData(Long userId);
 

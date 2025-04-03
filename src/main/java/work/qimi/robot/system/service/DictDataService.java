@@ -6,7 +6,7 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.DictData;
 import work.qimi.robot.system.model.form.DictDataForm;
 import work.qimi.robot.system.model.query.DictDataPageQuery;
-import work.qimi.robot.system.model.vo.DictDataPageVO;
+import work.qimi.robot.system.model.vo.DictDataPageVo;
 
 import java.util.List;
 
@@ -34,7 +34,7 @@ public interface DictDataService extends IService<DictData> {
      * @param queryParams
      * @return
      */
-    Page<DictDataPageVO> getDictDataPage(DictDataPageQuery queryParams);
+    Page<DictDataPageVo> getDictDataPage(DictDataPageQuery queryParams);
 
 
     /**

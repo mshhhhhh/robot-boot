@@ -17,7 +17,7 @@ import java.util.List;
 @Schema(description = "字典数据分页对象")
 @Getter
 @Setter
-public class DictVO {
+public class DictVo {
 
     @Schema(description = "字典名称")
     private String name;

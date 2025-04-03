@@ -73,7 +73,7 @@
     </select>
 
 
-    <select id="getUserPageInfo" resultType="work.qimi.robot.system.model.vo.UserPageVO">
+    <select id="getUserPageInfo" resultType="work.qimi.robot.system.model.vo.UserPageVo">
         SELECT
         u.*,
         GROUP_CONCAT(r.id) AS roleIds,

@@ -20,7 +20,7 @@ import work.qimi.robot.system.mapper.RoleMapper;
 import work.qimi.robot.system.model.entity.RoleMenu;
 import work.qimi.robot.system.model.form.RoleForm;
 import work.qimi.robot.system.model.query.RolePageQuery;
-import work.qimi.robot.system.model.vo.RolePageVO;
+import work.qimi.robot.system.model.vo.RolePageVo;
 import work.qimi.robot.system.service.RoleMenuService;
 import work.qimi.robot.system.service.RoleService;
 import work.qimi.robot.system.model.entity.Role;
@@ -29,7 +29,6 @@ import work.qimi.robot.system.service.UserRoleService;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Set;
 
 /**
  * 角色业务实现类
@@ -51,7 +50,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements Ro
      * @return {@link Page <  RolePageVO  >} – 角色分页列表
      */
     @Override
-    public Page<RolePageVO> getRolePage(RolePageQuery queryParams) {
+    public Page<RolePageVo> getRolePage(RolePageQuery queryParams) {
         // 查询参数
         int pageNum = queryParams.getPageNum();
         int pageSize = queryParams.getPageSize();
@@ -72,7 +71,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements Ro
         );
 
         // 实体转换
-        return converterUtil.convertPage(rolePage, RolePageVO.class);
+        return converterUtil.convertPage(rolePage, RolePageVo.class);
 
     }
 

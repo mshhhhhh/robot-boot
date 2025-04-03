@@ -17,7 +17,7 @@ import java.time.LocalDateTime;
  */
 @Data
 @Schema(description = "系统日志分页VO")
-public class LogPageVO implements Serializable {
+public class LogPageVo implements Serializable {
 
     @Schema(description = "主键")
     private Long id;

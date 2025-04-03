@@ -13,7 +13,7 @@ import lombok.Setter;
 @Schema(description = "字典数据分页对象")
 @Getter
 @Setter
-public class DictDataPageVO {
+public class DictDataPageVo {
 
     @Schema(description = "字典数据ID")
     private Long id;

@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.model.vo.VisitStatsVO;
-import work.qimi.robot.system.model.vo.VisitTrendVO;
+import work.qimi.robot.system.model.vo.VisitStatsVo;
+import work.qimi.robot.system.model.vo.VisitTrendVo;
 import work.qimi.robot.system.service.LogService;
 
 import java.time.LocalDate;
@@ -33,20 +33,20 @@ public class LogController {
 
     @Operation(summary = "获取访问趋势")
     @GetMapping("/visit-trend")
-    public Result<VisitTrendVO> getVisitTrend(
+    public Result<VisitTrendVo> getVisitTrend(
             @Parameter(description = "开始时间", example = "yyyy-MM-dd") @RequestParam String startDate,
             @Parameter(description = "结束时间", example = "yyyy-MM-dd") @RequestParam String endDate
     ) {
         LocalDate start = LocalDate.parse(startDate);
         LocalDate end = LocalDate.parse(endDate);
-        VisitTrendVO data = logService.getVisitTrend(start, end);
+        VisitTrendVo data = logService.getVisitTrend(start, end);
         return Result.success(data);
     }
 
     @Operation(summary = "获取访问统计")
     @GetMapping("/visit-stats")
-    public Result<VisitStatsVO> getVisitStats() {
-        VisitStatsVO result = logService.getVisitStats();
+    public Result<VisitStatsVo> getVisitStats() {
+        VisitStatsVo result = logService.getVisitStats();
         return Result.success(result);
     }
 

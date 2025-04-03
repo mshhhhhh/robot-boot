@@ -7,8 +7,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.apache.ibatis.annotations.Mapper;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.UserNotice;
-import work.qimi.robot.system.model.vo.NoticePageVO;
-import work.qimi.robot.system.model.vo.UserNoticePageVO;
+import work.qimi.robot.system.model.vo.NoticePageVo;
+import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import org.apache.ibatis.annotations.Param;
 
 /**
@@ -25,5 +25,5 @@ public interface UserNoticeMapper extends BaseMapper<UserNotice> {
      * @param queryParams 查询参数
      * @return 通知公告分页列表
      */
-    IPage<UserNoticePageVO> getMyNoticePage(Page<NoticePageVO> page, @Param("queryParams") NoticePageQuery queryParams);
+    IPage<UserNoticePageVo> getMyNoticePage(Page<NoticePageVo> page, @Param("queryParams") NoticePageQuery queryParams);
 }

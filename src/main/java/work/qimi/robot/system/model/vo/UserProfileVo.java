@@ -11,7 +11,7 @@ import lombok.Data;
  */
 @Schema(description = "用户分页视图对象")
 @Data
-public class UserProfileVO {
+public class UserProfileVo {
 
     @Schema(description = "用户名")
     private String username;

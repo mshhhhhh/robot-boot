@@ -15,8 +15,8 @@ import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.entity.DictData;
 import work.qimi.robot.system.model.form.DictForm;
 import work.qimi.robot.system.model.query.DictPageQuery;
-import work.qimi.robot.system.model.vo.DictPageVO;
-import work.qimi.robot.system.model.vo.DictVO;
+import work.qimi.robot.system.model.vo.DictPageVo;
+import work.qimi.robot.system.model.vo.DictVo;
 import work.qimi.robot.system.service.DictDataService;
 import work.qimi.robot.system.service.DictService;
 
@@ -39,7 +39,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, Dict> implements Di
      * 获取字典列表（包含字典数据）
      */
     @Override
-    public List<DictVO> getAllDictWithData() {
+    public List<DictVo> getAllDictWithData() {
         return this.baseMapper.getAllDictWithData();
     }
 
@@ -49,7 +49,7 @@ public class DictServiceImpl extends ServiceImpl<DictMapper, Dict> implements Di
      * @param queryParams 分页查询对象
      */
     @Override
-    public Page<DictPageVO> getDictPage(DictPageQuery queryParams) {
+    public Page<DictPageVo> getDictPage(DictPageQuery queryParams) {
         // 查询参数
         int pageNum = queryParams.getPageNum();
         int pageSize = queryParams.getPageSize();
