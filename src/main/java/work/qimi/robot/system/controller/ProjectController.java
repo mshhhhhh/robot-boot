@@ -4,14 +4,13 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
+import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.service.ProjectService;
@@ -45,6 +44,24 @@ public class ProjectController {
     ) {
         ProjectForm formData = projectService.getProjectFormData(projectId);
         return Result.success(formData);
+    }
+
+    @Operation(summary = "修改项目基本信息")
+    @PutMapping(value = "/{id}")
+//    @PreAuthorize("@ss.hasPerm('sys:user:edit')")
+//    @Log(value = "修改用户", module = LogModuleEnum.USER)
+    public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm) {
+        boolean result = projectService.updateProject(projectForm);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "删除项目")
+    @DeleteMapping("/{ids}")
+    public Result<Void> deleteProjects(
+            @Parameter(description = "项目ID，多个以英文逗号(,)分割") @PathVariable String ids
+    ) {
+        boolean result = projectService.deleteProjects(ids);
+        return Result.judge(result);
     }
 
 }

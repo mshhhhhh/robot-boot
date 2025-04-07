@@ -44,13 +44,13 @@ public class UserController {
      *
      * @return 字符串
      */
-    @GetMapping("/a")
-    @PreAuthorize("@ss.hasPerm('sys:dept:123')")
-    // 如果这里跳过了认证，则不能鉴权
-    public String test() {
-        log.error("test");
-        return "test";
-    }
+//    @GetMapping("/a")
+//    @PreAuthorize("@ss.hasPerm('sys:dept:123')")
+//    // 如果这里跳过了认证，则不能鉴权
+//    public String test() {
+//        log.error("test");
+//        return "test";
+//    }
 
     @Operation(summary = "获取当前登录用户信息")
     @GetMapping("/me")
@@ -87,9 +87,9 @@ public class UserController {
         return Result.success(formData);
     }
 
-    @Operation(summary = "新增用户")
+    @Operation(summary = "注册用户")
     @PostMapping
-    @PreAuthorize("@ss.hasPerm('sys:user:add')")
+//    @PreAuthorize("@ss.hasPerm('sys:user:add')")
 //    @RepeatSubmit
 //    @Log(value = "新增用户", module = LogModuleEnum.USER)
     public Result<?> saveUser(

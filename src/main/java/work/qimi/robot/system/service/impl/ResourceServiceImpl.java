@@ -1,5 +1,7 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.lang.Assert;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -9,10 +11,15 @@ import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ResourceMapper;
 import work.qimi.robot.system.model.entity.Resource;
+import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * (Resource)表服务实现类
@@ -59,6 +66,37 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
     public ResourceFrom getResourceFormData(Long resourceId) {
         Resource resource = this.getById(resourceId);
         return converterUtil.convert(resource, ResourceFrom.class);
+    }
+
+    /**
+     * 修改资源
+     * @param resourceFrom 资源信息
+     * @return 修改结果
+     */
+    @Override
+    public boolean updateResource(ResourceFrom resourceFrom) {
+        // form -> entity
+        Resource entity = converterUtil.convert(resourceFrom, Resource.class);
+
+        // 修改资源
+        return this.updateById(entity);
+    }
+
+    /**
+     * 删除资源
+     *
+     * @param idsStr 资源id
+     * @return 结果
+     */
+    @Override
+    public boolean deleteResources(String idsStr) {
+        // todo 判断是否有人未还
+        Assert.isTrue(StrUtil.isNotBlank(idsStr), "删除的数据为空");
+        // 逻辑删除
+        List<Long> ids = Arrays.stream(idsStr.split(","))
+                .map(Long::parseLong)
+                .collect(Collectors.toList());
+        return this.removeByIds(ids);
     }
 }
 

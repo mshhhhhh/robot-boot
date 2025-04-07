@@ -15,6 +15,9 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class ResourceFrom {
+    @Schema(description = "设备id")
+    private Long id;
+
     @Schema(description = "设备名称")
     private String name;
 

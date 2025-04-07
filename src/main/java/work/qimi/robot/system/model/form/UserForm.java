@@ -67,7 +67,6 @@ public class UserForm {
     private List<Long> roleIds;
 
     @Schema(description="参加过的项目")
-    @NotEmpty(message = "用户角色不能为空")
     private List<ProjectVo> projectList;
 
 }

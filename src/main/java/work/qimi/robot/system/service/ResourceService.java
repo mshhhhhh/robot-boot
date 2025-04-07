@@ -2,6 +2,7 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.validation.Valid;
 import work.qimi.robot.system.model.entity.Resource;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
@@ -29,5 +30,19 @@ public interface ResourceService extends IService<Resource> {
      * @return 表单数据
      */
     ResourceFrom getResourceFormData(Long resourceId);
+
+    /**
+     * 修改资源
+     * @param resourceFrom 资源信息
+     * @return 是否成功
+     */
+    boolean updateResource(@Valid ResourceFrom resourceFrom);
+
+    /**
+     * 删除资源
+     * @param ids 资源id
+     * @return 结果
+     */
+    boolean deleteResources(String ids);
 }
 
