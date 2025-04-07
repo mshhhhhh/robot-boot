@@ -36,12 +36,6 @@ public interface UserMapper extends BaseMapper<User> {
      */
     UserForm getUserFormData(Long userId);
 
-    /**
-     * @param objectPage 分页数据
-     * @param query      查询条件
-     * @return 分页结果
-     */
 
-    IPage<UserPageVo> getUserPageInfo(Page<Object> objectPage, UserPageQuery query, Long userId);
 
 }

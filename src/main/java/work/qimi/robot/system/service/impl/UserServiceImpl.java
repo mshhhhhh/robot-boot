@@ -15,6 +15,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.constants.SystemConstants;
+import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
@@ -28,10 +29,7 @@ import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.*;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -109,7 +107,78 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
      */
     @Override
     public IPage<UserPageVo> getUserPageInfo(UserPageQuery query) {
-        return this.baseMapper.getUserPageInfo(new Page<>(query.getPageNum(), query.getPageSize()), query, SecurityUtils.getUserId());
+        // 获取当前用户id
+        Long userId = SecurityUtils.getUserId();
+
+        Page<User> page = new Page<>(query.getPageNum(), query.getPageSize());
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(query.getTeacherId() != null, User::getTeacherId, query.getTeacherId());
+        wrapper.like(query.getUsername() != null, User::getUsername, query.getUsername());
+        wrapper.like(query.getName() != null, User::getName, query.getName());
+        wrapper.eq(query.getStatus() != null, User::getStatus, query.getStatus());
+        wrapper.ge(query.getStartTime() != null, User::getCreateTime, query.getStartTime());
+        wrapper.le(query.getEndTime() != null, User::getCreateTime, query.getEndTime());
+        wrapper.orderByDesc(User::getId);
+
+        // 根据flag,不同角色不同数据
+        if (query.getFlag() == 0) {
+            wrapper.ne(User::getId, 0);
+        } else if (query.getFlag() == 1) {
+            wrapper.eq(User::getTeacherId, userId);
+        } else if (query.getFlag() == 2) {
+            User user = this.getById(userId);
+            wrapper.eq(User::getTeacherId, user.getTeacherId());
+        } else {
+            throw new BusinessException("查询错误!当前用户的角色不存在");
+        }
+
+        Page<User> userPage = this.page(page, wrapper);
+
+        // 如果为空则返回空
+        if (userPage.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        List<User> users = userPage.getRecords();
+
+        // 用户id
+        List<Long> userIds = users.stream().map(User::getId).toList();
+
+        // 角色id
+        List<UserRole> userRoleList = userRoleService.list(new LambdaQueryWrapper<UserRole>().in(UserRole::getUserId, userIds));
+
+        // 用户id对应角色id列表
+        Map<Long, List<Long>> userRoleMap = userRoleList.stream()
+                .collect(Collectors.groupingBy(
+                        // 按 userId 分组
+                        UserRole::getUserId,
+                        // 每组收集 roleId
+                        Collectors.mapping(UserRole::getRoleId, Collectors.toList())
+                ));
+
+        Set<Long> roleIds = userRoleList.stream().map(UserRole::getRoleId).collect(Collectors.toSet());
+        List<Role> roles = roleService.listByIds(roleIds);
+        // 角色id对应角色
+        Map<Long, String> map = roles.stream().collect(Collectors.toMap(Role::getId, Role::getName));
+
+
+        // 对象转换
+        List<UserPageVo> pageVoList = users.stream().map(user -> {
+            UserPageVo userPageVo = new UserPageVo();
+            BeanUtil.copyProperties(user, userPageVo);
+            // 此用户对应的角色列表
+            List<Long> roleList = userRoleMap.get(user.getId());
+
+            String roleNames = roleList.stream()
+                    .map(map::get) // map 是 roleId -> roleName 的映射
+                    .collect(Collectors.joining(","));
+
+            userPageVo.setRole(roleNames);
+            return userPageVo;
+        }).toList();
+
+        return new Page<UserPageVo>(userPage.getCurrent(), userPage.getSize(), userPage.getTotal()).setRecords(pageVoList);
     }
 
     /**
