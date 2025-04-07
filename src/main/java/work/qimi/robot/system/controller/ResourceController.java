@@ -6,18 +6,13 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ResourceFrom;
-import work.qimi.robot.system.model.form.RoleForm;
-import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
-import work.qimi.robot.system.service.RoleService;
 
 /**
  * (Resource)表控制层
@@ -28,7 +23,7 @@ import work.qimi.robot.system.service.RoleService;
 @Tag(name = "09.设备接口")
 @RestController
 @RequestMapping("/api/v1/resource")
-public class ResourceController   {
+public class ResourceController {
 
     @Resource
     private ResourceService resourceService;

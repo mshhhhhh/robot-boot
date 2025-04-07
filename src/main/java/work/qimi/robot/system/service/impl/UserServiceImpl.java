@@ -22,6 +22,7 @@ import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
 import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.UserForm;
+import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.ProjectVo;
 import work.qimi.robot.system.model.vo.UserInfoVo;
@@ -247,30 +248,35 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     /**
      * 新增用户
      *
-     * @param userForm 用户表单对象
+     * @param userRegisterForm 用户表单对象
      * @return true|false
      */
     @Override
-    public boolean saveUser(UserForm userForm) {
+    public boolean saveUser(UserRegisterForm userRegisterForm) {
 
-        String username = userForm.getUsername();
+        String username = userRegisterForm.getUsername();
 
         long count = this.count(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
         Assert.isTrue(count == 0, "用户名已存在");
 
         // 实体转换 form->entity
-        User entity = converterUtil.convert(userForm, User.class);
+        User entity = converterUtil.convert(userRegisterForm, User.class);
 
         // 设置默认加密密码
         String defaultEncryptPwd = passwordEncoder.encode(SystemConstants.DEFAULT_PASSWORD);
         entity.setPassword(defaultEncryptPwd);
+
+        // 设置角色
+        if (username.length() == 5) {
+
+        }
 
         // 新增用户
         boolean result = this.save(entity);
 
         if (result) {
             // 保存用户角色
-            userRoleService.saveUserRoles(entity.getId(), userForm.getRoleIds());
+            userRoleService.saveUserRoles(entity.getId(), username.length() == 5 ? new ArrayList<>(List.of(2L)) : new ArrayList<>(List.of(4L)));
         }
         return result;
     }

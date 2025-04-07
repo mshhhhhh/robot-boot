@@ -11,15 +11,18 @@ import work.qimi.robot.system.service.UserRoleService;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * @author 木生火
+ */
 @Service
 public class UserRoleServiceImpl extends ServiceImpl<UserRoleMapper, UserRole> implements UserRoleService {
 
     /**
      * 保存用户角色
      *
-     * @param userId
-     * @param roleIds
-     * @return
+     * @param userId 用户id
+     * @param roleIds 角色列表
+     * @return 保存结果
      */
     @Override
     public boolean saveUserRoles(Long userId, List<Long> roleIds) {

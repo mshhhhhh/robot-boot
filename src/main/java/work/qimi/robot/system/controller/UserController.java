@@ -15,6 +15,7 @@ import work.qimi.robot.common.result.Result;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
+import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
@@ -93,9 +94,9 @@ public class UserController {
 //    @RepeatSubmit
 //    @Log(value = "新增用户", module = LogModuleEnum.USER)
     public Result<?> saveUser(
-            @RequestBody @Valid UserForm userForm
+            @RequestBody @Valid UserRegisterForm userRegisterForm
     ) {
-        boolean result = userService.saveUser(userForm);
+        boolean result = userService.saveUser(userRegisterForm);
         return Result.judge(result);
     }
 

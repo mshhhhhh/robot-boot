@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
+import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
@@ -30,7 +31,7 @@ public interface UserService extends IService<User> {
 
     UserForm getUserFormData(Long userId);
 
-    boolean saveUser(@Valid UserForm userForm);
+    boolean saveUser(@Valid UserRegisterForm userRegisterForm);
 
     boolean updateUser(Long userId, @Valid UserForm userForm);
 
