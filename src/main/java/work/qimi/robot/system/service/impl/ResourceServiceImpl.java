@@ -8,14 +8,18 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ResourceMapper;
+import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.entity.Resource;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.entity.UserResource;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
+import work.qimi.robot.system.service.UserResourceService;
 
 import java.util.Arrays;
 import java.util.List;
@@ -32,6 +36,8 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
     @Autowired
     private ConverterUtil converterUtil;
+    @Autowired
+    private UserResourceService userResourceService;
 
     /**
      * 管理员获取资源列表
@@ -90,13 +96,54 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
      */
     @Override
     public boolean deleteResources(String idsStr) {
-        // todo 判断是否有人未还
         Assert.isTrue(StrUtil.isNotBlank(idsStr), "删除的数据为空");
-        // 逻辑删除
+
+        // 资源id
         List<Long> ids = Arrays.stream(idsStr.split(","))
                 .map(Long::parseLong)
                 .collect(Collectors.toList());
+
+        // 判断是否有人未还
+        LambdaQueryWrapper<UserResource> wrapper = new LambdaQueryWrapper<>();
+        wrapper.in(UserResource::getResourceId, ids);
+        List<UserResource> list = userResourceService.list(wrapper);
+
+        // 如果不为消耗品,并且未归还则不能删除
+        if (list.isEmpty()) {
+            return this.removeByIds(ids);
+        }
+
+        for (UserResource userResource : list) {
+            if (userResource.getIsReturn() == 0) {
+                throw new BusinessException("资源未归还!");
+            }
+        }
+
+        // 逻辑删除
         return this.removeByIds(ids);
+    }
+
+    /**
+     * 添加资源
+     *
+     * @param resourceFrom 资源信息
+     * @return 是否成功
+     */
+    @Override
+    public boolean saveResource(ResourceFrom resourceFrom) {
+        // 保存资源
+        Resource entity = converterUtil.convert(resourceFrom, Resource.class);
+
+        // 校验 name 是否唯一
+        String name = entity.getName();
+
+        long count = this.count(new LambdaQueryWrapper<Resource>()
+                .eq(Resource::getName, name)
+        );
+
+        Assert.isTrue(count == 0, "设备名称已存在!");
+
+        return this.save(entity);
     }
 }
 

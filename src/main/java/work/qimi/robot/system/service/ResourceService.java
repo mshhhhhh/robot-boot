@@ -44,5 +44,13 @@ public interface ResourceService extends IService<Resource> {
      * @return 结果
      */
     boolean deleteResources(String ids);
+
+
+    /**
+     * 添加资源
+     * @param resourceFrom 资源信息
+     * @return 是否成功
+     */
+    boolean saveResource(@Valid ResourceFrom resourceFrom);
 }
 

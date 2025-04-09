@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ResourceFrom;
+import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
@@ -60,6 +61,13 @@ public class ResourceController {
             @Parameter(description = "资源ID，多个以英文逗号(,)分割") @PathVariable String ids
     ) {
         boolean result = resourceService.deleteResources(ids);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "新增资源")
+    @PostMapping
+    public Result<?> saveResource(@RequestBody @Valid ResourceFrom resourceFrom) {
+        boolean result = resourceService.saveResource(resourceFrom);
         return Result.judge(result);
     }
 
