@@ -118,8 +118,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         wrapper.like(query.getUsername() != null, User::getUsername, query.getUsername());
         wrapper.like(query.getName() != null, User::getName, query.getName());
         wrapper.eq(query.getStatus() != null, User::getStatus, query.getStatus());
-        wrapper.ge(query.getTimes() != null && query.getTimes().get(0) != null, User::getCreateTime, query.getTimes().get(0));
-        wrapper.le(query.getTimes() != null && query.getTimes().get(1) != null, User::getCreateTime, query.getTimes().get(1));
+        if (query.getTimes() != null) {
+            wrapper.ge(query.getTimes().get(0) != null, User::getCreateTime, query.getTimes().get(0));
+        }
+        if (query.getTimes() != null) {
+            wrapper.le(query.getTimes().get(1) != null, User::getCreateTime, query.getTimes().get(1));
+        }
         wrapper.orderByDesc(User::getId);
 
         // 如果要根据角色查询,则需特殊处理
