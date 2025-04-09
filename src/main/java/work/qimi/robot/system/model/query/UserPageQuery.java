@@ -6,6 +6,7 @@ import lombok.EqualsAndHashCode;
 import work.qimi.robot.common.base.BasePageQuery;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * @author 木生火
@@ -24,11 +25,8 @@ public class UserPageQuery extends BasePageQuery {
     @Schema(description = "状态 0禁用/1启用")
     private Integer status;
 
-    @Schema(description = "开始时间")
-    private LocalDateTime startTime;
-
-    @Schema(description = "结束时间")
-    private LocalDateTime endTime;
+    @Schema(description = "开始/结束时间")
+    private List<LocalDateTime> times;
 
     @Schema(description = "教师id")
     private Integer teacherId;
