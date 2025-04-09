@@ -31,6 +31,9 @@ public class UserPageQuery extends BasePageQuery {
     @Schema(description = "教师id")
     private Integer teacherId;
 
+    @Schema(description = "角色id")
+    private Integer roleId;
+
     @Schema(description = "0管理员/1老师/2学生")
     private Integer flag;
 }

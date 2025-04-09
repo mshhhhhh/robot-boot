@@ -122,6 +122,18 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         wrapper.le(query.getTimes().get(1) != null, User::getCreateTime, query.getTimes().get(1));
         wrapper.orderByDesc(User::getId);
 
+        // 如果要根据角色查询,则需特殊处理
+        if (query.getRoleId() != null) {
+            LambdaQueryWrapper<UserRole> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.eq(UserRole::getRoleId, query.getRoleId());
+            List<UserRole> userRoleList = userRoleService.list(queryWrapper);
+            if (!userRoleList.isEmpty()) {
+                // 如果用户角色列表不为空,则获取用户id
+                List<Long> userIds = userRoleList.stream().map(UserRole::getUserId).toList();
+                wrapper.in(User::getId, userIds);
+            }
+        }
+
         // 根据flag,不同角色不同数据
         if (query.getFlag() == 0) {
             wrapper.ne(User::getId, 0);
