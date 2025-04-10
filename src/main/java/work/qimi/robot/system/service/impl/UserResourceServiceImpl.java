@@ -65,6 +65,10 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         // 如果是消耗品,无需归还,否则未归还
         entity.setIsReturn(resource.getIsSupplies() ? 2 : 0);
 
+        // 减去资源数量
+        resource.setNumber(resource.getNumber() - resourceBorrowFrom.getBorrowNum());
+        resourceService.updateById(resource);
+
         // 入库
         return this.save(entity);
     }
