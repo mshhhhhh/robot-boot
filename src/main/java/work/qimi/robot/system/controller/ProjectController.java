@@ -15,6 +15,9 @@ import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.service.ProjectService;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * (Project)表控制层
  *
@@ -62,6 +65,13 @@ public class ProjectController {
     ) {
         boolean result = projectService.deleteProjects(ids);
         return Result.judge(result);
+    }
+
+    @Operation(summary = "获取教师总数,项目总数,项目成员总数,归档项目占总项目比例")
+    @GetMapping("/getTotal")
+    public Result<Map<String,Integer>> getTotal() {
+        Map<String,Integer> result = projectService.getTotal();
+        return Result.success(result);
     }
 
 }

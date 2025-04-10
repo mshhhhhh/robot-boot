@@ -9,6 +9,9 @@ import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * (Project)表服务接口
  *
@@ -39,5 +42,11 @@ public interface ProjectService extends IService<Project> {
      * @return 是否删除成功
      */
     boolean deleteProjects(String idsStr);
+
+    /**
+     * 获取教师总数,项目总数,项目成员总数,归档项目占总项目比例
+     * @return 项目总数等
+     */
+    Map<String,Integer> getTotal();
 }
 

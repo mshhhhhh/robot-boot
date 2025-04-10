@@ -21,10 +21,7 @@ import work.qimi.robot.system.model.vo.TaskVo;
 import work.qimi.robot.system.model.vo.UserProjectVo;
 import work.qimi.robot.system.service.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -42,9 +39,13 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     @Autowired
     private ProjectNodeService projectNodeService;
     @Autowired
+    private UserRoleService userRoleService;
+    @Autowired
     private UserProjectService userProjectService;
     @Autowired
     private TaskService taskService;
+    @Autowired
+    private ProjectService projectService;
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
@@ -102,7 +103,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         lambdaQueryWrapper.in(Task::getUserId, userList);
         List<Task> tasks = taskService.list(lambdaQueryWrapper);
         // 如果任务列表为空直接返回成员
-        if (tasks.isEmpty()){
+        if (tasks.isEmpty()) {
             List<UserProjectVo> userProjectVos = converterUtil.convertList(users, UserProjectVo.class);
             projectForm.setUsers(userProjectVos);
             return projectForm;
@@ -162,6 +163,53 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
                 .map(Long::parseLong)
                 .collect(Collectors.toList());
         return this.removeByIds(ids);
+    }
+
+    /**
+     * 获取教师总数,项目总数,项目成员总数,归档项目占总项目比例
+     *
+     * @return 项目总数等
+     */
+    @Override
+    public Map<String, Integer> getTotal() {
+        // 教师数量
+        List<UserRole> list = userRoleService.list(new LambdaQueryWrapper<UserRole>().eq(UserRole::getRoleId, 2));
+
+        int teachers = 0;
+        if (!list.isEmpty()) {
+            teachers = list.size();
+        }
+
+
+        // 项目成员数量
+        List<UserProject> userProjectList = userProjectService.list();
+        int persons = 0;
+
+        if (!userProjectList.isEmpty()) {
+            persons = userProjectList.stream().map(UserProject::getUserId).collect(Collectors.toSet()).size();
+        }
+
+
+        // 项目总数
+        List<Project> projectList = projectService.list();
+        int projectNums = 0;
+
+        // 归档项目数量
+        int archivedNums = 0;
+
+        if (!projectList.isEmpty()) {
+            projectNums = projectList.size();
+            archivedNums = projectList.stream().filter(item -> item.getStatus() == 2).toList().size();
+        }
+
+        HashMap<String, Integer> map = new HashMap<>();
+        map.put("teachers", teachers);
+        map.put("persons", persons);
+        map.put("projectNums", projectNums);
+        map.put("archivedNums", archivedNums);
+
+
+        return map;
     }
 }
 
