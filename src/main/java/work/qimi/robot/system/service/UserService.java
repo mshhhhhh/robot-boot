@@ -3,6 +3,7 @@ package work.qimi.robot.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.UserForm;
@@ -11,6 +12,8 @@ import work.qimi.robot.system.model.query.UserPageQuery;
 import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
+
+import java.util.List;
 
 /**
  * 用户信息表(User)表服务接口
@@ -36,4 +39,6 @@ public interface UserService extends IService<User> {
     boolean updateUser(Long userId, @Valid UserForm userForm);
 
     boolean deleteUsers(String ids);
+
+    List<Option<Long>> listTeacherOptions();
 }

@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.constants.SystemConstants;
 import work.qimi.robot.common.exception.BusinessException;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
@@ -344,6 +345,21 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .map(Long::parseLong)
                 .collect(Collectors.toList());
         return this.removeByIds(ids);
+
+    }
+
+    @Override
+    public List<Option<Long>> listTeacherOptions() {
+
+        // 教师角色id是2
+        List<Long> teacherIds = userRoleService
+                .list(new LambdaQueryWrapper<UserRole>()
+                        .eq(UserRole::getRoleId, 2L))
+                .stream()
+                .map(UserRole::getUserId)
+                .toList();
+
+        return this.listByIds(teacherIds).stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
 
     }
 

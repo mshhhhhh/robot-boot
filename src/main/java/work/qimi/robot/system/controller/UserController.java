@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.core.security.util.SecurityUtils;
@@ -21,6 +22,8 @@ import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.UserService;
+
+import java.util.List;
 
 
 /**
@@ -135,6 +138,14 @@ public class UserController {
                 .set(User::getStatus, status)
         );
         return Result.judge(result);
+    }
+
+
+    @Operation(summary = "教师下拉列表")
+    @GetMapping("/teachers")
+    public Result<List<Option<Long>>> listTeacherOptions() {
+        List<Option<Long>> list = userService.listTeacherOptions();
+        return Result.success(list);
     }
 
 }
