@@ -273,6 +273,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         String username = userRegisterForm.getUsername();
 
+        Assert.isTrue(username.length() == 5 || username.length() == 10, "教务网中无此用户!请输入正确学号/工号!");
+
         long count = this.count(new LambdaQueryWrapper<User>().eq(User::getUsername, username));
         Assert.isTrue(count == 0, "用户名已存在");
 
@@ -280,13 +282,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User entity = converterUtil.convert(userRegisterForm, User.class);
 
         // 设置默认加密密码
-        String defaultEncryptPwd = passwordEncoder.encode(SystemConstants.DEFAULT_PASSWORD);
+        String defaultEncryptPwd = passwordEncoder.encode(userRegisterForm.getPassword());
         entity.setPassword(defaultEncryptPwd);
-
-        // 设置角色
-        if (username.length() == 5) {
-
-        }
 
         // 新增用户
         boolean result = this.save(entity);
