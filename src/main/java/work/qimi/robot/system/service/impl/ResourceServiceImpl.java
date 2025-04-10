@@ -25,6 +25,7 @@ import work.qimi.robot.system.service.UserResourceService;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -87,6 +88,34 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
         // form -> entity
         Resource entity = converterUtil.convert(resourceFrom, Resource.class);
 
+        // 获取原本的资源
+        Resource resource = this.getById(resourceFrom.getId());
+
+        // 如果数量不一致,需要修改剩余数量
+        if (!Objects.equals(resource.getNumber(), resourceFrom.getNumber())) {
+            int i = resource.getNumber() - resourceFrom.getNumber();
+            if (i > 0) {
+                // 数量减少,需要判断减少数量是否大于剩余数量
+                if (resource.getRemainNum() - i < 0) {
+                    // 报错
+                    throw new BusinessException("减少数量不能小于剩余数量!");
+                }
+                entity.setRemainNum(resource.getRemainNum() - i);
+
+            } else {
+                // 数量增加
+                entity.setRemainNum(resource.getRemainNum() - i);
+            }
+        }
+
+        // 如果想改是否是消耗品
+        if (!Objects.equals(resource.getIsSupplies(), resourceFrom.getIsSupplies())) {
+            // 判断剩余数量和总量是否相等,相等才能修改
+            if (!Objects.equals(resource.getRemainNum(), resource.getNumber())) {
+                throw new BusinessException("资源已被借出,是否是消耗品不能修改!");
+            }
+        }
+
         // 修改资源
         return this.updateById(entity);
     }
@@ -139,6 +168,9 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
         // 校验 name 是否唯一
         String name = entity.getName();
+
+        // 设置剩余数量
+        entity.setRemainNum(entity.getNumber());
 
         long count = this.count(new LambdaQueryWrapper<Resource>()
                 .eq(Resource::getName, name)

@@ -48,7 +48,8 @@ public class ResourceController {
 
     @Operation(summary = "修改资源信息")
     @PutMapping(value = "/{id}")
-    public Result<?> updateResource(@RequestBody @Valid ResourceFrom resourceFrom) {
+    public Result<?> updateResource(@Parameter(description = "资源id") @PathVariable Long id, @RequestBody @Valid ResourceFrom resourceFrom) {
+        resourceFrom.setId(id);
         boolean result = resourceService.updateResource(resourceFrom);
         return Result.judge(result);
     }

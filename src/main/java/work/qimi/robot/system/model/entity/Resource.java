@@ -1,6 +1,8 @@
 package work.qimi.robot.system.model.entity;
 
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -28,7 +30,7 @@ public class Resource extends BaseEntity {
     private Integer number;
 
     @Schema(description = "剩余数量")
-    private String remainNum;
+    private Integer remainNum;
 
     @Schema(description = "存放位置")
     private String location;
@@ -37,9 +39,11 @@ public class Resource extends BaseEntity {
     private Boolean isSupplies;
 
     @Schema(description = "创建人ID")
+    @TableField(fill = FieldFill.INSERT)
     private Long createBy;
 
     @Schema(description = "更新人ID")
+    @TableField(fill = FieldFill.UPDATE)
     private Long updateBy;
 
     @Schema(description = "是否删除（0: 未删除, 1: 已删除）")

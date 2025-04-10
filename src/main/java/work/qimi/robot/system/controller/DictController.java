@@ -62,7 +62,7 @@ public class DictController {
 
     @Operation(summary = "新增字典")
     @PostMapping
-    @PreAuthorize("@ss.hasPerm('sys:dict:add')")
+//    @PreAuthorize("@ss.hasPerm('sys:dict:add')")
 //    @RepeatSubmit
     public Result<?> saveDict(@Valid @RequestBody DictForm formData) {
         boolean result = dictService.saveDict(formData);
