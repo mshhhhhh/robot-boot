@@ -49,7 +49,6 @@ public class UserRegisterForm {
     private String institute;
 
     @Schema(description="专业")
-    @NotBlank(message = "专业不能为空")
     private String major;
 
     @Schema(description="班级")
