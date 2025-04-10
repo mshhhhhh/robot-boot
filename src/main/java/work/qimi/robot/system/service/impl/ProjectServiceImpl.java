@@ -44,8 +44,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     private UserProjectService userProjectService;
     @Autowired
     private TaskService taskService;
-    @Autowired
-    private ProjectService projectService;
+
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
@@ -191,7 +190,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
 
         // 项目总数
-        List<Project> projectList = projectService.list();
+        List<Project> projectList = this.list();
         int projectNums = 0;
 
         // 归档项目数量
