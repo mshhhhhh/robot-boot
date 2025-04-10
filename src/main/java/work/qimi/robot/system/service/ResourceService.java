@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
 import work.qimi.robot.system.model.entity.Resource;
+import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
@@ -52,5 +53,7 @@ public interface ResourceService extends IService<Resource> {
      * @return 是否成功
      */
     boolean saveResource(@Valid ResourceFrom resourceFrom);
+
+
 }
 

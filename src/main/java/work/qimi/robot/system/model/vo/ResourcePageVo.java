@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
  * @author 木生火
  * @since 2025-03-23
  */
-@Schema(description = "团队数据分页对象")
+@Schema(description = "资源数据分页对象")
 @Getter
 @Setter
 public class ResourcePageVo {

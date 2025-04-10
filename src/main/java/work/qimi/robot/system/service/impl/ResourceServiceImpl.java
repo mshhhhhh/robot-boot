@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
@@ -15,6 +16,7 @@ import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.entity.Resource;
 import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.entity.UserResource;
+import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
@@ -37,6 +39,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
     @Autowired
     private ConverterUtil converterUtil;
     @Autowired
+    @Lazy
     private UserResourceService userResourceService;
 
     /**
@@ -145,5 +148,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
         return this.save(entity);
     }
+
+
 }
 

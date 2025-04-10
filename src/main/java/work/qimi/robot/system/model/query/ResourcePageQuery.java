@@ -11,7 +11,7 @@ import work.qimi.robot.common.base.BasePageQuery;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
-@Schema(description ="团队信息分页查询对象")
+@Schema(description ="资源信息分页查询对象")
 public class ResourcePageQuery extends BasePageQuery {
 
     @Schema(description = "设备名称")

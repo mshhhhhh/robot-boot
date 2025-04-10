@@ -23,25 +23,31 @@ public class UserResource extends BaseEntity {
 
     @Schema(description = "资源id")
     private Long resourceId;
-    
+
     @Schema(description = "用户id")
     private Long userId;
-    
+
     @Schema(description = "审批教师id")
     private Long teacherId;
-    
-    @Schema(description = "借用时间")
-    private LocalDateTime borrowTime;
-    
+
+    @Schema(description = "预计归还时间")
+    private LocalDateTime expectedReturnTime;
+
+    @Schema(description = "实际归还时间")
+    private LocalDateTime actualReturnTime;
+
     @Schema(description = "是否归还")
     private Integer isReturn;
-    
+
     @Schema(description = "借用数量")
     private Integer borrowNum;
 
+    @Schema(description = "借用原因")
+    private Integer borrowReason;
+
     @Schema(description = "是否删除（0: 未删除, 1: 已删除）")
     private Integer isDeleted;
-    
+
 
 }
 
