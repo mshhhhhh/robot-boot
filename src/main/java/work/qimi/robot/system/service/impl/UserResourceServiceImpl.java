@@ -3,6 +3,7 @@ package work.qimi.robot.system.service.impl;
 import cn.hutool.core.lang.Assert;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -101,6 +102,12 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
      */
     @Override
     public IPage<UserResourcePageVo> getAllUserResourcePage(UserResourcePageQuery userResourcePageQuery) {
+        Page<UserResource> page = new Page<>(userResourcePageQuery.getPageNum(), userResourcePageQuery.getPageSize());
+
+        LambdaQueryWrapper<UserResource> wrapper = new LambdaQueryWrapper<>();
+
+        wrapper.eq(userResourcePageQuery.getResourceId() != null, UserResource::getResourceId, userResourcePageQuery.getResourceId());
+
 
         return null;
     }
