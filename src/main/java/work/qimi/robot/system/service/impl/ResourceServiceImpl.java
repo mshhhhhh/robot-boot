@@ -10,13 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.exception.BusinessException;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ResourceMapper;
-import work.qimi.robot.system.model.entity.Dict;
 import work.qimi.robot.system.model.entity.Resource;
-import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.entity.UserResource;
-import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
@@ -80,6 +78,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
     /**
      * 修改资源
+     *
      * @param resourceFrom 资源信息
      * @return 修改结果
      */
@@ -179,6 +178,21 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
         Assert.isTrue(count == 0, "设备名称已存在!");
 
         return this.save(entity);
+    }
+
+
+    /**
+     * 获取资源下拉列表
+     *
+     * @return 下拉选项
+     */
+    @Override
+    public List<Option<Long>> listResourceOptions() {
+        List<Resource> resourceList = this.list();
+        if (resourceList.isEmpty()) {
+            return List.of();
+        }
+        return resourceList.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
     }
 
 

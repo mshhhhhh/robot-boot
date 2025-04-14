@@ -3,11 +3,13 @@ package work.qimi.robot.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Resource;
-import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
+
+import java.util.List;
 
 /**
  * (Resource)表服务接口
@@ -54,6 +56,10 @@ public interface ResourceService extends IService<Resource> {
      */
     boolean saveResource(@Valid ResourceFrom resourceFrom);
 
-
+    /**
+     * 获取资源下拉列表
+     * @return 下拉选项
+     */
+    List<Option<Long>> listResourceOptions();
 }
 

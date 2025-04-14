@@ -20,10 +20,11 @@ public class UserResourcePageQuery extends BasePageQuery {
     @Schema(description = "设备id")
     private Long resourceId;
 
-    @Schema(description = "状态 0禁用/1启用")
+    @Schema(description = "状态  0未归还1已归还2无需归还")
     private Integer status;
 
     @Schema(description = "开始/结束时间")
     private List<LocalDate> times;
+
 
 }

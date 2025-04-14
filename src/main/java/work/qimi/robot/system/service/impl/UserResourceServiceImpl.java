@@ -10,17 +10,14 @@ import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.UserResourceMapper;
-import work.qimi.robot.system.model.entity.Resource;
-import work.qimi.robot.system.model.entity.User;
-import work.qimi.robot.system.model.entity.UserResource;
+import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.query.UserResourcePageQuery;
 import work.qimi.robot.system.model.vo.UserResourcePageVo;
-import work.qimi.robot.system.service.ResourceService;
-import work.qimi.robot.system.service.UserResourceService;
-import work.qimi.robot.system.service.UserService;
+import work.qimi.robot.system.service.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 /**
  * (UserResource)表服务实现类
@@ -37,6 +34,10 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
     private UserService userService;
     @Autowired
     private ResourceService resourceService;
+    @Autowired
+    private UserRoleService userRoleService;
+    @Autowired
+    private RoleService roleService;
 
     /**
      * 借用资源
@@ -105,11 +106,41 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         Page<UserResource> page = new Page<>(userResourcePageQuery.getPageNum(), userResourcePageQuery.getPageSize());
 
         LambdaQueryWrapper<UserResource> wrapper = new LambdaQueryWrapper<>();
-
         wrapper.eq(userResourcePageQuery.getResourceId() != null, UserResource::getResourceId, userResourcePageQuery.getResourceId());
+        wrapper.eq(userResourcePageQuery.getStatus() != null, UserResource::getIsReturn, userResourcePageQuery.getStatus());
+        if (userResourcePageQuery.getTimes() != null && !userResourcePageQuery.getTimes().isEmpty()) {
+            wrapper.ge(userResourcePageQuery.getTimes().get(0) != null, UserResource::getCreateTime, userResourcePageQuery.getTimes().get(0));
+        }
+        if (userResourcePageQuery.getTimes() != null && !userResourcePageQuery.getTimes().isEmpty()) {
+            wrapper.le(userResourcePageQuery.getTimes().get(1) != null, UserResource::getCreateTime, userResourcePageQuery.getTimes().get(1));
+        }
+
+        // 获取当前用户id
+        Long userId = SecurityUtils.getUserId();
+
+        List<UserRole> userRoleList = userRoleService.list(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId, userId));
+        List<Long> roleList = userRoleList.stream().map(UserRole::getRoleId).toList();
+        List<Role> roles = roleService.listByIds(roleList);
+        List<String> roleName = roles.stream().map(Role::getName).toList();
 
 
-        return null;
+        Page<UserResource> resourcePage = null;
+
+        if (roleName.contains("教师")) {
+            // 教师可以看到自己学生的
+            wrapper.eq(UserResource::getTeacherId, userId);
+
+        } else if (roleName.contains("学生")) {
+            // 学生只能看自己的借用记录
+            wrapper.eq(UserResource::getUserId, userId);
+        }
+
+        Page<UserResource> userResourcePage = this.page(page, wrapper);
+
+        return converterUtil.convertPage(resourcePage, UserResourcePageVo.class);
     }
+
+
+
 }
 

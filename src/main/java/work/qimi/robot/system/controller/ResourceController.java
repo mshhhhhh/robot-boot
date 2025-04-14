@@ -7,13 +7,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ResourceFrom;
-import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
+
+import java.util.List;
 
 /**
  * (Resource)表控制层
@@ -72,5 +74,15 @@ public class ResourceController {
         return Result.judge(result);
     }
 
+
+    // todo 导入
+
+
+    @Operation(summary = "资源下拉列表")
+    @GetMapping("/list")
+    public Result<List<Option<Long>>> listTeacherOptions() {
+        List<Option<Long>> list = resourceService.listResourceOptions();
+        return Result.success(list);
+    }
 }
 
