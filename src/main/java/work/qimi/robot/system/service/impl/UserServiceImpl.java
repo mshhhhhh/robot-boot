@@ -285,6 +285,16 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         String defaultEncryptPwd = passwordEncoder.encode(userRegisterForm.getPassword());
         entity.setPassword(defaultEncryptPwd);
 
+        // 设置默认头像
+        List<String> avatarList = new ArrayList<>();
+        avatarList.add("https://p329.oss-cn-beijing.aliyuncs.com/avatar/avatar1.jpg");
+        avatarList.add("https://p329.oss-cn-beijing.aliyuncs.com/avatar/avatar2.jpg");
+        avatarList.add("https://p329.oss-cn-beijing.aliyuncs.com/avatar/avatar3.jpg");
+        avatarList.add("https://p329.oss-cn-beijing.aliyuncs.com/avatar/avatar4.jpg");
+        avatarList.add("https://p329.oss-cn-beijing.aliyuncs.com/avatar/avatar5.jpg");
+
+        entity.setAvatar(avatarList.get(new Random().nextInt(avatarList.size())));
+
         // 新增用户
         boolean result = this.save(entity);
 
