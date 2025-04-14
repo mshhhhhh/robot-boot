@@ -1,15 +1,10 @@
 package work.qimi.robot.system.model.vo;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 /**
  * @author 木生火
@@ -42,13 +37,13 @@ public class UserResourcePageVo {
     private Integer borrowNum;
 
     @Schema(description = "借用原因")
-    private Integer borrowReason;
+    private String borrowReason;
 
     @Schema(description = "预计归还时间")
     private LocalDateTime expectedReturnTime;
 
-    @Schema(description = "实际归还时间")
-    private LocalDateTime actualReturnTime;
+    @Schema(description = "借用天数")
+    private Integer days;
 
     @Schema(description = "借用状态")
     private Integer isReturn;

@@ -30,8 +30,8 @@ public class UserResource extends BaseEntity {
     @Schema(description = "审批教师id")
     private Long teacherId;
 
-    @Schema(description = "预计归还时间")
-    private LocalDateTime expectedReturnTime;
+    @Schema(description = "借用天数")
+    private Integer days;
 
     @Schema(description = "实际归还时间")
     private LocalDateTime actualReturnTime;
@@ -43,7 +43,7 @@ public class UserResource extends BaseEntity {
     private Integer borrowNum;
 
     @Schema(description = "借用原因")
-    private Integer borrowReason;
+    private String borrowReason;
 
     @Schema(description = "是否删除（0: 未删除, 1: 已删除）")
     private Integer isDeleted;

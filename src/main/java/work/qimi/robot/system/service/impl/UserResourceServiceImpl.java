@@ -96,7 +96,7 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
     }
 
     /**
-     * 获取借用记录分页列表
+     * todo获取借用记录分页列表
      *
      * @param userResourcePageQuery 借用记录分页查询参数
      * @return 借用记录分页列表
@@ -124,7 +124,6 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         List<String> roleName = roles.stream().map(Role::getName).toList();
 
 
-        Page<UserResource> resourcePage = null;
 
         if (roleName.contains("教师")) {
             // 教师可以看到自己学生的
@@ -137,7 +136,24 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
 
         Page<UserResource> userResourcePage = this.page(page, wrapper);
 
-        return converterUtil.convertPage(resourcePage, UserResourcePageVo.class);
+        return converterUtil.convertPage(userResourcePage, UserResourcePageVo.class);
+
+        /**
+         * 返回值
+         *                 "avatar": null,
+         *                 "name": null,
+         *                 "mobile": null,
+         *                 "teacherName": null,
+         *                 "username": null,
+         *                 "resourceName": null,
+         *                 "borrowNum": 1,
+         *                 "borrowReason": "借来玩玩",
+         *                 "expectedReturnTime": "2025-04-14 23:22:54",
+         *                 "actualReturnTime": "2025-04-14 23:23:01",
+         *                 "isReturn": 0,
+         *                 "isSupplies": null,
+         *                 "createTime": "2025-04-14 23:23:24"
+         */
     }
 
 
