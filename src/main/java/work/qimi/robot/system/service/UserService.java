@@ -41,4 +41,6 @@ public interface UserService extends IService<User> {
     boolean deleteUsers(String ids);
 
     List<Option<Long>> listTeacherOptions();
+
+    boolean resetPassword(Long userId, String password);
 }

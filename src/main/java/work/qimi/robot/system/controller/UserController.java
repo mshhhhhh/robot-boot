@@ -43,18 +43,6 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    /**
-     * 测试权限
-     *
-     * @return 字符串
-     */
-//    @GetMapping("/a")
-//    @PreAuthorize("@ss.hasPerm('sys:dept:123')")
-//    // 如果这里跳过了认证，则不能鉴权
-//    public String test() {
-//        log.error("test");
-//        return "test";
-//    }
 
     @Operation(summary = "获取当前登录用户信息")
     @GetMapping("/me")
@@ -93,9 +81,6 @@ public class UserController {
 
     @Operation(summary = "注册用户")
     @PostMapping
-//    @PreAuthorize("@ss.hasPerm('sys:user:add')")
-//    @RepeatSubmit
-//    @Log(value = "新增用户", module = LogModuleEnum.USER)
     public Result<?> saveUser(
             @RequestBody @Valid UserRegisterForm userRegisterForm
     ) {
@@ -147,6 +132,19 @@ public class UserController {
         List<Option<Long>> list = userService.listTeacherOptions();
         return Result.success(list);
     }
+
+
+
+    @Operation(summary = "重置用户密码")
+    @PutMapping(value = "/{userId}/password/reset")
+    public Result<?> resetPassword(
+            @Parameter(description = "用户ID") @PathVariable Long userId,
+            @RequestParam String password
+    ) {
+        boolean result = userService.resetPassword(userId, password);
+        return Result.judge(result);
+    }
+
 
 }
 

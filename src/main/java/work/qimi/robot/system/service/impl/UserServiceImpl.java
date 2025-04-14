@@ -4,6 +4,7 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -368,6 +369,21 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         return this.listByIds(teacherIds).stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
 
+    }
+
+    /**
+     * 重置密码
+     *
+     * @param userId   用户ID
+     * @param password 密码重置表单数据
+     * @return true|false
+     */
+    @Override
+    public boolean resetPassword(Long userId, String password) {
+        return this.update(new LambdaUpdateWrapper<User>()
+                .eq(User::getId, userId)
+                .set(User::getPassword, passwordEncoder.encode(password))
+        );
     }
 
 
