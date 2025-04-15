@@ -3,7 +3,9 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.validation.Valid;
 import work.qimi.robot.system.model.entity.Approve;
+import work.qimi.robot.system.model.form.ApproveForm;
 import work.qimi.robot.system.model.query.ApprovePageQuery;
 import work.qimi.robot.system.model.vo.ApprovePageVo;
 
@@ -22,4 +24,28 @@ public interface ApproveService extends IService<Approve> {
      * @return 分页数据
      */
     Page<ApprovePageVo> getApprovePage(ApprovePageQuery query);
+
+    /**
+     * 通过审批
+     *
+     * @param approveId id
+     * @return 是否成功
+     */
+    boolean accessApprove(Long approveId);
+
+    /**
+     * 拒绝审批
+     *
+     * @param approveId id
+     * @return 是否成功
+     */
+    boolean refuseApprove(Long approveId);
+
+    /**
+     * 发起审批
+     *
+     * @param approveForm 审批表单
+     * @return 是否成功
+     */
+    boolean sendApprove(@Valid ApproveForm approveForm);
 }

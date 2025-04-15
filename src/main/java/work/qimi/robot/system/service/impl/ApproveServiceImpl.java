@@ -1,6 +1,7 @@
 package work.qimi.robot.system.service.impl;
 
 
+import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -10,12 +11,18 @@ import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ApproveMapper;
 import work.qimi.robot.system.model.entity.Approve;
+import work.qimi.robot.system.model.entity.Project;
+import work.qimi.robot.system.model.entity.Resource;
+import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.ApproveForm;
 import work.qimi.robot.system.model.query.ApprovePageQuery;
 import work.qimi.robot.system.model.vo.ApprovePageVo;
-import work.qimi.robot.system.service.ApproveService;
-import work.qimi.robot.system.service.RoleService;
-import work.qimi.robot.system.service.UserRoleService;
-import work.qimi.robot.system.service.UserService;
+import work.qimi.robot.system.service.*;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 
 /**
@@ -35,6 +42,10 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     private UserRoleService userRoleService;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private ResourceService resourceService;
+    @Autowired
+    private ProjectService projectService;
 
     /**
      * 分页查询
@@ -48,35 +59,131 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
 
         LambdaQueryWrapper<Approve> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getTitle() != null, Approve::getTitle, query.getTitle());
-        wrapper.between(!query.getTimes().isEmpty(), Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
+        if (query.getTimes() != null && query.getTimes().size() == 2) {
+            wrapper.between(Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
+        }
 
         // 获取当前用户id
         Long userId = SecurityUtils.getUserId();
 
-        if (query.getFlag() == 0) {
-            // 管理员可以看到自己需要处理的借用审批
-            wrapper.eq(Approve::getApproverId, userId);
 
-        } else if (query.getFlag() == 1) {
-            // 教师的人员流动审批
-            wrapper.eq(Approve::getUserId, userId);
-
-        } else if (query.getFlag() == 2) {
-            // 教师的设备借用审批
-            wrapper.eq(Approve::getUserId, userId);
-
-        } else if (query.getFlag() == 3) {
-            // 教师的项目成员审批
-            wrapper.eq(Approve::getUserId, userId);
-
-        } else {
-            // 学生的被老师邀请进项目的审批
-            wrapper.eq(Approve::getUserId, userId);
-        }
-
+        wrapper.eq(Approve::getApproverId, userId);
+        wrapper.eq(Approve::getType, query.getFlag());
 
         Page<Approve> approvePage = this.page(page, wrapper);
 
-        return converterUtil.convertPage(approvePage, ApprovePageVo.class);
+        List<Approve> records = approvePage.getRecords();
+
+        // 如果查到的是空的直接返回
+        if (records.isEmpty()) {
+            return new Page<>();
+        }
+
+        // 用户id和名字对应
+        List<Long> userIds = records.stream().map(Approve::getUserId).toList();
+        List<User> users = userService.listByIds(userIds);
+        Map<Long, User> userMap = users.stream().collect(Collectors.toMap(User::getId, item -> item));
+
+        // 负责教师id对应name
+        List<Long> teacherIds = users.stream().map(User::getTeacherId).toList();
+        List<User> teachers = userService.listByIds(teacherIds);
+        Map<Long, String> teacherMap = teachers.stream().collect(Collectors.toMap(User::getId, User::getName));
+
+
+        // 设备id和名称对应
+        Map<Long, String> projectMap = new HashMap<>();
+        List<Long> projectIds = records.stream().map(Approve::getProjectId).toList();
+        if (!projectIds.isEmpty()) {
+            projectMap = projectService.listByIds(projectIds).stream().collect(Collectors.toMap(Project::getId, Project::getName));
+        }
+
+        // 设备id和名称对应
+        Map<Long, String> resourceMap = new HashMap<>();
+        List<Long> resourceIds = records.stream().map(Approve::getResourceId).toList();
+        if (!resourceIds.isEmpty()) {
+            resourceMap = resourceService.listByIds(resourceIds).stream().collect(Collectors.toMap(Resource::getId, Resource::getName));
+        }
+
+        // 处理后的集合
+        Map<Long, String> finalResourceMap = resourceMap;
+        Map<Long, String> finalProjectMap = projectMap;
+        List<ApprovePageVo> list = records.stream().map(item -> {
+            ApprovePageVo vo = new ApprovePageVo();
+            BeanUtil.copyProperties(item, vo);
+            vo.setResourceName(finalResourceMap.get(item.getResourceId()));
+            vo.setProjectName(finalProjectMap.get(item.getProjectId()));
+            vo.setName(userMap.get(item.getUserId()).getName());
+            vo.setAvatar(userMap.get(item.getUserId()).getAvatar());
+            vo.setMobile(userMap.get(item.getUserId()).getMobile());
+            vo.setUsername(userMap.get(item.getUserId()).getUsername());
+            vo.setTeacherName(teacherMap.get(userMap.get(item.getUserId()).getTeacherId()));
+            return vo;
+        }).toList();
+
+
+        return new Page<ApprovePageVo>(approvePage.getCurrent(), approvePage.getSize(), approvePage.getTotal()).setRecords(list);
+    }
+
+    /**
+     * 通过审批,做一些事儿,并发消息通知
+     *
+     * @param approveId id
+     * @return 是否成功
+     */
+    @Override
+    public boolean accessApprove(Long approveId) {
+        // 获取此对象
+        Approve approve = this.getById(approveId);
+
+        // 更新状态
+        approve.setStatus(1);
+        this.updateById(approve);
+
+        // 判断是什么类型的审批
+        // 0管理员看到设备审批记录/1教师的人员流动审批/2教师的设备借用审批/3教师的项目成员审批/4学生的被老师邀请进项目的审批
+
+        if (approve.getType() == 0) {
+            // 0管理员看到设备审批记录,创建审批记录
+
+
+        } else if (approve.getType() == 1) {
+            // 1教师的人员流动审批,将其加入教师团队
+
+        } else if (approve.getType() == 2) {
+            // 2教师的设备借用审批,将其转发给管理员
+
+        } else if (approve.getType() == 3) {
+            // 3教师的项目成员审批,将学生加入项目组
+
+        } else if (approve.getType() == 4) {
+            // 4学生的被老师邀请进项目的审批,加入项目组
+
+        }
+
+        return false;
+    }
+
+    /**
+     * 拒绝审批,改变审批单状态,并发通知
+     *
+     * @param approveId id
+     * @return 是否成功
+     */
+    @Override
+    public boolean refuseApprove(Long approveId) {
+
+        return false;
+    }
+
+    /**
+     * 发起审批
+     *
+     * @param approveForm 审批表单
+     * @return 是否成功
+     */
+    @Override
+    public boolean sendApprove(ApproveForm approveForm) {
+        // 根据发起的类型判断审批人等信息
+        return false;
     }
 }

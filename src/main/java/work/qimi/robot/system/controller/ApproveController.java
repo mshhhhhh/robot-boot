@@ -3,11 +3,13 @@ package work.qimi.robot.system.controller;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
+import work.qimi.robot.common.result.Result;
+import work.qimi.robot.system.model.form.ApproveForm;
 import work.qimi.robot.system.model.query.ApprovePageQuery;
 import work.qimi.robot.system.model.vo.ApprovePageVo;
 import work.qimi.robot.system.service.ApproveService;
@@ -20,6 +22,7 @@ import work.qimi.robot.system.service.ApproveService;
  */
 @RestController
 @RequestMapping("approve")
+@Tag(name = "14.审批接口")
 public class ApproveController {
 
     @Autowired
@@ -34,6 +37,27 @@ public class ApproveController {
     ) {
         Page<ApprovePageVo> result = approveService.getApprovePage(query);
         return PageResult.success(result);
+    }
+
+    @Operation(summary = "通过审批")
+    @PostMapping("/access/{approveId}")
+    public Result<?> accessApprove(@PathVariable Long approveId) {
+        boolean result = approveService.accessApprove(approveId);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "拒绝审批")
+    @PostMapping("/refuse/{approveId}")
+    public Result<?> refuseApprove(@PathVariable Long approveId) {
+        boolean result = approveService.refuseApprove(approveId);
+        return Result.judge(result);
+    }
+
+    @Operation(summary = "发起")
+    @PostMapping("/send")
+    public Result<?> sendApprove(@RequestBody @Valid ApproveForm approveForm) {
+        boolean result = approveService.sendApprove(approveForm);
+        return Result.judge(result);
     }
 
 

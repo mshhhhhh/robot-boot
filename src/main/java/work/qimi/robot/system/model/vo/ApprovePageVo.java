@@ -15,14 +15,15 @@ import java.time.LocalDateTime;
 @Setter
 public class ApprovePageVo {
 
+    @Schema(description = "id")
+    private Long id;
+
     @Schema(description = "设备")
-    private Long resourceId;
+    private String resourceName;
 
-    @Schema(description = "申请人")
-    private Long userId;
 
-    @Schema(description = "审批人")
-    private Long approverId;
+    @Schema(description = "项目名")
+    private String projectName;
 
     @Schema(description = "审批标题")
     private String title;
@@ -41,5 +42,21 @@ public class ApprovePageVo {
 
     @Schema(description = "请求时间")
     private LocalDateTime createTime;
+
+
+    @Schema(description = "申请人")
+    private String name;
+
+    @Schema(description = "申请人avatar")
+    private String avatar;
+
+    @Schema(description = "手机号")
+    private String mobile;
+
+    @Schema(description = "负责教师")
+    private String teacherName;
+
+    @Schema(description = "学号")
+    private String username;
 
 }
