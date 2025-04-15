@@ -5,8 +5,6 @@ import lombok.Data;
 import work.qimi.robot.common.base.BaseEntity;
 
 import java.time.LocalDateTime;
-import java.util.Date;
-import java.io.Serializable;
 
 /**
  * (Approve)实体类
@@ -30,6 +28,14 @@ public class Approve extends BaseEntity {
      * 当前审批人id
      */
     private Long approverId;
+    /**
+     * 项目id
+     */
+    private Long projectId;
+    /**
+     * 审批类型(0借用/1申请加入老师/2申请项目)
+     */
+    private Integer type;
     /**
      * 审批标题
      */
