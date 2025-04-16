@@ -41,7 +41,7 @@ public class Approve extends BaseEntity {
      */
     private String title;
     /**
-     * 审批状态
+     * 审批状态 0审批中/1审批通过/2审批拒绝
      */
     private Integer status;
     /**

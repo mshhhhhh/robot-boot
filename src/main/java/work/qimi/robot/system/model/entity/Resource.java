@@ -9,8 +9,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import work.qimi.robot.common.base.BaseEntity;
 
-import java.time.LocalDateTime;
-
 /**
  * (Resource)实体类
  *
@@ -35,7 +33,7 @@ public class Resource extends BaseEntity {
     @Schema(description = "存放位置")
     private String location;
 
-    @Schema(description = "是否是消耗品")
+    @Schema(description = "是否是消耗品 0不是,1是")
     private Boolean isSupplies;
 
     @Schema(description = "创建人ID")

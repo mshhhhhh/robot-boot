@@ -7,13 +7,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ApproveMapper;
-import work.qimi.robot.system.model.entity.Approve;
-import work.qimi.robot.system.model.entity.Project;
-import work.qimi.robot.system.model.entity.Resource;
-import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ApproveForm;
 import work.qimi.robot.system.model.query.ApprovePageQuery;
 import work.qimi.robot.system.model.vo.ApprovePageVo;
@@ -46,6 +44,10 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     private ResourceService resourceService;
     @Autowired
     private ProjectService projectService;
+    @Autowired
+    private UserResourceService userResourceService;
+    @Autowired
+    private UserProjectService userProjectService;
 
     /**
      * 分页查询
@@ -125,7 +127,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     }
 
     /**
-     * 通过审批,做一些事儿,并发消息通知
+     * 通过审批,做一些事儿,todo 并发消息通知
      *
      * @param approveId id
      * @return 是否成功
@@ -142,29 +144,71 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         // 判断是什么类型的审批
         // 0管理员看到设备审批记录/1教师的人员流动审批/2教师的设备借用审批/3教师的项目成员审批/4学生的被老师邀请进项目的审批
 
-        if (approve.getType() == 0) {
-            // 0管理员看到设备审批记录,创建审批记录
+        boolean result = false;
+
+        switch (approve.getType()) {
+            case 0 -> {
+                // 0 管理员看到设备审批记录，创建借用记录
+                UserResource userResource = new UserResource();
+                userResource.setResourceId(approve.getResourceId());
+                userResource.setUserId(approve.getUserId());
+                userResource.setDays(approve.getDays());
+                userResource.setBorrowNum(approve.getNum());
+                userResource.setBorrowReason(approve.getApplyReason());
+
+                // 申请人id
+                Long userId = approve.getUserId();
+                User user = userService.getById(userId);
+                userResource.setTeacherId(user.getTeacherId());
+
+                // 判断是否是消耗品,来设置归还状态
+                Resource resource = resourceService.getById(approve.getResourceId());
+                userResource.setIsReturn(resource.getIsSupplies() ? 2 : 0);
+
+                result = userResourceService.save(userResource);
 
 
-        } else if (approve.getType() == 1) {
-            // 1教师的人员流动审批,将其加入教师团队
+            }
+            case 1 -> {
+                // 1 教师的人员流动审批，将其加入教师团队
+                Long teacherId = approve.getApproverId();
+                Long userId = approve.getUserId();
+                User user = userService.getById(userId);
+                user.setTeacherId(teacherId);
+                result = userService.updateById(user);
 
-        } else if (approve.getType() == 2) {
-            // 2教师的设备借用审批,将其转发给管理员
+            }
+            case 2 -> {
+                // 2 教师的设备借用审批，将其转发给管理员
+                Approve approveToAdmin = new Approve();
+                BeanUtil.copyProperties(approve, approveToAdmin);
+                approveToAdmin.setId(null);
+                approveToAdmin.setApproverId(7L);
+                approveToAdmin.setStatus(0);
+                result = this.save(approveToAdmin);
 
-        } else if (approve.getType() == 3) {
-            // 3教师的项目成员审批,将学生加入项目组
-
-        } else if (approve.getType() == 4) {
-            // 4学生的被老师邀请进项目的审批,加入项目组
-
+            }
+            case 3 -> {
+                // 3 教师的项目成员审批，将学生加入项目组
+                UserProject userProject = new UserProject();
+                userProject.setProjectId(approve.getProjectId());
+                userProject.setUserId(approve.getUserId());
+                result = userProjectService.save(userProject);
+            }
+            case 4 -> {
+                // 4 学生的被老师邀请进项目的审批，加入项目组
+                UserProject userProject = new UserProject();
+                userProject.setProjectId(approve.getProjectId());
+                userProject.setUserId(approve.getApproverId());
+                result = userProjectService.save(userProject);
+            }
         }
 
-        return false;
+        return result;
     }
 
     /**
-     * 拒绝审批,改变审批单状态,并发通知
+     * 拒绝审批,改变审批单状态,todo 并发通知
      *
      * @param approveId id
      * @return 是否成功
@@ -172,7 +216,9 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     @Override
     public boolean refuseApprove(Long approveId) {
 
-        return false;
+        Approve approve = this.getById(approveId);
+        approve.setStatus(2);
+        return this.updateById(approve);
     }
 
     /**
@@ -184,6 +230,47 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     @Override
     public boolean sendApprove(ApproveForm approveForm) {
         // 根据发起的类型判断审批人等信息
-        return false;
+        Integer type = approveForm.getType();
+        Approve approve = converterUtil.convert(approveForm, Approve.class);
+        approve.setStatus(0);
+        approve.setUserId(SecurityUtils.getUserId());
+        User user = userService.getById(SecurityUtils.getUserId());
+
+        /**
+         * type必传
+         * type=1 学生发起申请加入教师团队的审批,需要传教师id
+         * type=2 学生发给教师设备借用审批,需要传设备id
+         * type=3 学生发教师的加入项目审批,需要传项目id
+         * type=4 老师发起的,邀请学生进项目的审批,需要传项目id和学生id
+         */
+        switch (type) {
+//            case 0 -> {
+//                // 发给管理员的设备审批
+//                approve.setApproverId(7L);
+//                Resource resource = resourceService.getById(approveForm.getResourceId());
+//                approve.setTitle(user.getName() + "借用" + resource.getName() + "的审批");
+//            }
+            case 1 ->
+                // 申请加入教师团队的审批
+                    approve.setApproverId(approveForm.getTeacherId());
+            case 2 -> {
+                // 发给教师设备借用审批
+                approve.setApproverId(user.getTeacherId());
+                Resource resource = resourceService.getById(approveForm.getResourceId());
+                approve.setTitle(user.getName() + "借用" + resource.getName() + "的审批");
+            }
+            case 3 ->
+                // 教师的项目成员审批
+                    approve.setApproverId(user.getTeacherId());
+            case 4 ->
+                // 学生的被老师邀请进项目的审批
+                    approve.setApproverId(approveForm.getStudentId());
+            default -> {
+                throw new BusinessException("类型错误");
+            }
+        }
+
+        return this.save(approve);
     }
+
 }

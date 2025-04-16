@@ -24,7 +24,7 @@ public class UserResource extends BaseEntity {
     @Schema(description = "资源id")
     private Long resourceId;
 
-    @Schema(description = "用户id")
+    @Schema(description = "申请人id")
     private Long userId;
 
     @Schema(description = "审批教师id")
@@ -36,7 +36,7 @@ public class UserResource extends BaseEntity {
     @Schema(description = "实际归还时间")
     private LocalDateTime actualReturnTime;
 
-    @Schema(description = "是否归还")
+    @Schema(description = "是否归还 0未归还1已归还2无需归还")
     private Integer isReturn;
 
     @Schema(description = "借用数量")

@@ -17,6 +17,12 @@ public class ApproveForm {
     @Schema(description = "项目id")
     private Long projectId;
 
+    @Schema(description = "申请加入教师id")
+    private Long teacherId;
+
+    @Schema(description = "被邀请的学生id")
+    private Long studentId;
+
     @Schema(description = "审批类型(0管理员看到设备审批记录/1教师的人员流动审批/2教师的设备借用审批/3教师的项目成员审批/4学生的被老师邀请进项目的审批)")
     private Integer type;
 
