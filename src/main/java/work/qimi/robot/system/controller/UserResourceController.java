@@ -5,11 +5,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
-import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.model.form.ResourceBorrowFrom;
 import work.qimi.robot.system.model.query.UserResourcePageQuery;
 import work.qimi.robot.system.model.vo.UserResourcePageVo;
 import work.qimi.robot.system.service.UserResourceService;
@@ -35,12 +33,12 @@ public class UserResourceController {
         return PageResult.success(result);
     }
 
-    @Operation(summary = "借用")
-    @PostMapping
-    public Result<?> borrowResource(@RequestBody @Valid ResourceBorrowFrom resourceBorrowFrom) {
-        boolean result = userResourceService.borrowResource(resourceBorrowFrom);
-        return Result.judge(result);
-    }
+//    @Operation(summary = "借用(这个接口好像没用,借用设备时候应该调发起借用审批)")
+//    @PostMapping
+//    public Result<?> borrowResource(@RequestBody @Valid ResourceBorrowFrom resourceBorrowFrom) {
+//        boolean result = userResourceService.borrowResource(resourceBorrowFrom);
+//        return Result.judge(result);
+//    }
 
     @Operation(summary = "归还")
     @PostMapping("/{userResourceId}")
@@ -48,8 +46,6 @@ public class UserResourceController {
         boolean result = userResourceService.returnResource(userResourceId);
         return Result.judge(result);
     }
-
-
 
 
 }
