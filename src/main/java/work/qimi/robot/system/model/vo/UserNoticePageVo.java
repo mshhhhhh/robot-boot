@@ -22,11 +22,6 @@ public class UserNoticePageVo {
     @Schema(description = "通知标题")
     private String title;
 
-    @Schema(description = "通知类型")
-    private Integer type;
-
-    @Schema(description = "通知等级")
-    private String level;
 
     @Schema(description = "发布人姓名")
     private String publisherName;
@@ -35,7 +30,6 @@ public class UserNoticePageVo {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime publishTime;
 
-    @Schema(description = "是否已读")
-    private Integer isRead;
+
 
 }

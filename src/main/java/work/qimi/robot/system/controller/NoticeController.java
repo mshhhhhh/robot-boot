@@ -23,7 +23,7 @@ import work.qimi.robot.system.service.NoticeService;
 @RestController
 @RequestMapping("/api/v1/notices")
 @RequiredArgsConstructor
-public class NoticeController {
+public class  NoticeController {
 
     private final NoticeService noticeService;
 
