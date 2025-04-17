@@ -92,6 +92,11 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         // 设置是否归还
         userResource.setIsReturn(1);
 
+        // 将资源数量加回去
+        Resource resource = resourceService.getById(userResource.getResourceId());
+        resource.setNumber(resource.getNumber() + userResource.getBorrowNum());
+        resourceService.updateById(resource);
+
         return this.updateById(userResource);
     }
 
@@ -124,7 +129,6 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         List<String> roleName = roles.stream().map(Role::getName).toList();
 
 
-
         if (roleName.contains("教师")) {
             // 教师可以看到自己学生的
             wrapper.eq(UserResource::getTeacherId, userId);
@@ -155,7 +159,6 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
          *                 "createTime": "2025-04-14 23:23:24"
          */
     }
-
 
 
 }
