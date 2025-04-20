@@ -30,7 +30,7 @@ public class Notice extends BaseEntity {
     /**
      * 目标用户ID集合
      */
-    private String targetUserIds;
+    private Long targetUserId;
 
 
     /**
