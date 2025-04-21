@@ -18,25 +18,22 @@ import java.time.LocalDateTime;
 @ColumnWidth(20)
 public class ResourceExportDto {
 
-    @ExcelProperty(value = "用户名")
-    private String username;
+    @ExcelProperty(value = "设备名称")
+    private String name;
 
-    @ExcelProperty(value = "用户昵称")
-    private String nickname;
+    @ExcelProperty(value = "设备数量")
+    private Integer number;
 
-    @ExcelProperty(value = "部门")
-    private String deptName;
+    @ExcelProperty(value = "剩余数量")
+    private Integer remainNum;
 
-    @ExcelProperty(value = "性别")
-    private String gender;
+    @ExcelProperty(value = "存放位置")
+    private String location;
 
-    @ExcelProperty(value = "手机号码")
-    private String mobile;
+    @ExcelProperty(value = "是否是消耗品")
+    private Integer isSupplies;
 
-    @ExcelProperty(value = "邮箱")
-    private String email;
-
-    @ExcelProperty(value = "创建时间")
+    @ExcelProperty(value = "入库时间")
     @DateTimeFormat("yyyy/MM/dd HH:mm:ss")
     private LocalDateTime createTime;
 
