@@ -32,6 +32,10 @@ public class Notice extends BaseEntity {
      */
     private Long targetUserId;
 
+    /**
+     * 是否已读 0-未读 1-已读
+     */
+    private Integer isRead;
 
     /**
      * 创建人ID
