@@ -21,4 +21,19 @@ public interface NoticeService extends IService<Notice> {
      * @return 通知公告分页列表
      */
     IPage<UserNoticePageVo> getMyNoticePage(NoticePageQuery queryParams);
+
+    /**
+     * 已读/一键已读
+     *
+     * @param noticeId 通知公告ID
+     * @return 是否成功
+     */
+    boolean readNotice(Long noticeId);
+
+    /**
+     * 一键已读
+     *
+     * @return 是否成功
+     */
+    boolean readAll();
 }

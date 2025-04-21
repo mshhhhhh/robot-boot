@@ -4,10 +4,9 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
+import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
@@ -35,4 +34,18 @@ public class  NoticeController {
         IPage<UserNoticePageVo> result = noticeService.getMyNoticePage(queryParams);
         return PageResult.success(result);
     }
+
+    @Operation(summary = "已读单条消息")
+    @GetMapping("/read/{noticeId}")
+    public Result<?> readNotice(@PathVariable Long noticeId) {
+        return Result.judge(noticeService.readNotice(noticeId));
+    }
+
+    @Operation(summary = "一键已读")
+    @PostMapping("/readAll")
+    public Result<?> readAll() {
+        return Result.judge(noticeService.readAll());
+    }
+
+
 }

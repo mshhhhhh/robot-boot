@@ -15,6 +15,8 @@ import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
 import work.qimi.robot.system.service.UserNoticeService;
 
+import java.util.List;
+
 /**
  * 通知公告服务实现类
  *
@@ -56,6 +58,37 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
         }
 
         return converterUtil.convertPage(noticePage, UserNoticePageVo.class);
+    }
+
+    /**
+     * 已读/一键已读
+     *
+     * @param noticeId 通知公告ID
+     * @return 是否成功
+     */
+    @Override
+    public boolean readNotice(Long noticeId) {
+        Notice notice = this.getById(noticeId);
+        notice.setIsRead(1);
+        return this.updateById(notice);
+    }
+
+    /**
+     * 一键已读
+     *
+     * @return 是否成功
+     */
+    @Override
+    public boolean readAll() {
+        Long userId = SecurityUtils.getUserId();
+        LambdaQueryWrapper<Notice> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Notice::getTargetUserId, userId);
+        List<Notice> list = this.list(wrapper);
+        if (list.isEmpty()) {
+            return true;
+        }
+        list.forEach(item -> item.setIsRead(1));
+        return this.updateBatchById(list);
     }
 
 }
