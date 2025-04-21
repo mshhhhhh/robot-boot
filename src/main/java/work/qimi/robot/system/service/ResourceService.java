@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
 import work.qimi.robot.common.model.Option;
+import work.qimi.robot.system.model.dto.ResourceExportDto;
 import work.qimi.robot.system.model.entity.Resource;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
@@ -61,5 +62,12 @@ public interface ResourceService extends IService<Resource> {
      * @return 下拉选项
      */
     List<Option<Long>> listResourceOptions();
+
+    /**
+     * 导出
+     * @param query 查询参数
+     * @return 导出列表
+     */
+    List<ResourceExportDto> listExportResource(ResourcePageQuery query);
 }
 

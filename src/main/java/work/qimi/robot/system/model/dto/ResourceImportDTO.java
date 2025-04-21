@@ -6,11 +6,11 @@ import lombok.Data;
 /**
  * 用户导入对象
  *
- * @author Ray.Hao
+ * @author haoxr
  * @since 2022/4/10
  */
 @Data
-public class UserImportDTO {
+public class ResourceImportDTO {
 
     @ExcelProperty(value = "用户名")
     private String username;

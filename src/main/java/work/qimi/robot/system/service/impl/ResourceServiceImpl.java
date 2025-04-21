@@ -13,6 +13,7 @@ import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ResourceMapper;
+import work.qimi.robot.system.model.dto.ResourceExportDto;
 import work.qimi.robot.system.model.entity.Resource;
 import work.qimi.robot.system.model.entity.UserResource;
 import work.qimi.robot.system.model.form.ResourceFrom;
@@ -200,6 +201,18 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
             return List.of();
         }
         return resourceList.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+    }
+
+    /**
+     * 导出
+     *
+     * @param query 查询参数
+     * @return 导出列表
+     */
+    @Override
+    public List<ResourceExportDto> listExportResource(ResourcePageQuery query) {
+
+        return List.of();
     }
 
 

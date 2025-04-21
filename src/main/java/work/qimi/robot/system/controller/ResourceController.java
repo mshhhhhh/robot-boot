@@ -1,7 +1,7 @@
 package work.qimi.robot.system.controller;
 
-import com.alibaba.excel.EasyExcel;
-import com.alibaba.excel.ExcelWriter;
+import cn.idev.excel.EasyExcel;
+import cn.idev.excel.ExcelWriter;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -16,7 +16,10 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.ExcelResult;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.listener.UserImportListener;
+import work.qimi.robot.common.utils.ExcelUtils;
+import work.qimi.robot.system.listener.ResourceImportListener;
+import work.qimi.robot.system.model.dto.ResourceExportDto;
+import work.qimi.robot.system.model.dto.ResourceImportDTO;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
@@ -70,8 +73,6 @@ public class ResourceController {
 
     @Operation(summary = "删除资源")
     @DeleteMapping("/{ids}")
-//    @PreAuthorize("@ss.hasPerm('sys:user:delete')")
-//    @Log(value = "删除用户", module = LogModuleEnum.USER)
     public Result<Void> deleteResources(
             @Parameter(description = "资源ID，多个以英文逗号(,)分割") @PathVariable String ids
     ) {
@@ -100,9 +101,8 @@ public class ResourceController {
 
     @Operation(summary = "资源导入模板下载")
     @GetMapping("/template")
-//    @Log(value = "用户导入模板下载", module = LogModuleEnum.USER)
     public void downloadTemplate(HttpServletResponse response)  {
-        String fileName = "资源导入模板.xlsx";
+        String fileName = "设备导入模板.xlsx";
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
         response.setHeader("Content-Disposition", "attachment; filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
 
@@ -113,17 +113,28 @@ public class ResourceController {
              ExcelWriter excelWriter = EasyExcel.write(outputStream).withTemplate(inputStream).build()) {
             excelWriter.finish();
         } catch (IOException e) {
-            throw new RuntimeException("用户导入模板下载失败", e);
+            throw new RuntimeException("设备导入模板下载失败", e);
         }
     }
 
-    @Operation(summary = "导入用户")
+    @Operation(summary = "导入资源")
     @PostMapping("/import")
-//    @Log(value = "导入用户", module = LogModuleEnum.USER)
-    public Result<ExcelResult> importUsers(MultipartFile file) throws IOException {
-        UserImportListener listener = new UserImportListener();
-        ExcelUtils.importExcel(file.getInputStream(), UserImportDTO.class, listener);
+    public Result<ExcelResult> importResource(MultipartFile file) throws IOException {
+        ResourceImportListener listener = new ResourceImportListener();
+        ExcelUtils.importExcel(file.getInputStream(), ResourceImportDTO.class, listener);
         return Result.success(listener.getExcelResult());
     }
-}
 
+
+    @Operation(summary = "导出资源")
+    @GetMapping("/export")
+    public void exportResource(ResourcePageQuery query, HttpServletResponse response) throws IOException {
+        String fileName = "设备列表.xlsx";
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
+
+        List<ResourceExportDto> listedExportResource = resourceService.listExportResource(query);
+        EasyExcel.write(response.getOutputStream(), ResourceExportDto.class).sheet("设备列表")
+                .doWrite(listedExportResource);
+    }
+}

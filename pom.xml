@@ -111,11 +111,11 @@
         </dependency>
 
         <!--easyExcel-->
-        <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>easyexcel</artifactId>
-            <version>4.0.3</version>
-        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.alibaba</groupId>-->
+<!--            <artifactId>easyexcel</artifactId>-->
+<!--            <version>4.0.3</version>-->
+<!--        </dependency>-->
 
         <!-- xxl-job -->
         <dependency>
@@ -149,12 +149,14 @@
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
 
+
         <!-- Excel 工具（EasyExcel-PLus ）  -->
         <dependency>
             <groupId>cn.idev.excel</groupId>
             <artifactId>fastexcel</artifactId>
             <version>1.1.0</version>
         </dependency>
+
 
 
 
