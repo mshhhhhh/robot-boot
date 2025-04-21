@@ -1,5 +1,7 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.lang.Assert;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -15,7 +17,9 @@ import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
 import work.qimi.robot.system.service.UserNoticeService;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 通知公告服务实现类
@@ -89,6 +93,22 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
         }
         list.forEach(item -> item.setIsRead(1));
         return this.updateBatchById(list);
+    }
+
+    /**
+     * 删除通知公告
+     *
+     * @param idsStr 通知公告ID字符串，多个以英文逗号(,)分割
+     * @return 是否成功
+     */
+    @Override
+    public boolean deleteNotices(String idsStr) {
+        Assert.isTrue(StrUtil.isNotBlank(idsStr), "删除的数据为空");
+        // 逻辑删除
+        List<Long> ids = Arrays.stream(idsStr.split(","))
+                .map(Long::parseLong)
+                .collect(Collectors.toList());
+        return this.removeByIds(ids);
     }
 
 }

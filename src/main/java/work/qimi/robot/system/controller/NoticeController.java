@@ -2,6 +2,7 @@ package work.qimi.robot.system.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -45,6 +46,16 @@ public class  NoticeController {
     @PostMapping("/readAll")
     public Result<?> readAll() {
         return Result.judge(noticeService.readAll());
+    }
+
+    @Operation(summary = "删除消息")
+    @DeleteMapping("/{ids}")
+//    @Log(value = "删除用户", module = LogModuleEnum.USER)
+    public Result<Void> deleteUsers(
+            @Parameter(description = "消息id，多个以英文逗号(,)分割") @PathVariable String ids
+    ) {
+        boolean result = noticeService.deleteNotices(ids);
+        return Result.judge(result);
     }
 
 

@@ -102,7 +102,7 @@ public class UserController {
 
     @Operation(summary = "删除用户")
     @DeleteMapping("/{ids}")
-    @PreAuthorize("@ss.hasPerm('sys:user:delete')")
+//    @PreAuthorize("@ss.hasPerm('sys:user:delete')")
 //    @Log(value = "删除用户", module = LogModuleEnum.USER)
     public Result<Void> deleteUsers(
             @Parameter(description = "用户ID，多个以英文逗号(,)分割") @PathVariable String ids

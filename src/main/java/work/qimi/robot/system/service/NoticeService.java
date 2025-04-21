@@ -36,4 +36,12 @@ public interface NoticeService extends IService<Notice> {
      * @return 是否成功
      */
     boolean readAll();
+
+    /**
+     * 删除通知公告
+     *
+     * @param ids 通知公告ID字符串，多个以英文逗号(,)分割
+     * @return 是否成功
+     */
+    boolean deleteNotices(String ids);
 }
