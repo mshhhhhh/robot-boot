@@ -60,6 +60,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         Page<Approve> page = new Page<>(query.getPageNum(), query.getPageSize());
 
         LambdaQueryWrapper<Approve> wrapper = new LambdaQueryWrapper<>();
+
         wrapper.like(query.getTitle() != null, Approve::getTitle, query.getTitle());
         if (query.getTimes() != null && query.getTimes().size() == 2) {
             wrapper.between(Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
