@@ -1,20 +1,32 @@
 package work.qimi.robot.system.controller;
 
+import com.alibaba.excel.EasyExcel;
+import com.alibaba.excel.ExcelWriter;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
+import jakarta.servlet.ServletOutputStream;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import work.qimi.robot.common.model.Option;
+import work.qimi.robot.common.result.ExcelResult;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
+import work.qimi.robot.system.listener.UserImportListener;
 import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 /**
@@ -83,6 +95,35 @@ public class ResourceController {
     public Result<List<Option<Long>>> listTeacherOptions() {
         List<Option<Long>> list = resourceService.listResourceOptions();
         return Result.success(list);
+    }
+
+
+    @Operation(summary = "资源导入模板下载")
+    @GetMapping("/template")
+//    @Log(value = "用户导入模板下载", module = LogModuleEnum.USER)
+    public void downloadTemplate(HttpServletResponse response)  {
+        String fileName = "资源导入模板.xlsx";
+        response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        response.setHeader("Content-Disposition", "attachment; filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
+
+        String fileClassPath = "templates" + File.separator + "excel" + File.separator + fileName;
+        InputStream inputStream = this.getClass().getClassLoader().getResourceAsStream(fileClassPath);
+
+        try (ServletOutputStream outputStream = response.getOutputStream();
+             ExcelWriter excelWriter = EasyExcel.write(outputStream).withTemplate(inputStream).build()) {
+            excelWriter.finish();
+        } catch (IOException e) {
+            throw new RuntimeException("用户导入模板下载失败", e);
+        }
+    }
+
+    @Operation(summary = "导入用户")
+    @PostMapping("/import")
+//    @Log(value = "导入用户", module = LogModuleEnum.USER)
+    public Result<ExcelResult> importUsers(MultipartFile file) throws IOException {
+        UserImportListener listener = new UserImportListener();
+        ExcelUtils.importExcel(file.getInputStream(), UserImportDTO.class, listener);
+        return Result.success(listener.getExcelResult());
     }
 }
 
