@@ -119,7 +119,7 @@ captcha:
 
 logging:
   level:
-    root: INFO
+    root: DEBUG
 
 
 # springdoc配置： https://springdoc.org/properties.html

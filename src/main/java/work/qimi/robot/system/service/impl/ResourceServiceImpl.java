@@ -56,6 +56,13 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
         // 条件
         LambdaQueryWrapper<Resource> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(resourcePageQuery.getName() != null, Resource::getName, resourcePageQuery.getName());
+        wrapper.like(resourcePageQuery.getIsSupplies() != null, Resource::getIsSupplies, resourcePageQuery.getIsSupplies());
+        if (resourcePageQuery.getTimes() != null && !resourcePageQuery.getTimes().isEmpty()) {
+            wrapper.ge(resourcePageQuery.getTimes().get(0) != null, Resource::getCreateTime, resourcePageQuery.getTimes().get(0));
+        }
+        if (resourcePageQuery.getTimes() != null && !resourcePageQuery.getTimes().isEmpty()) {
+            wrapper.le(resourcePageQuery.getTimes().get(1) != null, Resource::getCreateTime, resourcePageQuery.getTimes().get(1));
+        }
 
         // 查询
         Page<Resource> resourcePage = this.page(page, wrapper);

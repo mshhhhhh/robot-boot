@@ -1,9 +1,5 @@
 package work.qimi.robot.system.model.vo;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,6 +14,10 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class ResourcePageVo {
+
+    @Schema(description = "设备ID")
+    private Long id;
+
     @Schema(description = "设备名称")
     private String name;
 
