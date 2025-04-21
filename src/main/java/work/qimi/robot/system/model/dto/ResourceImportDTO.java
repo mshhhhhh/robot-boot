@@ -12,25 +12,23 @@ import lombok.Data;
 @Data
 public class ResourceImportDTO {
 
-    @ExcelProperty(value = "用户名")
-    private String username;
+    @ExcelProperty(value = "设备名称")
+    private String name;
 
-    @ExcelProperty(value = "昵称")
-    private String nickname;
+    @ExcelProperty(value = "设备数量")
+    private Integer number;
 
-    @ExcelProperty(value = "性别")
-    private String genderLabel;
+//    @ExcelProperty(value = "剩余数量")
+//    private Integer remainNum;
 
-    @ExcelProperty(value = "手机号码")
-    private String mobile;
+    @ExcelProperty(value = "存放位置")
+    private String location;
 
-    @ExcelProperty(value = "邮箱")
-    private String email;
+    @ExcelProperty(value = "是否是消耗品")
+    private Integer isSupplies;
 
-    @ExcelProperty("角色")
-    private String roleCodes;
+//    @ExcelProperty("导入时间")
+//    private LocalDateTime createTime;
 
-    @ExcelProperty("部门")
-    private String deptCode;
 
 }
