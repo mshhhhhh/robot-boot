@@ -55,27 +55,7 @@ public class UserController {
     @Operation(summary = "获取用户分页信息")
     @GetMapping("/page")
 //    @Log(value = "获取当前登录用户信息", module = LogModuleEnum.USER)
-    public PageResult<UserPageVo> getUserPageInfo(
-            @RequestParam(required = false) String username,
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false) Integer status,
-            @RequestParam(required = false) List<String> times,
-            @RequestParam(required = false) Integer teacherId,
-            @RequestParam(required = false) Integer roleId,
-            @RequestParam(required = false) Integer flag,
-            @RequestParam(required = false, defaultValue = "1") Integer pageNum,
-            @RequestParam(required = false, defaultValue = "10") Integer pageSize
-    ) {
-        UserPageQuery query = new UserPageQuery();
-        query.setUsername(username);
-        query.setName(name);
-        query.setStatus(status);
-        query.setTimes(times);
-        query.setTeacherId(teacherId);
-        query.setRoleId(roleId);
-        query.setFlag(flag);
-        query.setPageNum(pageNum);
-        query.setPageSize(pageSize);
+    public PageResult<UserPageVo> getUserPageInfo(UserPageQuery query) {
         IPage<UserPageVo> result = userService.getUserPageInfo(query);
         return PageResult.success(result);
     }
@@ -152,6 +132,7 @@ public class UserController {
         List<Option<Long>> list = userService.listTeacherOptions();
         return Result.success(list);
     }
+
 
 
     @Operation(summary = "重置用户密码")
