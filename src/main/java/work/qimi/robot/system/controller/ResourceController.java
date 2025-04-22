@@ -87,10 +87,6 @@ public class ResourceController {
         return Result.judge(result);
     }
 
-
-    // todo 导入
-
-
     @Operation(summary = "资源下拉列表")
     @GetMapping("/list")
     public Result<List<Option<Long>>> listTeacherOptions() {

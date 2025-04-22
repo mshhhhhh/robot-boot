@@ -25,7 +25,7 @@ public class ResourceImportDTO {
     private String location;
 
     @ExcelProperty(value = "是否是消耗品")
-    private Integer isSupplies;
+    private String isSupplies;
 
 //    @ExcelProperty("导入时间")
 //    private LocalDateTime createTime;

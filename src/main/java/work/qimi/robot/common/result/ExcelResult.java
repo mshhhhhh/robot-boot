@@ -1,6 +1,7 @@
 package work.qimi.robot.common.result;
 
 import lombok.Data;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.List;
  * @since 2025/1/14 11:46:08
  */
 @Data
+@Component
 public class ExcelResult {
 
     /**

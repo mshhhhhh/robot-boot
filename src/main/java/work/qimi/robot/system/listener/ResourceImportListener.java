@@ -68,8 +68,8 @@ public class ResourceImportListener extends AnalysisEventListener<ResourceImport
             validation = false;
         }
 
-        Integer isSupplies = resourceImportDTO.getIsSupplies();
-        if (isSupplies == null) {
+        String isSupplies = resourceImportDTO.getIsSupplies();
+        if (StrUtil.isBlank(isSupplies)) {
             errorMsg += "设备是否为消耗品为空；";
             validation = false;
         }
@@ -84,7 +84,9 @@ public class ResourceImportListener extends AnalysisEventListener<ResourceImport
             // 如果通过校验,持久化到数据库
             Resource convert = converterUtil.convert(resourceImportDTO, Resource.class);
             convert.setRemainNum(number);
-            resourceService.saveOrUpdate(convert);
+            // 是否是消耗品转成0/1
+
+            resourceService.save(convert);
         } else {
             excelResult.setInvalidCount(excelResult.getInvalidCount() + 1);
             excelResult.getMessageList().add(errorMsg);
