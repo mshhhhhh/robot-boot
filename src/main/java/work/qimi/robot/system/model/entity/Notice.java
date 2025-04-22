@@ -28,7 +28,7 @@ public class Notice extends BaseEntity {
     private String content;
 
     /**
-     * 目标用户ID集合
+     * 目标用户ID
      */
     private Long targetUserId;
 

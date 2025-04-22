@@ -12,11 +12,12 @@ import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.NoticeMapper;
 import work.qimi.robot.system.model.entity.Notice;
+import work.qimi.robot.system.model.form.NoticeForm;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
-import work.qimi.robot.system.service.UserNoticeService;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -31,7 +32,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> implements NoticeService {
 
-    private final UserNoticeService userNoticeService;
     private final ConverterUtil converterUtil;
 
     /**
@@ -109,6 +109,31 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
                 .map(Long::parseLong)
                 .collect(Collectors.toList());
         return this.removeByIds(ids);
+    }
+
+    /**
+     * 发送通知公告
+     *
+     * @param noticeForm 通知公告表单对象
+     * @return 是否成功
+     */
+    @Override
+    public boolean sendNotice(NoticeForm noticeForm) {
+        Assert.isTrue(StrUtil.isNotBlank(noticeForm.getTargetUserIds()), "请选择用户");
+
+        String[] userIds = noticeForm.getTargetUserIds().split(",");
+
+        ArrayList<Notice> notices = new ArrayList<>();
+        for (String userId : userIds) {
+            Notice notice = new Notice();
+            notice.setTitle(noticeForm.getTitle());
+            notice.setContent(noticeForm.getContent());
+            notice.setTargetUserId(Long.parseLong(userId));
+            notice.setIsRead(0);
+            notices.add(notice);
+        }
+
+        return this.saveBatch(notices);
     }
 
 }

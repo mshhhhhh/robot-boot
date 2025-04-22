@@ -4,10 +4,12 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
+import work.qimi.robot.system.model.form.NoticeForm;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
@@ -56,6 +58,12 @@ public class  NoticeController {
     ) {
         boolean result = noticeService.deleteNotices(ids);
         return Result.judge(result);
+    }
+
+    @Operation(summary = "发消息")
+    @PostMapping("/sendNotice")
+    public Result<?> sendNotice(@RequestBody @Valid NoticeForm noticeForm) {
+        return Result.judge(noticeService.sendNotice(noticeForm));
     }
 
 

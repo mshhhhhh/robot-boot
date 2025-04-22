@@ -2,6 +2,8 @@ package work.qimi.robot.system.service;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.validation.Valid;
+import work.qimi.robot.system.model.form.NoticeForm;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.entity.Notice;
 import work.qimi.robot.system.model.vo.UserNoticePageVo;
@@ -44,4 +46,12 @@ public interface NoticeService extends IService<Notice> {
      * @return 是否成功
      */
     boolean deleteNotices(String ids);
+
+    /**
+     * 发送通知公告
+     *
+     * @param noticeForm 通知公告表单对象
+     * @return 是否成功
+     */
+    boolean sendNotice(@Valid NoticeForm noticeForm);
 }
