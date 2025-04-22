@@ -1,7 +1,10 @@
 package work.qimi.robot.system.service;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Task;
+import work.qimi.robot.system.model.query.MyTaskPageQuery;
+import work.qimi.robot.system.model.vo.MyTaskPageVo;
 
 /**
  * (Task)表服务接口
@@ -11,5 +14,12 @@ import work.qimi.robot.system.model.entity.Task;
  */
 public interface TaskService extends IService<Task> {
 
+    /**
+     * 获取我的任务分页信息
+     *
+     * @param query 分页信息
+     * @return 我的任务分页信息
+     */
+    IPage<MyTaskPageVo> getMyTaskPageInfo(MyTaskPageQuery query);
 }
 

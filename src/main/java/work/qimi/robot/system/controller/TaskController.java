@@ -1,13 +1,16 @@
 package work.qimi.robot.system.controller;
 
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+import work.qimi.robot.common.result.PageResult;
+import work.qimi.robot.system.model.query.MyTaskPageQuery;
+import work.qimi.robot.system.model.vo.MyTaskPageVo;
 import work.qimi.robot.system.service.TaskService;
-
-import java.io.Serializable;
-import java.util.List;
 
 /**
  * (Task)表控制层
@@ -23,6 +26,13 @@ public class TaskController {
      */
     @Resource
     private TaskService taskService;
+
+    @Operation(summary = "获取我的任务分页信息")
+    @GetMapping("/page")
+    public PageResult<MyTaskPageVo> getMyTaskPageInfo(MyTaskPageQuery query) {
+        IPage<MyTaskPageVo> result = taskService.getMyTaskPageInfo(query);
+        return PageResult.success(result);
+    }
 
 }
 
