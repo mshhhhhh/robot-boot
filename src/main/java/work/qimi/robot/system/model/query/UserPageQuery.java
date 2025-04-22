@@ -26,7 +26,7 @@ public class UserPageQuery extends BasePageQuery {
     private Integer status;
 
     @Schema(description = "开始/结束时间")
-    private List<LocalDate> times;
+    private List<String> times;
 
     @Schema(description = "教师id")
     private Integer teacherId;
