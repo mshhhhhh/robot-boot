@@ -85,6 +85,7 @@ public class ResourceImportListener extends AnalysisEventListener<ResourceImport
             Resource convert = converterUtil.convert(resourceImportDTO, Resource.class);
             convert.setRemainNum(number);
             // 是否是消耗品转成0/1
+            convert.setIsSupplies("是".equals(isSupplies));
 
             resourceService.save(convert);
         } else {
