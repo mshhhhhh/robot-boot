@@ -5,9 +5,9 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.form.ProjectForm;
-import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
+import work.qimi.robot.system.model.vo.UserProjectListVo;
 
 import java.util.List;
 import java.util.Map;
@@ -47,6 +47,13 @@ public interface ProjectService extends IService<Project> {
      * 获取教师总数,项目总数,项目成员总数,归档项目占总项目比例
      * @return 项目总数等
      */
-    Map<String,Integer> getTotal();
+    Map<String, Integer> getTotal();
+
+    /**
+     * 获取项目成员信息
+     * @param projectId 项目id
+     * @return 项目成员信息
+     */
+    List<UserProjectListVo> getUserListData(Long projectId);
 }
 

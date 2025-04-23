@@ -14,10 +14,7 @@ import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
-import work.qimi.robot.system.model.vo.ProjectNodeVo;
-import work.qimi.robot.system.model.vo.ProjectPageVo;
-import work.qimi.robot.system.model.vo.TaskVo;
-import work.qimi.robot.system.model.vo.UserProjectVo;
+import work.qimi.robot.system.model.vo.*;
 import work.qimi.robot.system.service.*;
 
 import java.util.*;
@@ -63,12 +60,32 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         List<Project> projectList = page.getRecords();
 
+        // 获取项目id对应项目进度(节点)map
+        List<Long> projectIds = projectList.stream().map(Project::getId).toList();
+        List<ProjectNode> userProjects = projectNodeService.listByIds(projectIds);
+        Map<Long, List<ProjectNode>> map = userProjects.stream().collect(Collectors.groupingBy(ProjectNode::getProjectId));
+
+        // 获取教师id对应教师姓名map
+        List<Long> teacherIds = projectList.stream().map(Project::getTeacherId).toList();
+        List<User> users = userService.listByIds(teacherIds);
+        Map<Long, String> teacherMap = users.stream().collect(Collectors.toMap(User::getId, User::getName));
+
         // 对象转换
         List<ProjectPageVo> list = projectList.stream().map(project -> {
             ProjectPageVo projectPageVo = new ProjectPageVo();
             BeanUtil.copyProperties(project, projectPageVo);
 
-            // todo 补全项目信息
+            // 补全项目信息
+            projectPageVo.setTeacherName(teacherMap.get(project.getTeacherId()));
+            List<ProjectNode> projectNodes = map.get(project.getId());
+            if (projectNodes.isEmpty()) {
+                projectPageVo.setProcess(0);
+            } else {
+                List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
+                Integer sort = nodeList.get(0).getSort();
+                int percent = (sort - 1) / projectNodes.size();
+                projectPageVo.setProcess(percent * 100);
+            }
 
             return projectPageVo;
         }).toList();
@@ -232,6 +249,28 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
 
         return map;
+    }
+
+    /**
+     * 获取项目成员信息
+     *
+     * @param projectId 项目id
+     * @return 项目成员信息
+     */
+    @Override
+    public List<UserProjectListVo> getUserListData(Long projectId) {
+        List<UserProject> userProjectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, projectId));
+        if (userProjectList.isEmpty()) {
+            return List.of();
+        }
+
+        // 成员id
+        List<Long> userIds = userProjectList.stream().map(UserProject::getUserId).toList();
+
+        List<User> users = userService.listByIds(userIds);
+
+        return converterUtil.convertList(users, UserProjectListVo.class);
+
     }
 }
 

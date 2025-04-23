@@ -12,8 +12,10 @@ import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
+import work.qimi.robot.system.model.vo.UserProjectListVo;
 import work.qimi.robot.system.service.ProjectService;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -46,6 +48,16 @@ public class ProjectController {
         return Result.success(formData);
     }
 
+    @Operation(summary = "成员信息")
+    @GetMapping("/{projectId}/userList")
+    public Result<List<UserProjectListVo>> getUserList(
+            @Parameter(description = "项目id") @PathVariable Long projectId
+    ) {
+        List<UserProjectListVo> userListData = projectService.getUserListData(projectId);
+        return Result.success(userListData);
+    }
+
+
     @Operation(summary = "修改项目基本信息")
     @PutMapping(value = "/{id}")
     public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm) {
@@ -64,8 +76,8 @@ public class ProjectController {
 
     @Operation(summary = "获取教师总数,项目总数,项目成员总数,归档项目占总项目比例")
     @GetMapping("/getTotal")
-    public Result<Map<String,Integer>> getTotal() {
-        Map<String,Integer> result = projectService.getTotal();
+    public Result<Map<String, Integer>> getTotal() {
+        Map<String, Integer> result = projectService.getTotal();
         return Result.success(result);
     }
 
