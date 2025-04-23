@@ -37,5 +37,12 @@ public interface UserResourceService extends IService<UserResource> {
      * @return 借用记录分页列表
      */
     IPage<UserResourcePageVo> getAllUserResourcePage(UserResourcePageQuery userResourcePageQuery);
+
+    /**
+     * 催还
+     * @param userResourceId 借用记录id
+     * @return 是否成功
+     */
+    boolean urgeReturn(Long userResourceId);
 }
 

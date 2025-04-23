@@ -160,6 +160,19 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
          */
     }
 
+    /**
+     * 发消息催还
+     *
+     * @param userResourceId 借用记录id
+     * @return 是否成功
+     */
+    @Override
+    public boolean urgeReturn(Long userResourceId) {
+        UserResource userResource = this.getById(userResourceId);
+
+        return false;
+    }
+
 
 }
 

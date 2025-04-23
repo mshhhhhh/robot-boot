@@ -47,6 +47,14 @@ public class UserResourceController {
         return Result.judge(result);
     }
 
+    @Operation(summary = "催还")
+    @PostMapping("/urge/{userResourceId}")
+    public Result<?> urgeReturn(@Parameter(description = "借用记录ID") @PathVariable Long userResourceId) {
+        return Result.judge(userResourceService.urgeReturn(userResourceId));
+    }
+
+
+
 
 }
 
