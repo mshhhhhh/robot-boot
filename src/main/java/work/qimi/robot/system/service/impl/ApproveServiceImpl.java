@@ -3,10 +3,12 @@ package work.qimi.robot.system.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
@@ -134,6 +136,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
      * @return 是否成功
      */
     @Override
+    @Transactional
     public boolean accessApprove(Long approveId) {
         // 获取此对象
         Approve approve = this.getById(approveId);
@@ -143,18 +146,29 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         this.updateById(approve);
 
         // 判断是什么类型的审批
-        // 0管理员看到设备审批记录/1教师的人员流动审批/2教师的设备借用审批/3教师的项目成员审批/4学生的被老师邀请进项目的审批
+        // 0管理员看到设备审批记录
+        // 1教师的人员流动审批/
+        // 2教师的设备借用审批/
+        // 3教师的项目成员审批/
+        // 4学生的被老师邀请进项目的审批
+
 
         boolean result = false;
 
         switch (approve.getType()) {
             case 0 -> {
                 // 0 管理员看到设备审批记录，创建借用记录
+
+                // 先判断是否足够
+                Resource resource = resourceService.getById(approve.getResourceId());
+                if (resource.getRemainNum() < approve.getNum()) {
+                    throw new BusinessException("资源数量不足");
+                }
+
+
                 UserResource userResource = new UserResource();
                 userResource.setResourceId(approve.getResourceId());
                 userResource.setUserId(approve.getUserId());
-                userResource.setDays(approve.getDays());
-                userResource.setBorrowNum(approve.getNum());
                 userResource.setBorrowReason(approve.getApplyReason());
 
                 // 申请人id
@@ -163,7 +177,6 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 userResource.setTeacherId(user.getTeacherId());
 
                 // 判断是否是消耗品,来设置归还状态
-                Resource resource = resourceService.getById(approve.getResourceId());
                 userResource.setIsReturn(resource.getIsSupplies() ? 2 : 0);
 
                 result = userResourceService.save(userResource);
@@ -272,6 +285,58 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         }
 
         return this.save(approve);
+    }
+
+    /**
+     * 学生获取设备借用审批
+     *
+     * @param query 查询条件
+     * @return 审批信息
+     */
+    @Override
+    public IPage<ApprovePageVo> getResourceApprove(ApprovePageQuery query) {
+//        Page<Approve> page = new Page<>(query.getPageNum(), query.getPageSize());
+//
+//        LambdaQueryWrapper<Approve> wrapper = new LambdaQueryWrapper<>();
+//
+//        wrapper.like(query.getTitle() != null, Approve::getTitle, query.getTitle());
+//        if (query.getTimes() != null && query.getTimes().size() == 2) {
+//            wrapper.between(Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
+//        }
+//        wrapper.eq(query.getStatus() != null, Approve::getStatus, query.getStatus());
+//
+//        // 获取当前用户id
+//        Long userId = SecurityUtils.getUserId();
+//        // 发起者为学生
+//        wrapper.eq(Approve::getUserId, userId);
+//        // 类型为设备审批
+//        wrapper.in(Approve::getType, 0,2);
+//
+//        Page<Approve> approvePage = this.page(page, wrapper);
+//
+//        List<Approve> records = approvePage.getRecords();
+//
+//        // 如果查到的是空的直接返回
+//        if (records.isEmpty()) {
+//            return new Page<>();
+//        }
+//
+//        // 过滤掉老师同意了的审批
+//        records.stream().filter(item ->{
+//            item.getStatus()==1
+//        })
+//
+//        // 用户id和名字对应
+//        List<Long> userIds = records.stream().map(Approve::getUserId).toList();
+//        List<User> users = userService.listByIds(userIds);
+//        Map<Long, User> userMap = users.stream().collect(Collectors.toMap(User::getId, item -> item));
+//
+//        // 负责教师id对应name
+//        List<Long> teacherIds = users.stream().map(User::getTeacherId).toList();
+//        List<User> teachers = userService.listByIds(teacherIds);
+//        Map<Long, String> teacherMap = teachers.stream().collect(Collectors.toMap(User::getId, User::getName));
+
+        return null;
     }
 
 }

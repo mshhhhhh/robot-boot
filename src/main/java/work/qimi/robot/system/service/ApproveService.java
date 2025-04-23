@@ -1,6 +1,7 @@
 package work.qimi.robot.system.service;
 
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
@@ -48,4 +49,11 @@ public interface ApproveService extends IService<Approve> {
      * @return 是否成功
      */
     boolean sendApprove(@Valid ApproveForm approveForm);
+
+    /**
+     * 学生获取设备借用审批
+     * @param query 查询条件
+     * @return 审批信息
+     */
+    IPage<ApprovePageVo> getResourceApprove(ApprovePageQuery query);
 }

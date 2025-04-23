@@ -61,5 +61,12 @@ public class ApproveController {
     }
 
 
+    @Operation(summary = "学生查询借用设备的审批记录")
+    @GetMapping("/getResourceApprove")
+    public PageResult<ApprovePageVo> getResourceApprove(ApprovePageQuery query) {
+        return PageResult.success(approveService.getResourceApprove(query));
+    }
+
+
 }
 
