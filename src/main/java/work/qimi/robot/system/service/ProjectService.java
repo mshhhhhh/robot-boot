@@ -62,5 +62,13 @@ public interface ProjectService extends IService<Project> {
      * @return 是否新增成功
      */
     boolean saveProject(@Valid ProjectForm projectForm);
+
+    /**
+     * 设置队长
+     * @param projectId 项目id
+     * @param userId 用户id
+     * @return 是否成功
+     */
+    boolean setCaptain(Long projectId, Long userId);
 }
 

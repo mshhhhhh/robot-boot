@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
-import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
@@ -85,6 +84,12 @@ public class ProjectController {
     @PostMapping
     public Result<?> saveProject(@RequestBody @Valid ProjectForm projectForm) {
         return Result.judge(projectService.saveProject(projectForm));
+    }
+
+    @Operation(summary = "设置队长")
+    @PostMapping("/setCaptain/{projectId}/{userId}")
+    public Result<?> setCaptain(@PathVariable Long projectId, @PathVariable Long userId) {
+        return Result.judge(projectService.setCaptain(projectId, userId));
     }
 
 }

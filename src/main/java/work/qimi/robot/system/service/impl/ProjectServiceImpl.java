@@ -300,5 +300,19 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         }
         return projectNodeService.saveBatch(projectNodes);
     }
+
+    /**
+     * 设置队长
+     *
+     * @param projectId 项目id
+     * @param userId    用户id
+     * @return 是否成功
+     */
+    @Override
+    public boolean setCaptain(Long projectId, Long userId) {
+        Project project = this.getById(projectId);
+        project.setCaptainId(userId);
+        return this.updateById(project);
+    }
 }
 
