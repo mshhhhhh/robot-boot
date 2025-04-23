@@ -10,12 +10,10 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
-import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.service.ProjectService;
 
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -41,9 +39,8 @@ public class ProjectController {
 
     @Operation(summary = "项目表单数据")
     @GetMapping("/{projectId}/form")
-//    @Log(value = "用户表单数据", module = LogModuleEnum.USER)
     public Result<ProjectForm> getUserForm(
-            @Parameter(description = "用户ID") @PathVariable Long projectId
+            @Parameter(description = "项目id") @PathVariable Long projectId
     ) {
         ProjectForm formData = projectService.getProjectFormData(projectId);
         return Result.success(formData);
@@ -51,8 +48,6 @@ public class ProjectController {
 
     @Operation(summary = "修改项目基本信息")
     @PutMapping(value = "/{id}")
-//    @PreAuthorize("@ss.hasPerm('sys:user:edit')")
-//    @Log(value = "修改用户", module = LogModuleEnum.USER)
     public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm) {
         boolean result = projectService.updateProject(projectForm);
         return Result.judge(result);
