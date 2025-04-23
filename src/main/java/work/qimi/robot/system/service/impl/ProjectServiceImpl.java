@@ -9,6 +9,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -192,13 +194,29 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      * @return 是否删除成功
      */
     @Override
+    @Transactional
     public boolean deleteProjects(String idsStr) {
-        // todo 判断是否处于未开始状态
+        // 判断是否处于未开始状态,还要删除节点,删除任务
         Assert.isTrue(StrUtil.isNotBlank(idsStr), "删除的数据为空");
-        // 逻辑删除
+        // 逻辑删除,项目id列表
         List<Long> ids = Arrays.stream(idsStr.split(","))
                 .map(Long::parseLong)
                 .collect(Collectors.toList());
+
+        List<Project> projects = this.listByIds(ids);
+        projects.forEach(project -> {
+            if (project.getStatus() != 0) {
+                throw new BusinessException("项目已开始,无法删除");
+            }
+        });
+
+        // 删除项目节点
+        projectNodeService.remove(new LambdaQueryWrapper<ProjectNode>().in(ProjectNode::getProjectId, ids));
+
+        // 删除项目任务
+        taskService.remove(new LambdaQueryWrapper<Task>().in(Task::getProjectId, ids));
+
+        // 最后删除项目
         return this.removeByIds(ids);
     }
 
