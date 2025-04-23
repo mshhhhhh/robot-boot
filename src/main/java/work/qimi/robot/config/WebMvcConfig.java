@@ -60,11 +60,14 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**") // 所有路径
-                .allowedOriginPatterns("*") // 允许所有来源
+        // 所有路径
+        registry.addMapping("/**")
+                // 允许所有来源
+                .allowedOriginPatterns("*")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                 .allowedHeaders("*")
-                .allowCredentials(true); // 允许携带 cookie
+                // 允许携带 cookie
+                .allowCredentials(true);
     }
 
 //    /**
