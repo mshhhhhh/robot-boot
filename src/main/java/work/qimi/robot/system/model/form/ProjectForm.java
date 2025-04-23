@@ -3,7 +3,6 @@ package work.qimi.robot.system.model.form;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import work.qimi.robot.system.model.vo.ProjectNodeVo;
-import work.qimi.robot.system.model.vo.UserProjectVo;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,6 +28,9 @@ public class ProjectForm {
     @Schema(description = "项目人数")
     private Integer num;
 
+    @Schema(description = "项目介绍")
+    private String introduction;
+
     @Schema(description = "归档时间")
     private LocalDateTime archivedTime;
 
@@ -40,8 +42,5 @@ public class ProjectForm {
 
     @Schema(description = "项目节点")
     private List<ProjectNodeVo> projectNodes;
-
-    @Schema(description = "成员列表")
-    private List<UserProjectVo> users;
 
 }

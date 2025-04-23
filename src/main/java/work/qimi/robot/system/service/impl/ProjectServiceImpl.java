@@ -144,7 +144,6 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         // 如果任务列表为空直接返回成员
         if (tasks.isEmpty()) {
             List<UserProjectVo> userProjectVos = converterUtil.convertList(users, UserProjectVo.class);
-            projectForm.setUsers(userProjectVos);
             return projectForm;
         }
         // 用户id对应任务集合
@@ -167,7 +166,6 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
             return vo;
         }).toList();
 
-        projectForm.setUsers(list);
 
         return projectForm;
     }
@@ -271,6 +269,36 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         return converterUtil.convertList(users, UserProjectListVo.class);
 
+    }
+
+    /**
+     * 新增项目
+     *
+     * @param projectForm 项目表单
+     * @return 是否新增成功
+     */
+    @Override
+    public boolean saveProject(ProjectForm projectForm) {
+        // 实体转换 form->entity
+        Project entity = converterUtil.convert(projectForm, Project.class);
+        entity.setStatus(0);
+        this.save(entity);
+
+        List<ProjectNodeVo> projectNodeVos = projectForm.getProjectNodes();
+
+        // 项目节点列表
+        List<ProjectNode> projectNodes = converterUtil.convertList(projectNodeVos, ProjectNode.class);
+        projectNodes.forEach(item -> {
+            item.setProjectId(entity.getId());
+        });
+
+        for (ProjectNode projectNode : projectNodes) {
+            if (projectNode.getSort() == 1) {
+                projectNode.setCurrentNode(1);
+                break;
+            }
+        }
+        return projectNodeService.saveBatch(projectNodes);
     }
 }
 

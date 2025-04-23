@@ -32,7 +32,7 @@ public class Project extends BaseEntity {
     @Schema(description = "项目介绍")
     private String introduction;
 
-    @Schema(description = "项目状态")
+    @Schema(description = "项目状态  0未开始,1进行中,2已归档")
     private Integer status;
 
     @Schema(description = "项目人数")

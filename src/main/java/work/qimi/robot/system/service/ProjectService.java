@@ -55,5 +55,12 @@ public interface ProjectService extends IService<Project> {
      * @return 项目成员信息
      */
     List<UserProjectListVo> getUserListData(Long projectId);
+
+    /**
+     * 新增项目
+     * @param projectForm 项目表单
+     * @return 是否新增成功
+     */
+    boolean saveProject(@Valid ProjectForm projectForm);
 }
 

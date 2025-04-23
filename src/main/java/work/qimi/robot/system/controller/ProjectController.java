@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
+import work.qimi.robot.system.model.form.UserRegisterForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
@@ -61,8 +62,7 @@ public class ProjectController {
     @Operation(summary = "修改项目基本信息")
     @PutMapping(value = "/{id}")
     public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm) {
-        boolean result = projectService.updateProject(projectForm);
-        return Result.judge(result);
+        return Result.judge(projectService.updateProject(projectForm));
     }
 
     @Operation(summary = "删除项目")
@@ -79,6 +79,12 @@ public class ProjectController {
     public Result<Map<String, Integer>> getTotal() {
         Map<String, Integer> result = projectService.getTotal();
         return Result.success(result);
+    }
+
+    @Operation(summary = "新增项目")
+    @PostMapping
+    public Result<?> saveProject(@RequestBody @Valid ProjectForm projectForm) {
+        return Result.judge(projectService.saveProject(projectForm));
     }
 
 }
