@@ -44,6 +44,9 @@ public class Project extends BaseEntity {
     @Schema(description = "归档时间")
     private LocalDateTime archivedTime;
 
+    @Schema(description = "启动时间")
+    private LocalDateTime startTime;
+
 
 }
 

@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -20,8 +19,6 @@ import java.time.LocalDateTime;
 @Schema(description = "通知公告视图对象")
 public class NoticePageVo implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 1L;
 
     @Schema(description = "通知ID")
     private Long id;

@@ -15,7 +15,7 @@ import java.time.LocalDateTime;
 @Setter
 public class ProjectPageVo {
     @Schema(description = "项目id")
-    private String id;
+    private Long id;
 
     @Schema(description = "项目名")
     private String name;
@@ -29,9 +29,12 @@ public class ProjectPageVo {
     @Schema(description = "归档时间")
     private LocalDateTime archivedTime;
 
+    @Schema(description = "启动时间")
+    private LocalDateTime startTime;
+
     @Schema(description = "项目状态")
-    private String status;
+    private Integer status;
 
     @Schema(description = "立项时间")
-    private String createTime;
+    private LocalDateTime createTime;
 }

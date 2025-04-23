@@ -13,7 +13,6 @@ import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ProjectForm;
-import work.qimi.robot.system.model.form.ResourceFrom;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectNodeVo;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
@@ -48,9 +47,33 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
+
         Page<Project> projectPage = new Page<>(query.getPageNum(), query.getPageSize());
 
-        return this.getBaseMapper().getProjectPageList(projectPage, query);
+        LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(query.getTeacherId() != null, Project::getTeacherId, query.getTeacherId());
+        wrapper.like(query.getName() != null, Project::getName, query.getName());
+
+        IPage<Project> page = this.page(projectPage, wrapper);
+
+        // 如果没有数据直接返回
+        if (page.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        List<Project> projectList = page.getRecords();
+
+        // 对象转换
+        List<ProjectPageVo> list = projectList.stream().map(project -> {
+            ProjectPageVo projectPageVo = new ProjectPageVo();
+            BeanUtil.copyProperties(project, projectPageVo);
+
+            // todo 补全项目信息
+
+            return projectPageVo;
+        }).toList();
+
+        return new Page<ProjectPageVo>(query.getPageNum(), query.getPageSize(), page.getTotal()).setRecords(list);
     }
 
     /**

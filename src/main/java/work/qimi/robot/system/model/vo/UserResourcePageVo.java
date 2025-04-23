@@ -14,6 +14,8 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class UserResourcePageVo {
+    @Schema(description = "ID")
+    private Long id;
 
     @Schema(description = "头像地址")
     private String avatar;
