@@ -48,8 +48,8 @@ public class ApproveController {
 
     @Operation(summary = "拒绝审批")
     @PostMapping("/refuse/{approveId}")
-    public Result<?> refuseApprove(@PathVariable Long approveId) {
-        boolean result = approveService.refuseApprove(approveId);
+    public Result<?> refuseApprove(@PathVariable Long approveId,@RequestBody String rejectReason) {
+        boolean result = approveService.refuseApprove(approveId,rejectReason);
         return Result.judge(result);
     }
 
@@ -60,12 +60,6 @@ public class ApproveController {
         return Result.judge(result);
     }
 
-
-    @Operation(summary = "学生查询借用设备的审批记录")
-    @GetMapping("/getResourceApprove")
-    public PageResult<ApprovePageVo> getResourceApprove(ApprovePageQuery query) {
-        return PageResult.success(approveService.getResourceApprove(query));
-    }
 
 
 }

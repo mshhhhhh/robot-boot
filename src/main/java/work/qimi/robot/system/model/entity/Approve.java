@@ -33,7 +33,16 @@ public class Approve extends BaseEntity {
      */
     private Long projectId;
     /**
-     * 审批类型(0管理员看到设备审批记录/1教师的人员流动审批/2教师的设备借用审批/3教师的项目成员审批/4学生的被老师邀请进项目的审批)
+     * 审批类型(
+     * 0管理员看到设备审批记录/
+     * 1教师的人员流动审批/
+     * 2教师的设备借用审批/
+     * 3教师的项目成员审批/
+     * 4学生的被老师邀请进项目的审批
+     * 5学生自己看的设备借用记录/
+     * 6学生自己看的申请进团队的审批
+     * 7学生自己看的申请进项目的审批
+     * )
      */
     private Integer type;
     /**
@@ -68,6 +77,11 @@ public class Approve extends BaseEntity {
      * 逻辑删除标识(0-未删除 1-已删除)
      */
     private Integer isDeleted;
+
+    /**
+     * 拒绝理由
+     */
+    private String rejectReason;
 
 }
 

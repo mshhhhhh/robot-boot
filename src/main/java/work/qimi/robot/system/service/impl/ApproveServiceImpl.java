@@ -3,7 +3,6 @@ package work.qimi.robot.system.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -228,10 +227,13 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
      * @return 是否成功
      */
     @Override
-    public boolean refuseApprove(Long approveId) {
+    public boolean refuseApprove(Long approveId, String rejectReason) {
 
         Approve approve = this.getById(approveId);
         approve.setStatus(2);
+        approve.setRejectReason(rejectReason);
+
+
         return this.updateById(approve);
     }
 
@@ -285,58 +287,6 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         }
 
         return this.save(approve);
-    }
-
-    /**
-     * 学生获取设备借用审批
-     *
-     * @param query 查询条件
-     * @return 审批信息
-     */
-    @Override
-    public IPage<ApprovePageVo> getResourceApprove(ApprovePageQuery query) {
-//        Page<Approve> page = new Page<>(query.getPageNum(), query.getPageSize());
-//
-//        LambdaQueryWrapper<Approve> wrapper = new LambdaQueryWrapper<>();
-//
-//        wrapper.like(query.getTitle() != null, Approve::getTitle, query.getTitle());
-//        if (query.getTimes() != null && query.getTimes().size() == 2) {
-//            wrapper.between(Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
-//        }
-//        wrapper.eq(query.getStatus() != null, Approve::getStatus, query.getStatus());
-//
-//        // 获取当前用户id
-//        Long userId = SecurityUtils.getUserId();
-//        // 发起者为学生
-//        wrapper.eq(Approve::getUserId, userId);
-//        // 类型为设备审批
-//        wrapper.in(Approve::getType, 0,2);
-//
-//        Page<Approve> approvePage = this.page(page, wrapper);
-//
-//        List<Approve> records = approvePage.getRecords();
-//
-//        // 如果查到的是空的直接返回
-//        if (records.isEmpty()) {
-//            return new Page<>();
-//        }
-//
-//        // 过滤掉老师同意了的审批
-//        records.stream().filter(item ->{
-//            item.getStatus()==1
-//        })
-//
-//        // 用户id和名字对应
-//        List<Long> userIds = records.stream().map(Approve::getUserId).toList();
-//        List<User> users = userService.listByIds(userIds);
-//        Map<Long, User> userMap = users.stream().collect(Collectors.toMap(User::getId, item -> item));
-//
-//        // 负责教师id对应name
-//        List<Long> teacherIds = users.stream().map(User::getTeacherId).toList();
-//        List<User> teachers = userService.listByIds(teacherIds);
-//        Map<Long, String> teacherMap = teachers.stream().collect(Collectors.toMap(User::getId, User::getName));
-
-        return null;
     }
 
 }
