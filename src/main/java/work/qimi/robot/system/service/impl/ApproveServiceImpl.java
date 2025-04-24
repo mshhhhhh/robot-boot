@@ -266,21 +266,35 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
 //                Resource resource = resourceService.getById(approveForm.getResourceId());
 //                approve.setTitle(user.getName() + "借用" + resource.getName() + "的审批");
 //            }
-            case 1 ->
+            case 1 -> {
                 // 申请加入教师团队的审批
-                    approve.setApproverId(approveForm.getTeacherId());
+                approve.setTitle(user.getName() + "申请加入您的团队");
+                approve.setApproverId(approveForm.getTeacherId());
+            }
+
             case 2 -> {
                 // 发给教师设备借用审批
                 approve.setApproverId(user.getTeacherId());
                 Resource resource = resourceService.getById(approveForm.getResourceId());
-                approve.setTitle(user.getName() + "借用" + resource.getName() + "的审批");
+                approve.setTitle(user.getName() + "申请借用" + resource.getName());
             }
-            case 3 ->
+            case 3 -> {
                 // 教师的项目成员审批
-                    approve.setApproverId(user.getTeacherId());
-            case 4 ->
+                approve.setApproverId(user.getTeacherId());
+                approve.setProjectId(approveForm.getProjectId());
+                Project project = projectService.getById(approveForm.getProjectId());
+                approve.setTitle(user.getName() + "申请加入" + project.getName() + "项目");
+            }
+            case 4 -> {
                 // 学生的被老师邀请进项目的审批
-                    approve.setApproverId(approveForm.getStudentId());
+                approve.setProjectId(approveForm.getProjectId());
+                approve.setApproverId(approveForm.getStudentId());
+                Long teacherId = SecurityUtils.getUserId();
+                User teacher = userService.getById(teacherId);
+                Project project = projectService.getById(approveForm.getProjectId());
+                approve.setTitle(teacher.getName() + "邀请您加入" + project.getName() + "项目");
+            }
+
             default -> {
                 throw new BusinessException("类型错误");
             }
