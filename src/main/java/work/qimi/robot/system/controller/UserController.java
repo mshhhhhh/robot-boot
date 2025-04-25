@@ -133,6 +133,13 @@ public class UserController {
         return Result.success(list);
     }
 
+    @Operation(summary = "某个项目下的学生下拉列表")
+    @GetMapping("/{projectId}/students")
+    public Result<List<Option<Long>>> listProjectStudentsOptions(@PathVariable String projectId) {
+        List<Option<Long>> list = userService.listProjectStudentsOptions(projectId);
+        return Result.success(list);
+    }
+
 
 
     @Operation(summary = "重置用户密码")

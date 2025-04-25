@@ -15,7 +15,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import work.qimi.robot.common.constants.SystemConstants;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
@@ -384,6 +383,30 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .eq(User::getId, userId)
                 .set(User::getPassword, passwordEncoder.encode(password))
         );
+    }
+
+    /**
+     *
+     * @param projectId
+     * @return
+     */
+    @Override
+    public List<Option<Long>> listProjectStudentsOptions(String projectId) {
+        List<UserProject> userProjects = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, projectId));
+        if (userProjects.isEmpty()) {
+            return List.of();
+        }
+        List<Long> userIds = userProjects.stream().map(UserProject::getUserId).toList();
+
+        // 这里可能包含老师,去除老师
+        Project project = projectService.getById(projectId);
+        List<Long> studentIds = userIds.stream().filter(item -> !item.equals(project.getTeacherId())).toList();
+        if (studentIds.isEmpty()) {
+            return List.of();
+        }
+
+        return this.listByIds(studentIds).stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+
     }
 
 
