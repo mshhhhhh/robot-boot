@@ -3,6 +3,7 @@ package work.qimi.robot.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import jakarta.validation.Valid;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
@@ -70,5 +71,12 @@ public interface ProjectService extends IService<Project> {
      * @return 是否成功
      */
     boolean setCaptain(Long projectId, Long userId);
+
+    /**
+     * 项目下拉列表
+     * @return 项目下拉列表
+     */
+    List<Option<Long>> listProjectOptions();
+
 }
 

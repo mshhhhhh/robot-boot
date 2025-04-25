@@ -7,6 +7,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
@@ -90,6 +91,13 @@ public class ProjectController {
     @PostMapping("/setCaptain/{projectId}/{userId}")
     public Result<?> setCaptain(@PathVariable Long projectId, @PathVariable Long userId) {
         return Result.judge(projectService.setCaptain(projectId, userId));
+    }
+
+    @Operation(summary = "获取项目下拉列表")
+    @GetMapping("/project")
+    public Result<List<Option<Long>>> listProjectOptions() {
+        List<Option<Long>> list = projectService.listProjectOptions();
+        return Result.success(list);
     }
 
 }

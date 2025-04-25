@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
+import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -331,6 +332,17 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         Project project = this.getById(projectId);
         project.setCaptainId(userId);
         return this.updateById(project);
+    }
+
+    /**
+     * 项目下拉列表
+     *
+     * @return 项目下拉列表
+     */
+    @Override
+    public List<Option<Long>> listProjectOptions() {
+        return this.list().stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+
     }
 }
 
