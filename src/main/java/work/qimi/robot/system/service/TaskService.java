@@ -54,5 +54,12 @@ public interface TaskService extends IService<Task> {
      * @return
      */
     boolean updateTask(GiveTaskForm form);
+
+    /**
+     * 删除任务
+     * @param taskId 任务id
+     * @return
+     */
+    boolean deleteTask(String taskId);
 }
 

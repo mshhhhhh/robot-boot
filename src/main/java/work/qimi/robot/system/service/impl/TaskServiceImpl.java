@@ -1,6 +1,7 @@
 package work.qimi.robot.system.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
@@ -218,6 +219,20 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         Task task = converterUtil.convert(form, Task.class);
         BeanUtil.copyProperties(task, oldTask);
         return this.updateById(oldTask);
+    }
+
+    /**
+     * 删除任务
+     *
+     * @param taskId 任务id
+     * @return
+     */
+    @Override
+    public boolean deleteTask(String taskId) {
+        if (StrUtil.isNotBlank(taskId)) {
+            return this.removeById(taskId);
+        }
+        return false;
     }
 }
 

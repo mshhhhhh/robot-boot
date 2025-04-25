@@ -65,6 +65,14 @@ public class TaskController {
     }
 
 
+    @Operation(summary = "队长删除分配任务")
+    @PostMapping("/delete/{taskId}")
+    public Result<?> deleteTask(@PathVariable String taskId) {
+        return Result.judge(taskService.deleteTask(taskId));
+    }
+
+
+
 
 }
 
