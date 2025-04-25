@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.system.mapper.TaskMapper;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.entity.ProjectNode;
@@ -87,6 +88,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
      * @return 是否成功
      */
     @Override
+    @Transactional
     public Boolean startTask(String taskId, Integer flag) {
         Task task = this.getById(taskId);
         if (task == null) {
@@ -96,16 +98,44 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         if (flag == 0) {
             task.setActualStartTime(LocalDateTime.now());
             task.setStatus(1);
+            return this.updateById(task);
         }
         // 完成
         else if (flag == 1) {
             task.setFinishTime(LocalDateTime.now());
             task.setStatus(2);
+            this.updateById(task);
 
-        } else {
+            // todo 如果是完成任务的话,需要判断此任务是否是此节点的最后一个任务,如果是的话,则更新节点状态为已完成,并将当前节点移到下一个节点上
+            List<Task> taskList = this.list(new LambdaQueryWrapper<Task>().eq(Task::getNodeId, task.getNodeId()));
+            for (Task t : taskList) {
+                if (t.getStatus() != 2) {
+                    return true;
+                }
+            }
+
+            // 所有任务已完成
+            ProjectNode projectNode = projectNodeService.getById(task.getNodeId());
+            projectNode.setCurrentNode(0);
+            projectNodeService.updateById(projectNode);
+
+            ProjectNode one = projectNodeService.getOne(new LambdaQueryWrapper<ProjectNode>()
+                    .eq(ProjectNode::getProjectId, projectNode.getProjectId())
+                    .eq(ProjectNode::getSort, projectNode.getSort() + 1));
+
+            if (one != null) {
+                one.setCurrentNode(1);
+                projectNodeService.updateById(one);
+            }
+            // 如果one为空,则证明没有下一个节点了
+
+            return true;
+
+        }
+        else {
             return false;
         }
-        return this.updateById(task);
+
     }
 }
 

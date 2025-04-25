@@ -85,9 +85,15 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
                 projectPageVo.setProcess(0);
             } else {
                 List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
-                Integer sort = nodeList.get(0).getSort();
-                int percent = (sort - 1) / projectNodes.size();
-                projectPageVo.setProcess(percent * 100);
+                if (nodeList.isEmpty()) {
+                    // 如果没有当前节点为1的节点,证明所有都已完成
+                    projectPageVo.setProcess(1);
+                } else {
+                    Integer sort = nodeList.get(0).getSort();
+                    int percent = (sort - 1) / projectNodes.size();
+                    projectPageVo.setProcess(percent * 100);
+                }
+
             }
 
             return projectPageVo;

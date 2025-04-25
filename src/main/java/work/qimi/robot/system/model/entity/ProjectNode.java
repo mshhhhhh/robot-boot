@@ -6,9 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import work.qimi.robot.common.base.BaseEntity;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-
 /**
  * 项目节点表(ProjectNode)表实体类
  *
@@ -27,7 +24,7 @@ public class ProjectNode extends BaseEntity {
     @Schema(description = "节点名")
     private String name;
 
-    @Schema(description = "节点序号")
+    @Schema(description = "节点序号(从0开始)")
     private Integer sort;
 
     @Schema(description = "节点描述")
