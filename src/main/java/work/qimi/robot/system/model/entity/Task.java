@@ -2,11 +2,11 @@ package work.qimi.robot.system.model.entity;
 
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.activerecord.Model;
-import lombok.*;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.Setter;
 import work.qimi.robot.common.base.BaseEntity;
 
-import java.io.Serializable;
 import java.time.LocalDateTime;
 
 /**
@@ -29,6 +29,12 @@ public class Task  extends BaseEntity {
      * 项目id
      */
     private Long projectId;
+
+
+    /**
+     * 节点id
+     */
+    private Long nodeId;
 
     /**
      * 任务名称
@@ -54,6 +60,15 @@ public class Task  extends BaseEntity {
      * 是否删除(0-否 1-是)
      */
     private Integer isDeleted;
+
+    @Schema(description = "开始时间")
+    private LocalDateTime startTime;
+
+    @Schema(description = "结束时间")
+    private LocalDateTime endTime;
+
+    @Schema(description = "完成时间")
+    private LocalDateTime finishTime;
 
 }
 

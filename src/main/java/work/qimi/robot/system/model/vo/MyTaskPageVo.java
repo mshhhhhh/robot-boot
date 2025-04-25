@@ -11,37 +11,35 @@ import java.time.LocalDateTime;
  * @author 木生火
  * @since 2025年1月6日
  */
-@Schema(description = "用户分页视图对象")
+@Schema(description = "我的任务分页视图对象")
 @Data
 public class MyTaskPageVo {
-    @Schema(description = "用户ID")
+    @Schema(description = "任务id")
     private Long id;
 
-    @Schema(description = "用户名")
-    private String username;
+    @Schema(description = "所属项目")
+    private String projectName;
 
-    @Schema(description = "头像地址")
-    private String avatar;
+    @Schema(description = "所属节点")
+    private String nodeName;
 
-    @Schema(description = "姓名")
+    @Schema(description = "任务名")
     private String name;
 
-    @Schema(description = "邮箱")
-    private String email;
+    @Schema(description = "任务描述")
+    private String description;
 
-    @Schema(description = "手机号")
-    private String mobile;
-
-    @Schema(description = "性别")
-    private Boolean gender;
-
-    @Schema(description = "角色")
-    private String role;
-
-    @Schema(description = "状态")
+    @Schema(description = "任务状态")
     private Integer status;
 
-    @Schema(description = "注册时间")
-    private LocalDateTime createTime;
+    @Schema(description = "开始时间")
+    private LocalDateTime startTime;
+
+    @Schema(description = "结束时间")
+    private LocalDateTime endTime;
+
+    @Schema(description = "完成时间")
+    private LocalDateTime finishTime;
+
 
 }
