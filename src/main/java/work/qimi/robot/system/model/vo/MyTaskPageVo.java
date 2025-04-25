@@ -6,7 +6,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 /**
- * 用户登录视图对象
+ * 视图对象
  *
  * @author 木生火
  * @since 2025年1月6日

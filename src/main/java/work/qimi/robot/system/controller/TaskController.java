@@ -7,7 +7,9 @@ import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
+import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
+import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 import work.qimi.robot.system.service.TaskService;
 
@@ -38,6 +40,22 @@ public class TaskController {
     public Result<?> startTask(@PathVariable String taskId, @PathVariable Integer flag) {
         return Result.judge(taskService.startTask(taskId,flag));
     }
+
+
+
+    @Operation(summary = "获取队长已分配任务分页信息")
+    @GetMapping("/page/captain")
+    public PageResult<CaptainTaskPageVo> getCaptainTaskPageInfo(CaptainTaskPageQuery query) {
+        IPage<CaptainTaskPageVo> result = taskService.getCaptainTaskPageInfo(query);
+        return PageResult.success(result);
+    }
+
+
+//    @Operation(summary = "队长分配任务")
+//    @PostMapping("/give")
+//    public Result<?> giveTask() {
+//        return Result.judge(taskService.giveTask(taskId,flag));
+//    }
 
 
 

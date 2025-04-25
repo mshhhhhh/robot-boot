@@ -3,7 +3,9 @@ package work.qimi.robot.system.service;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.service.IService;
 import work.qimi.robot.system.model.entity.Task;
+import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
+import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 
 /**
@@ -29,5 +31,13 @@ public interface TaskService extends IService<Task> {
      * @return
      */
     Boolean startTask(String taskId,Integer flag);
+
+    /**
+     * 获取队长已分配任务分页信息
+     *
+     * @param query 分页信息
+     * @return 队长已分配任务分页信息
+     */
+    IPage<CaptainTaskPageVo> getCaptainTaskPageInfo(CaptainTaskPageQuery query);
 }
 

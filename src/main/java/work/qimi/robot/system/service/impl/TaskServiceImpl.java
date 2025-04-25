@@ -12,7 +12,10 @@ import work.qimi.robot.system.mapper.TaskMapper;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.entity.ProjectNode;
 import work.qimi.robot.system.model.entity.Task;
+import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
+import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 import work.qimi.robot.system.service.ProjectNodeService;
 import work.qimi.robot.system.service.ProjectService;
@@ -37,6 +40,8 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
     private ProjectService projectService;
     @Autowired
     private ProjectNodeService projectNodeService;
+    @Autowired
+    private UserServiceImpl userService;
 
     /**
      * 获取我的任务分页信息
@@ -131,11 +136,57 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
 
             return true;
 
-        }
-        else {
+        } else {
             return false;
         }
 
+    }
+
+    /**
+     * 获取队长已分配任务分页信息
+     *
+     * @param query 分页信息
+     * @return 队长已分配任务分页信息
+     */
+    @Override
+    public IPage<CaptainTaskPageVo> getCaptainTaskPageInfo(CaptainTaskPageQuery query) {
+        Page<Task> page = new Page<>(query.getPageNum(), query.getPageSize());
+
+        LambdaQueryWrapper<Task> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(query.getName() != null, Task::getName, query.getName());
+        wrapper.eq(query.getProjectId() != null, Task::getProjectId, query.getProjectId());
+
+        Page<Task> taskPage = this.page(page, wrapper);
+
+        if (taskPage.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        List<Task> tasks = taskPage.getRecords();
+
+        Set<Long> projectIds = tasks.stream().map(Task::getProjectId).collect(Collectors.toSet());
+        Set<Long> nodeIds = tasks.stream().map(Task::getNodeId).collect(Collectors.toSet());
+        Set<Long> studentIds = tasks.stream().map(Task::getUserId).collect(Collectors.toSet());
+
+
+        List<Project> projects = projectService.listByIds(projectIds);
+        Map<Long, String> projectMap = projects.stream().collect(Collectors.toMap(Project::getId, Project::getName));
+        List<ProjectNode> projectNodes = projectNodeService.listByIds(nodeIds);
+        Map<Long, String> nodeMap = projectNodes.stream().collect(Collectors.toMap(ProjectNode::getId, ProjectNode::getName));
+        List<User> users = userService.listByIds(studentIds);
+        Map<Long, String> userMap = users.stream().collect(Collectors.toMap(User::getId, User::getName));
+
+        List<CaptainTaskPageVo> captainTaskPageVos = tasks.stream().map(item -> {
+            CaptainTaskPageVo captainTaskPageVo = new CaptainTaskPageVo();
+            BeanUtil.copyProperties(item, captainTaskPageVo);
+            captainTaskPageVo.setProjectName(projectMap.get(item.getProjectId()));
+            captainTaskPageVo.setNodeName(nodeMap.get(item.getNodeId()));
+            // 设置分配给谁
+            captainTaskPageVo.setStudentName(userMap.get(item.getUserId()));
+            return captainTaskPageVo;
+        }).toList();
+
+        return new Page<CaptainTaskPageVo>(taskPage.getCurrent(), taskPage.getSize(), taskPage.getTotal()).setRecords(captainTaskPageVos);
     }
 }
 
