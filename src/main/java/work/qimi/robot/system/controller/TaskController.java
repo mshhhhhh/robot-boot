@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
+import work.qimi.robot.system.model.form.GiveTaskForm;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
 import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
@@ -51,11 +52,11 @@ public class TaskController {
     }
 
 
-//    @Operation(summary = "队长分配任务")
-//    @PostMapping("/give")
-//    public Result<?> giveTask() {
-//        return Result.judge(taskService.giveTask(taskId,flag));
-//    }
+    @Operation(summary = "队长分配任务")
+    @PostMapping("/give")
+    public Result<?> giveTask(GiveTaskForm query) {
+        return Result.judge(taskService.giveTask(query));
+    }
 
 
 

@@ -8,11 +8,13 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.system.mapper.TaskMapper;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.entity.ProjectNode;
 import work.qimi.robot.system.model.entity.Task;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.GiveTaskForm;
 import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
 import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
@@ -42,6 +44,8 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
     private ProjectNodeService projectNodeService;
     @Autowired
     private UserServiceImpl userService;
+    @Autowired
+    private ConverterUtil converterUtil;
 
     /**
      * 获取我的任务分页信息
@@ -187,6 +191,19 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         }).toList();
 
         return new Page<CaptainTaskPageVo>(taskPage.getCurrent(), taskPage.getSize(), taskPage.getTotal()).setRecords(captainTaskPageVos);
+    }
+
+    /**
+     * 分配任务
+     *
+     * @param form 分配任务信息
+     * @return
+     */
+    @Override
+    public boolean giveTask(GiveTaskForm form) {
+        Task task = converterUtil.convert(form, Task.class);
+        task.setStatus(0);
+        return this.save(task);
     }
 }
 
