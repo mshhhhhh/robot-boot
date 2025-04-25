@@ -32,8 +32,11 @@ public class MyTaskPageVo {
     @Schema(description = "任务状态")
     private Integer status;
 
-    @Schema(description = "开始时间")
-    private LocalDateTime startTime;
+    @Schema(description = "预计开始时间")
+    private LocalDateTime expectedStartTime;
+
+    @Schema(description = "实际开始时间")
+    private LocalDateTime actualStartTime;
 
     @Schema(description = "结束时间")
     private LocalDateTime endTime;

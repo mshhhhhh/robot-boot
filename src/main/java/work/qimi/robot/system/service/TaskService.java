@@ -21,5 +21,13 @@ public interface TaskService extends IService<Task> {
      * @return 我的任务分页信息
      */
     IPage<MyTaskPageVo> getMyTaskPageInfo(MyTaskPageQuery query);
+
+    /**
+     * 点击开始任务的按钮
+     *
+     * @param taskId 任务id
+     * @return
+     */
+    Boolean startTask(String taskId);
 }
 
