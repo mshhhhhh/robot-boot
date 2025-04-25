@@ -205,5 +205,19 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         task.setStatus(0);
         return this.save(task);
     }
+
+    /**
+     * 修改任务
+     *
+     * @param form 修改任务信息
+     * @return
+     */
+    @Override
+    public boolean updateTask(GiveTaskForm form) {
+        Task oldTask = this.getById(form.getTaskId());
+        Task task = converterUtil.convert(form, Task.class);
+        BeanUtil.copyProperties(task, oldTask);
+        return this.updateById(oldTask);
+    }
 }
 

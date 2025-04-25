@@ -54,8 +54,14 @@ public class TaskController {
 
     @Operation(summary = "队长分配任务")
     @PostMapping("/give")
-    public Result<?> giveTask(GiveTaskForm query) {
-        return Result.judge(taskService.giveTask(query));
+    public Result<?> giveTask(GiveTaskForm form) {
+        return Result.judge(taskService.giveTask(form));
+    }
+
+    @Operation(summary = "队长修改分配任务")
+    @PostMapping("/update")
+    public Result<?> updateTask(GiveTaskForm form) {
+        return Result.judge(taskService.updateTask(form));
     }
 
 

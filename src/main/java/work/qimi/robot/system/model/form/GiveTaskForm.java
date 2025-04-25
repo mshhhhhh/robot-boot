@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 @Schema(description = "菜单查询对象")
 @Data
 public class GiveTaskForm {
+    @Schema(description = "任务id")
+    private Long taskId;
 
     @Schema(description = "项目id")
     private Long projectId;

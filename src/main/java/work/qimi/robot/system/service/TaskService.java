@@ -43,9 +43,16 @@ public interface TaskService extends IService<Task> {
 
     /**
      * 分配任务
-     * @param query 分配任务信息
+     * @param form 分配任务信息
      * @return
      */
-    boolean giveTask(GiveTaskForm query);
+    boolean giveTask(GiveTaskForm form);
+
+    /**
+     * 修改任务
+     * @param form 修改任务信息
+     * @return
+     */
+    boolean updateTask(GiveTaskForm form);
 }
 
