@@ -17,6 +17,7 @@ import work.qimi.robot.system.service.ProjectNodeService;
 import work.qimi.robot.system.service.ProjectService;
 import work.qimi.robot.system.service.TaskService;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -77,6 +78,20 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
 
 
         return new Page<MyTaskPageVo>(taskPage.getCurrent(), taskPage.getSize(), taskPage.getTotal()).setRecords(myTaskPageVos);
+    }
+
+    /**
+     * 点击开始任务的按钮
+     *
+     * @param taskId 任务id
+     * @return 是否成功
+     */
+    @Override
+    public Boolean startTask(String taskId) {
+        Task task = this.getById(taskId);
+        task.setStatus(1);
+        task.setActualStartTime(LocalDateTime.now());
+        return this.updateById(task);
     }
 }
 

@@ -4,10 +4,9 @@ package work.qimi.robot.system.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.annotation.Resource;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
+import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 import work.qimi.robot.system.service.TaskService;
@@ -33,6 +32,13 @@ public class TaskController {
         IPage<MyTaskPageVo> result = taskService.getMyTaskPageInfo(query);
         return PageResult.success(result);
     }
+
+    @Operation(summary = "点击开始任务的按钮")
+    @PostMapping("/start/{taskId}")
+    public Result<?> startTask(@PathVariable String taskId) {
+        return Result.judge(taskService.startTask(taskId));
+    }
+
 
 }
 
