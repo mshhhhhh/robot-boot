@@ -28,6 +28,6 @@ public interface TaskService extends IService<Task> {
      * @param taskId 任务id
      * @return
      */
-    Boolean startTask(String taskId);
+    Boolean startTask(String taskId,Integer flag);
 }
 

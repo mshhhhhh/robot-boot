@@ -87,10 +87,24 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
      * @return 是否成功
      */
     @Override
-    public Boolean startTask(String taskId) {
+    public Boolean startTask(String taskId, Integer flag) {
         Task task = this.getById(taskId);
-        task.setStatus(1);
-        task.setActualStartTime(LocalDateTime.now());
+        if (task == null) {
+            return false;
+        }
+        // 开始
+        if (flag == 0) {
+            task.setActualStartTime(LocalDateTime.now());
+            task.setStatus(1);
+        }
+        // 完成
+        else if (flag == 1) {
+            task.setFinishTime(LocalDateTime.now());
+            task.setStatus(2);
+
+        } else {
+            return false;
+        }
         return this.updateById(task);
     }
 }

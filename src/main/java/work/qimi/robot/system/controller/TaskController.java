@@ -33,10 +33,10 @@ public class TaskController {
         return PageResult.success(result);
     }
 
-    @Operation(summary = "点击开始任务的按钮")
-    @PostMapping("/start/{taskId}")
-    public Result<?> startTask(@PathVariable String taskId) {
-        return Result.judge(taskService.startTask(taskId));
+    @Operation(summary = "点击开始/完成任务的按钮(0开始/1完成)")
+    @PostMapping("/start/{taskId}/{flag}")
+    public Result<?> startTask(@PathVariable String taskId, @PathVariable Integer flag) {
+        return Result.judge(taskService.startTask(taskId,flag));
     }
 
 
