@@ -14,9 +14,12 @@ import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.EmailForm;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.form.UserRegisterForm;
+import work.qimi.robot.system.model.query.TeacherPageQuery;
 import work.qimi.robot.system.model.query.UserPageQuery;
+import work.qimi.robot.system.model.vo.TeacherPageVo;
 import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
@@ -170,6 +173,32 @@ public class UserController {
     public Result<List<Map<String, Object>>> get(@RequestParam(defaultValue = "7") int days ) {
         return Result.success(userService.getEcharts(days));
     }
+
+    @Operation(summary = "所有教师列表+教师成员信息")
+    @GetMapping("/getAllTeacherAndMember")
+    public PageResult<TeacherPageVo> getAllTeacherAndMember(TeacherPageQuery query) {
+        return PageResult.success(userService.getAllTeacherAndMember(query));
+    }
+
+    @Operation(summary = "重置密码")
+    @PostMapping("/forget")
+    public Result<?> forgetPassword(@RequestBody @Valid UserRegisterForm userRegisterForm) {
+        return Result.judge(userService.forgetPassword(userRegisterForm));
+    }
+
+    @Operation(summary = "忘记密码发送验证码")
+    @PostMapping("/sendEmail")
+    public Result<?> forgetPassword(@RequestBody @Valid EmailForm emailForm) {
+        return Result.judge(userService.sendEmail(emailForm));
+    }
+
+
+    @Operation(summary = "移除成员")
+    @PostMapping("/remove/{studentId}")
+    public Result<?> removeMember(@PathVariable Long studentId) {
+        return Result.judge(userService.removeMember(studentId));
+    }
+
 
 }
 

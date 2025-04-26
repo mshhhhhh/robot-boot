@@ -22,13 +22,12 @@ import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
 import work.qimi.robot.system.model.entity.*;
+import work.qimi.robot.system.model.form.EmailForm;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.form.UserRegisterForm;
+import work.qimi.robot.system.model.query.TeacherPageQuery;
 import work.qimi.robot.system.model.query.UserPageQuery;
-import work.qimi.robot.system.model.vo.ProjectVo;
-import work.qimi.robot.system.model.vo.UserInfoVo;
-import work.qimi.robot.system.model.vo.UserPageVo;
-import work.qimi.robot.system.model.vo.UserProfileVo;
+import work.qimi.robot.system.model.vo.*;
 import work.qimi.robot.system.service.*;
 
 import java.time.LocalDate;
@@ -67,6 +66,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Autowired
     @Lazy  // 避免循环依赖
     private PasswordEncoder passwordEncoder;
+    @Autowired
+    private UserService userService;
 
     /**
      * 根据用户名获取认证用户信息
@@ -461,6 +462,71 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         return result;
+    }
+
+    @Override
+    public IPage<TeacherPageVo> getAllTeacherAndMember(TeacherPageQuery query) {
+
+        // 获取所有角色为教师的数据
+        List<UserRole> userRoleList = userRoleService.list(new LambdaQueryWrapper<UserRole>().eq(UserRole::getRoleId, 2));
+        if (userRoleList.isEmpty()) {
+            return new Page<>();
+        }
+
+        List<Long> teacherIds = userRoleList.stream().map(UserRole::getUserId).toList();
+
+        Page<User> userPage = new Page<>(query.getPageNum(), query.getPageSize());
+
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(query.getName() != null, User::getName, query.getName());
+        wrapper.in(User::getId, teacherIds);
+
+        Page<User> page = this.page(userPage, wrapper);
+
+        if (page.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        // 教师列表
+        List<User> teacherList = page.getRecords();
+        List<Long> teacherIds2 = teacherList.stream().map(User::getTeacherId).toList();
+        // 教师对应的学生列表
+        List<User> studentList = userService.list(new LambdaQueryWrapper<User>().eq(User::getTeacherId, teacherIds2));
+        // 教师id对应学生列表map
+        Map<Long, List<User>> map = studentList.stream().collect(Collectors.groupingBy(User::getTeacherId));
+
+        List<TeacherPageVo> voList = teacherList.stream().map(teacher -> {
+            TeacherPageVo vo = new TeacherPageVo();
+            BeanUtil.copyProperties(teacher, vo);
+
+            List<User> students = map.get(teacher.getId());
+
+            // student转成vo设置到TeacherPageVo中
+            List<StudentVo> studentVos = converterUtil.convertList(students, StudentVo.class);
+            vo.setMembers(studentVos);
+            return vo;
+        }).toList();
+
+
+        return new Page<TeacherPageVo>(page.getCurrent(),page.getSize(),page.getTotal()).setRecords(voList);
+    }
+
+    @Override
+    public boolean sendEmail(EmailForm emailForm) {
+        // 重置密码发送邮件 todo
+
+        return false;
+    }
+
+    @Override
+    public boolean forgetPassword(UserRegisterForm userRegisterForm) {
+        return false;
+    }
+
+    @Override
+    public boolean removeMember(Long studentId) {
+        // todo 移除成员
+        return false;
     }
 
 

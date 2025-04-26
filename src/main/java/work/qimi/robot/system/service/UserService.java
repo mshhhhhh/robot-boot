@@ -6,9 +6,12 @@ import jakarta.validation.Valid;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.form.EmailForm;
 import work.qimi.robot.system.model.form.UserForm;
 import work.qimi.robot.system.model.form.UserRegisterForm;
+import work.qimi.robot.system.model.query.TeacherPageQuery;
 import work.qimi.robot.system.model.query.UserPageQuery;
+import work.qimi.robot.system.model.vo.TeacherPageVo;
 import work.qimi.robot.system.model.vo.UserInfoVo;
 import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
@@ -52,4 +55,12 @@ public interface UserService extends IService<User> {
     Integer getTeacherStudent();
 
     List<Map<String, Object>> getEcharts(int days);
+
+    IPage<TeacherPageVo> getAllTeacherAndMember(TeacherPageQuery query);
+
+    boolean sendEmail(@Valid EmailForm emailForm);
+
+    boolean forgetPassword(@Valid UserRegisterForm userRegisterForm);
+
+    boolean removeMember(Long studentId);
 }
