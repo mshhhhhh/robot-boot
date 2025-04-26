@@ -24,7 +24,7 @@ public class ProjectNode extends BaseEntity {
     @Schema(description = "节点名")
     private String name;
 
-    @Schema(description = "节点序号(从0开始)")
+    @Schema(description = "节点序号(从1开始)")
     private Integer sort;
 
     @Schema(description = "节点描述")

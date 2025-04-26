@@ -11,6 +11,7 @@ import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
+import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
@@ -97,8 +98,8 @@ public class ProjectController {
 
     @Operation(summary = "启动项目")
     @PostMapping("/start/{projectId}")
-    public Result<?> startProject(@PathVariable String projectId) {
-        return Result.judge(projectService.startProject(projectId));
+    public Result<?> startProject(@PathVariable Long projectId,@RequestBody @Valid StartProjectForm startProjectForm) {
+        return Result.judge(projectService.startProject(projectId,startProjectForm));
     }
 
 

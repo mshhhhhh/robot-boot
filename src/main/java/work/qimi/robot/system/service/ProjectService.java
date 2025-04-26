@@ -6,6 +6,7 @@ import jakarta.validation.Valid;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.form.ProjectForm;
+import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
@@ -103,12 +104,14 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 学生首页获取我参与过的项目数量
+     *
      * @return 数量
      */
     Integer getStudentProject();
 
     /**
      * 归档项目
+     *
      * @param projectId 项目id
      * @return 是否成功
      */
@@ -116,9 +119,10 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 启动项目
+     *
      * @param projectId 项目id
      * @return 是否成功
      */
-    boolean startProject(String projectId);
+    boolean startProject(Long projectId, StartProjectForm startProjectForm);
 }
 

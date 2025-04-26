@@ -17,6 +17,7 @@ import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ProjectForm;
+import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.*;
 import work.qimi.robot.system.service.*;
@@ -454,10 +455,28 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      * @return 是否成功
      */
     @Override
-    public boolean startProject(String projectId) {
+    @Transactional
+    public boolean startProject(Long projectId, StartProjectForm startProjectForm) {
         Project project = this.getById(projectId);
         project.setStatus(1);
-        return this.updateById(project);
+        this.updateById(project);
+
+        List<ProjectNodeVo> projectNodeVos = startProjectForm.getProjectNodes();
+
+        // 项目节点列表
+        List<ProjectNode> projectNodes = converterUtil.convertList(projectNodeVos, ProjectNode.class);
+        projectNodes.forEach(item -> {
+            item.setProjectId(projectId);
+        });
+
+        for (ProjectNode projectNode : projectNodes) {
+            if (projectNode.getSort() == 1) {
+                projectNode.setCurrentNode(1);
+                break;
+            }
+        }
+
+        return projectNodeService.saveBatch(projectNodes);
     }
 }
 
