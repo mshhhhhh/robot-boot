@@ -81,7 +81,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
             // 补全项目信息
             projectPageVo.setTeacherName(teacherMap.get(project.getTeacherId()));
             List<ProjectNode> projectNodes = map.get(project.getId());
-            if (projectNodes.isEmpty()) {
+            if (projectNodes == null || projectNodes.isEmpty()) {
                 projectPageVo.setProcess(0);
             } else {
                 List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
@@ -104,6 +104,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
     /**
      * 获取项目表单数据
+     *
      * @param projectId 项目id
      * @return 项目表单数据
      */
