@@ -31,6 +31,8 @@ import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -412,6 +414,53 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     public Integer getUserNum() {
         long count = this.count();
         return Math.toIntExact(count - 1);
+    }
+
+    @Override
+    public Integer getTeacherStudent() {
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getTeacherId, SecurityUtils.getUserId());
+        return Math.toIntExact(this.count(wrapper));
+    }
+
+    @Override
+    public List<Map<String, Object>> getEcharts(int days) {
+        LocalDate today = LocalDate.now();
+        LocalDate startDate = today.minusDays(days - 1);
+        LocalDateTime startDateTime = startDate.atStartOfDay();
+
+        // 一次性查出需要时间段内所有的 Project
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ge(User::getInsertTime, startDateTime);
+        wrapper.eq(User::getTeacherId, SecurityUtils.getUserId());
+        List<User> users = this.list(wrapper);
+
+        // 初始化每天的计数器
+        Map<String, Integer> dateCountMap = new LinkedHashMap<>();
+        for (int i = 0; i < days; i++) {
+            LocalDate date = startDate.plusDays(i);
+            dateCountMap.put(date.toString(), 0);
+        }
+
+        // 遍历所有项目，根据日期归类
+        for (User user : users) {
+            LocalDate createDate = user.getInsertTime().toLocalDate();
+            String dateStr = createDate.toString();
+            if (dateCountMap.containsKey(dateStr)) {
+                dateCountMap.put(dateStr, dateCountMap.get(dateStr) + 1);
+            }
+        }
+
+        // 组装返回
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : dateCountMap.entrySet()) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("date", entry.getKey());
+            map.put("count", entry.getValue());
+            result.add(map);
+        }
+
+        return result;
     }
 
 

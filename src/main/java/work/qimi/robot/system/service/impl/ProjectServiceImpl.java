@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.ProjectForm;
@@ -406,6 +407,18 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         }
 
         return result;
+    }
+
+    /**
+     * 教师首页获取我的项目数量
+     *
+     * @return
+     */
+    @Override
+    public Integer getTeacherProject() {
+        LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Project::getTeacherId, SecurityUtils.getUserId());
+        return Math.toIntExact(this.count(wrapper));
     }
 }
 

@@ -18,6 +18,7 @@ import work.qimi.robot.system.model.query.ApprovePageQuery;
 import work.qimi.robot.system.model.vo.ApprovePageVo;
 import work.qimi.robot.system.service.*;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -188,6 +189,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 Long userId = approve.getUserId();
                 User user = userService.getById(userId);
                 user.setTeacherId(teacherId);
+                user.setInsertTime(LocalDateTime.now());
                 result = userService.updateById(user);
 
             }

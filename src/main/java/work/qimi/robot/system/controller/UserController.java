@@ -23,6 +23,7 @@ import work.qimi.robot.system.model.vo.UserProfileVo;
 import work.qimi.robot.system.service.UserService;
 
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -155,6 +156,19 @@ public class UserController {
     @GetMapping("/getUserNum")
     public Result<Integer> getUserNum() {
         return Result.success(userService.getUserNum());
+    }
+
+
+    @Operation(summary = "教师首页获取我的成员数量")
+    @GetMapping("/getTeacherStudent")
+    public Result<Integer> getTeacherStudent(  ) {
+        return Result.success(userService.getTeacherStudent());
+    }
+
+    @Operation(summary = "教师首页每日增加的项目数量折线图/柱状图")
+    @GetMapping("/getEcharts")
+    public Result<List<Map<String, Object>>> get(@RequestParam(defaultValue = "7") int days ) {
+        return Result.success(userService.getEcharts(days));
     }
 
 }

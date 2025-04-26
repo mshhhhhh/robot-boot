@@ -40,4 +40,7 @@ public class ProjectPageVo {
 
     @Schema(description = "项目进度")
     private Float process;
+
+    @Schema(description = "项目介绍")
+    private String introduction;
 }

@@ -106,5 +106,12 @@ public class ProjectController {
         return Result.success(projectService.getEcharts(days));
     }
 
+    @Operation(summary = "教师首页获取我的项目数量")
+    @GetMapping("/getTeacherProject")
+    public Result<Integer> getTeacherProject() {
+        return Result.success(projectService.getTeacherProject());
+    }
+
+
 }
 

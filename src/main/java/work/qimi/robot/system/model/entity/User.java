@@ -1,8 +1,11 @@
 package work.qimi.robot.system.model.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.*;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.Data;
 import work.qimi.robot.common.base.BaseEntity;
+
+import java.time.LocalDateTime;
 
 /**
  * @author 木生火
@@ -90,5 +93,8 @@ public class User extends BaseEntity {
      * 班级
      */
     private String grade;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime insertTime;
 
 }

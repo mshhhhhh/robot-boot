@@ -25,6 +25,7 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 获取项目表单数据
+     *
      * @param projectId 项目id
      * @return 表单数据
      */
@@ -32,6 +33,7 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 更新项目表单数据
+     *
      * @param projectForm 表单数据
      * @return 是否更新成功
      */
@@ -39,6 +41,7 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 删除项目
+     *
      * @param idsStr 项目id字符串
      * @return 是否删除成功
      */
@@ -46,12 +49,14 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 获取教师总数,项目总数,项目成员总数,归档项目占总项目比例
+     *
      * @return 项目总数等
      */
     Map<String, Integer> getTotal();
 
     /**
      * 获取项目成员信息
+     *
      * @param projectId 项目id
      * @return 项目成员信息
      */
@@ -59,6 +64,7 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 新增项目
+     *
      * @param projectForm 项目表单
      * @return 是否新增成功
      */
@@ -66,23 +72,33 @@ public interface ProjectService extends IService<Project> {
 
     /**
      * 设置队长
+     *
      * @param projectId 项目id
-     * @param userId 用户id
+     * @param userId    用户id
      * @return 是否成功
      */
     boolean setCaptain(Long projectId, Long userId);
 
     /**
      * 项目下拉列表
+     *
      * @return 项目下拉列表
      */
     List<Option<Long>> listProjectOptions();
 
     /**
      * 获取管理员首页每日增加的项目数量折线图/柱状图
+     *
      * @param days 天数
      * @return
      */
     List<Map<String, Object>> getEcharts(int days);
+
+    /**
+     * 教师首页获取我的项目数量
+     *
+     * @return
+     */
+    Integer getTeacherProject();
 }
 

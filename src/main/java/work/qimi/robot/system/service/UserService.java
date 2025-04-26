@@ -14,6 +14,7 @@ import work.qimi.robot.system.model.vo.UserPageVo;
 import work.qimi.robot.system.model.vo.UserProfileVo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 用户信息表(User)表服务接口
@@ -47,4 +48,8 @@ public interface UserService extends IService<User> {
     List<Option<Long>> listProjectStudentsOptions(String projectId);
 
     Integer getUserNum();
+
+    Integer getTeacherStudent();
+
+    List<Map<String, Object>> getEcharts(int days);
 }
