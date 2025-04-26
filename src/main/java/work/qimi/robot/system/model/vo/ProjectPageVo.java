@@ -39,5 +39,5 @@ public class ProjectPageVo {
     private LocalDateTime createTime;
 
     @Schema(description = "项目进度")
-    private Integer process;
+    private Float process;
 }

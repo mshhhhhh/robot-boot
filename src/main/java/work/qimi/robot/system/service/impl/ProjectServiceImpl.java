@@ -65,7 +65,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         // 获取项目id对应项目进度(节点)map
         List<Long> projectIds = projectList.stream().map(Project::getId).toList();
-        List<ProjectNode> userProjects = projectNodeService.listByIds(projectIds);
+        List<ProjectNode> userProjects = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().in(ProjectNode::getProjectId,projectIds));
         Map<Long, List<ProjectNode>> map = userProjects.stream().collect(Collectors.groupingBy(ProjectNode::getProjectId));
 
         // 获取教师id对应教师姓名map
@@ -82,15 +82,15 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
             projectPageVo.setTeacherName(teacherMap.get(project.getTeacherId()));
             List<ProjectNode> projectNodes = map.get(project.getId());
             if (projectNodes == null || projectNodes.isEmpty()) {
-                projectPageVo.setProcess(0);
+                projectPageVo.setProcess( 0F);
             } else {
                 List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
                 if (nodeList.isEmpty()) {
                     // 如果没有当前节点为1的节点,证明所有都已完成
-                    projectPageVo.setProcess(1);
+                    projectPageVo.setProcess(1F);
                 } else {
-                    Integer sort = nodeList.get(0).getSort();
-                    int percent = (sort - 1) / projectNodes.size();
+                    float sort = nodeList.get(0).getSort();
+                    float percent = (sort - 1) / projectNodes.size();
                     projectPageVo.setProcess(percent * 100);
                 }
 
