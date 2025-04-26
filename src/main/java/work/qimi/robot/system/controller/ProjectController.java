@@ -88,6 +88,15 @@ public class ProjectController {
         return Result.judge(projectService.saveProject(projectForm));
     }
 
+
+    @Operation(summary = "归档项目")
+    @PostMapping("/archive/{projectId}")
+    public Result<?> archiveProject(@PathVariable String projectId) {
+        return Result.judge(projectService.archiveProject(projectId));
+    }
+
+
+
     @Operation(summary = "设置队长")
     @PostMapping("/setCaptain/{projectId}/{userId}")
     public Result<?> setCaptain(@PathVariable Long projectId, @PathVariable Long userId) {

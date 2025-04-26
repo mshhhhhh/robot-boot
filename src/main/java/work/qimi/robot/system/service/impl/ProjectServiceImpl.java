@@ -432,5 +432,18 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         queryWrapper.eq(UserProject::getUserId, SecurityUtils.getUserId());
         return Math.toIntExact(userProjectService.count(queryWrapper));
     }
+
+    /**
+     * 归档项目
+     *
+     * @param projectId 项目id
+     * @return 是否成功
+     */
+    @Override
+    public boolean archiveProject(String projectId) {
+        Project project = this.getById(projectId);
+        project.setStatus(2);
+        return this.updateById(project);
+    }
 }
 
