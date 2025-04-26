@@ -18,6 +18,9 @@ public class UserInfoVo {
     @Schema(description="用户ID")
     private Long userId;
 
+    @Schema(description="教师ID")
+    private Long teacherId;
+
     @Schema(description="用户名")
     private String username;
 

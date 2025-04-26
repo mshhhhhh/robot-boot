@@ -96,7 +96,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                         User::getId,
                         User::getUsername,
                         User::getName,
-                        User::getAvatar
+                        User::getAvatar,
+                        User::getTeacherId
                 )
         );
 
@@ -525,6 +526,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public boolean removeMember(Long studentId) {
         // todo 移除成员
+//        userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, studentId).eq(UserProject::get))
+
+
+        User student = this.getById(studentId);
+
         return false;
     }
 
