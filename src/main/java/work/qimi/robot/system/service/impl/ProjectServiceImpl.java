@@ -445,5 +445,18 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         project.setStatus(2);
         return this.updateById(project);
     }
+
+    /**
+     * 启动项目
+     *
+     * @param projectId 项目id
+     * @return 是否成功
+     */
+    @Override
+    public boolean startProject(String projectId) {
+        Project project = this.getById(projectId);
+        project.setStatus(1);
+        return this.updateById(project);
+    }
 }
 

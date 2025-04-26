@@ -95,6 +95,11 @@ public class ProjectController {
         return Result.judge(projectService.archiveProject(projectId));
     }
 
+    @Operation(summary = "启动项目")
+    @PostMapping("/start/{projectId}")
+    public Result<?> startProject(@PathVariable String projectId) {
+        return Result.judge(projectService.startProject(projectId));
+    }
 
 
     @Operation(summary = "设置队长")

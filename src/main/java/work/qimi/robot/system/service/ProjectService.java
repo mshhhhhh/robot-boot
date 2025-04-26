@@ -113,5 +113,12 @@ public interface ProjectService extends IService<Project> {
      * @return 是否成功
      */
     boolean archiveProject(String projectId);
+
+    /**
+     * 启动项目
+     * @param projectId 项目id
+     * @return 是否成功
+     */
+    boolean startProject(String projectId);
 }
 
