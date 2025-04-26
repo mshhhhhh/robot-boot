@@ -61,7 +61,8 @@ public class ProjectController {
 
     @Operation(summary = "修改项目基本信息")
     @PutMapping(value = "/{id}")
-    public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm) {
+    public Result<Void> updateProject(@RequestBody @Valid ProjectForm projectForm, @PathVariable Long id) {
+        projectForm.setId(id);
         return Result.judge(projectService.updateProject(projectForm));
     }
 
