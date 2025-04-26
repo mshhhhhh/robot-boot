@@ -319,6 +319,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     public boolean saveProject(ProjectForm projectForm) {
         // 实体转换 form->entity
         Project entity = converterUtil.convert(projectForm, Project.class);
+        entity.setTeacherId(SecurityUtils.getUserId());
         entity.setStatus(0);
         return this.save(entity);
 
