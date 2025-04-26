@@ -320,23 +320,23 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         // 实体转换 form->entity
         Project entity = converterUtil.convert(projectForm, Project.class);
         entity.setStatus(0);
-        this.save(entity);
+        return this.save(entity);
 
-        List<ProjectNodeVo> projectNodeVos = projectForm.getProjectNodes();
+//        List<ProjectNodeVo> projectNodeVos = projectForm.getProjectNodes();
 
         // 项目节点列表
-        List<ProjectNode> projectNodes = converterUtil.convertList(projectNodeVos, ProjectNode.class);
-        projectNodes.forEach(item -> {
-            item.setProjectId(entity.getId());
-        });
-
-        for (ProjectNode projectNode : projectNodes) {
-            if (projectNode.getSort() == 1) {
-                projectNode.setCurrentNode(1);
-                break;
-            }
-        }
-        return projectNodeService.saveBatch(projectNodes);
+//        List<ProjectNode> projectNodes = converterUtil.convertList(projectNodeVos, ProjectNode.class);
+//        projectNodes.forEach(item -> {
+//            item.setProjectId(entity.getId());
+//        });
+//
+//        for (ProjectNode projectNode : projectNodes) {
+//            if (projectNode.getSort() == 1) {
+//                projectNode.setCurrentNode(1);
+//                break;
+//            }
+//        }
+//         projectNodeService.saveBatch(projectNodes);
     }
 
     /**
