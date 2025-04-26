@@ -420,5 +420,17 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         wrapper.eq(Project::getTeacherId, SecurityUtils.getUserId());
         return Math.toIntExact(this.count(wrapper));
     }
+
+    /**
+     * 学生首页获取我参与过的项目数量
+     *
+     * @return 数量
+     */
+    @Override
+    public Integer getStudentProject() {
+        LambdaQueryWrapper<UserProject> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(UserProject::getUserId, SecurityUtils.getUserId());
+        return Math.toIntExact(userProjectService.count(queryWrapper));
+    }
 }
 

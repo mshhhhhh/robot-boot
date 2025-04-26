@@ -113,5 +113,12 @@ public class ProjectController {
     }
 
 
+    @Operation(summary = "学生首页获取我参与过的项目数量")
+    @GetMapping("/getStudentProject")
+    public Result<Integer> getStudentProject() {
+        return Result.success(projectService.getStudentProject());
+    }
+
+
 }
 

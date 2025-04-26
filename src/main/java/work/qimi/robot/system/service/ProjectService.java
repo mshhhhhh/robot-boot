@@ -97,8 +97,14 @@ public interface ProjectService extends IService<Project> {
     /**
      * 教师首页获取我的项目数量
      *
-     * @return
+     * @return 数量
      */
     Integer getTeacherProject();
+
+    /**
+     * 学生首页获取我参与过的项目数量
+     * @return 数量
+     */
+    Integer getStudentProject();
 }
 

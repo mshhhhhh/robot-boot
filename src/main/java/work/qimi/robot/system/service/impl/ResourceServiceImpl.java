@@ -221,12 +221,17 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
     @Override
     public Map<String, Integer> getPie() {
         List<Resource> resourceList = this.list();
-        if (resourceList == null || resourceList.isEmpty()) {
-            return Map.of();
-        }
+
 
         int used = 0;
         int remain = 0;
+
+        if (resourceList == null || resourceList.isEmpty()) {
+            Map<String, Integer> result = new HashMap<>();
+            result.put("used", used);
+            result.put("remain", remain);
+            return result;
+        }
 
         for (Resource resource : resourceList) {
             remain += resource.getRemainNum();

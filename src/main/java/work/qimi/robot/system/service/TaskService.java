@@ -9,6 +9,8 @@ import work.qimi.robot.system.model.query.MyTaskPageQuery;
 import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 
+import java.util.Map;
+
 /**
  * (Task)表服务接口
  *
@@ -61,5 +63,17 @@ public interface TaskService extends IService<Task> {
      * @return
      */
     boolean deleteTask(String taskId);
+
+    /**
+     * 学生首页获取我的任务数量
+     * @return 数量
+     */
+    Integer getMyTaskNum();
+
+    /**
+     * 学生首页已完成的任务数与未完成的任务数量饼图
+     * @return map
+     */
+    Map<String, Integer> getPie();
 }
 

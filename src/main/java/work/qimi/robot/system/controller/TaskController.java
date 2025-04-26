@@ -14,6 +14,9 @@ import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
 import work.qimi.robot.system.service.TaskService;
 
+import java.io.IOException;
+import java.util.Map;
+
 /**
  * (Task)表控制层
  *
@@ -39,9 +42,8 @@ public class TaskController {
     @Operation(summary = "点击开始/完成任务的按钮(0开始/1完成)")
     @PostMapping("/start/{taskId}/{flag}")
     public Result<?> startTask(@PathVariable String taskId, @PathVariable Integer flag) {
-        return Result.judge(taskService.startTask(taskId,flag));
+        return Result.judge(taskService.startTask(taskId, flag));
     }
-
 
 
     @Operation(summary = "获取队长已分配任务分页信息")
@@ -71,7 +73,17 @@ public class TaskController {
         return Result.judge(taskService.deleteTask(taskId));
     }
 
+    @Operation(summary = "学生首页获取我的任务数量")
+    @GetMapping("/getMyTaskNum")
+    public Result<Integer> getMyTaskNum() {
+        return Result.success(taskService.getMyTaskNum());
+    }
 
+    @Operation(summary = "学生首页已完成的任务数与未开始的任务,进行中任务数量饼图")
+    @GetMapping("/getPie")
+    public Result<Map<String, Integer>> getPie() throws IOException {
+        return Result.success(taskService.getPie());
+    }
 
 
 }

@@ -11,11 +11,9 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.TaskMapper;
-import work.qimi.robot.system.model.entity.Project;
-import work.qimi.robot.system.model.entity.ProjectNode;
-import work.qimi.robot.system.model.entity.Task;
-import work.qimi.robot.system.model.entity.User;
+import work.qimi.robot.system.model.entity.*;
 import work.qimi.robot.system.model.form.GiveTaskForm;
 import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
@@ -26,6 +24,7 @@ import work.qimi.robot.system.service.ProjectService;
 import work.qimi.robot.system.service.TaskService;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -235,6 +234,60 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
             return this.removeById(taskId);
         }
         return false;
+    }
+
+    /**
+     * 学生首页获取我的任务数量
+     *
+     * @return
+     */
+    @Override
+    public Integer getMyTaskNum() {
+        LambdaQueryWrapper<Task> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
+        return Math.toIntExact(this.count(wrapper));
+    }
+
+    /**
+     * 学生首页已完成的任务数与未完成的任务数量饼图
+     *
+     * @return map
+     */
+    @Override
+    public Map<String, Integer> getPie() {
+        LambdaQueryWrapper<Task> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
+        List<Task> taskList = this.list(wrapper);
+
+        int notStart = 0;
+        int completing = 0;
+        int completed = 0;
+
+        if (taskList == null || taskList.isEmpty()) {
+            Map<String, Integer> result = new HashMap<>();
+            result.put("notStart", notStart);
+            result.put("completing", completing);
+            result.put("completed", completed);
+            return result;
+        }
+
+
+
+        for (Task task : taskList) {
+            if (task.getStatus() == 0) {
+                notStart++;
+            } else if (task.getStatus() == 1) {
+                completing++;
+            } else if (task.getStatus() == 2) {
+                completing++;
+            }
+        }
+
+        Map<String, Integer> result = new HashMap<>();
+        result.put("notStart", notStart);
+        result.put("completing", completing);
+        result.put("completed", completed);
+        return result;
     }
 }
 
