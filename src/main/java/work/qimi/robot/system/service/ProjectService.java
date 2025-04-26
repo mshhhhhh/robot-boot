@@ -78,5 +78,11 @@ public interface ProjectService extends IService<Project> {
      */
     List<Option<Long>> listProjectOptions();
 
+    /**
+     * 获取管理员首页每日增加的项目数量折线图/柱状图
+     * @param days 天数
+     * @return
+     */
+    List<Map<String, Object>> getEcharts(int days);
 }
 

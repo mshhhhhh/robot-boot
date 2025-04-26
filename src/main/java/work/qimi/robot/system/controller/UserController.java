@@ -151,6 +151,11 @@ public class UserController {
         return Result.judge(result);
     }
 
+    @Operation(summary = "管理员首页获取用户数量")
+    @GetMapping("/getUserNum")
+    public Result<Integer> getUserNum() {
+        return Result.success(userService.getUserNum());
+    }
 
 }
 

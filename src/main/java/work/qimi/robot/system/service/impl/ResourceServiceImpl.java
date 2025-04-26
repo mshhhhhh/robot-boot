@@ -22,9 +22,7 @@ import work.qimi.robot.system.model.vo.ResourcePageVo;
 import work.qimi.robot.system.service.ResourceService;
 import work.qimi.robot.system.service.UserResourceService;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 /**
@@ -213,6 +211,32 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
     public List<ResourceExportDto> listExportResource(ResourcePageQuery query) {
 
         return List.of();
+    }
+
+    /**
+     * 获取管理员首页资源使用与剩余数量的饼图
+     *
+     * @return key-value
+     */
+    @Override
+    public Map<String, Integer> getPie() {
+        List<Resource> resourceList = this.list();
+        if (resourceList == null || resourceList.isEmpty()) {
+            return Map.of();
+        }
+
+        int used = 0;
+        int remain = 0;
+
+        for (Resource resource : resourceList) {
+            remain += resource.getRemainNum();
+            used += resource.getNumber() - resource.getRemainNum();
+        }
+
+        Map<String, Integer> result = new HashMap<>();
+        result.put("used", used);
+        result.put("remain", remain);
+        return result;
     }
 
 

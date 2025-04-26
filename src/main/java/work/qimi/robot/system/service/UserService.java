@@ -45,4 +45,6 @@ public interface UserService extends IService<User> {
     boolean resetPassword(Long userId, String password);
 
     List<Option<Long>> listProjectStudentsOptions(String projectId);
+
+    Integer getUserNum();
 }

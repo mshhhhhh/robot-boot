@@ -31,6 +31,7 @@ import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 
 /**
  * (Resource)表控制层
@@ -133,4 +134,12 @@ public class ResourceController {
         EasyExcel.write(response.getOutputStream(), ResourceExportDto.class).sheet("设备列表")
                 .doWrite(listedExportResource);
     }
+
+
+    @Operation(summary = "管理员首页资源使用与剩余数量的饼图")
+    @GetMapping("/getPie")
+    public Result<Map<String, Integer>> getPie() throws IOException {
+        return Result.success(resourceService.getPie());
+    }
+
 }

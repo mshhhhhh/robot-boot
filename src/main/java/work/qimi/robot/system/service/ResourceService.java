@@ -11,6 +11,7 @@ import work.qimi.robot.system.model.query.ResourcePageQuery;
 import work.qimi.robot.system.model.vo.ResourcePageVo;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * (Resource)表服务接口
@@ -69,5 +70,11 @@ public interface ResourceService extends IService<Resource> {
      * @return 导出列表
      */
     List<ResourceExportDto> listExportResource(ResourcePageQuery query);
+
+    /**
+     * 获取管理员首页资源使用与剩余数量的饼图
+     * @return key-value
+     */
+    Map<String, Integer> getPie();
 }
 

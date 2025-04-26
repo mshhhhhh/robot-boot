@@ -386,7 +386,6 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     /**
-     *
      * @param projectId
      * @return
      */
@@ -407,6 +406,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         return this.listByIds(studentIds).stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
 
+    }
+
+    @Override
+    public Integer getUserNum() {
+        long count = this.count();
+        return Math.toIntExact(count - 1);
     }
 
 

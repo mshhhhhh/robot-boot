@@ -100,5 +100,11 @@ public class ProjectController {
         return Result.success(list);
     }
 
+    @Operation(summary = "管理员首页每日增加的项目数量折线图/柱状图")
+    @GetMapping("/getEcharts")
+    public Result<List<Map<String, Object>>> get(@RequestParam(defaultValue = "7") int days) {
+        return Result.success(projectService.getEcharts(days));
+    }
+
 }
 

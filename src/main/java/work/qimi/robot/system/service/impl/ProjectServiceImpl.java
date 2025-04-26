@@ -20,6 +20,8 @@ import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.*;
 import work.qimi.robot.system.service.*;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -65,7 +67,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         // 获取项目id对应项目进度(节点)map
         List<Long> projectIds = projectList.stream().map(Project::getId).toList();
-        List<ProjectNode> userProjects = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().in(ProjectNode::getProjectId,projectIds));
+        List<ProjectNode> userProjects = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().in(ProjectNode::getProjectId, projectIds));
         Map<Long, List<ProjectNode>> map = userProjects.stream().collect(Collectors.groupingBy(ProjectNode::getProjectId));
 
         // 获取教师id对应教师姓名map
@@ -82,7 +84,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
             projectPageVo.setTeacherName(teacherMap.get(project.getTeacherId()));
             List<ProjectNode> projectNodes = map.get(project.getId());
             if (projectNodes == null || projectNodes.isEmpty()) {
-                projectPageVo.setProcess( 0F);
+                projectPageVo.setProcess(0F);
             } else {
                 List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
                 if (nodeList.isEmpty()) {
@@ -293,7 +295,16 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         List<User> users = userService.listByIds(userIds);
 
-        return converterUtil.convertList(users, UserProjectListVo.class);
+        List<UserProjectListVo> vos = converterUtil.convertList(users, UserProjectListVo.class);
+
+        Project project = this.getById(projectId);
+        // 设置是否是队长
+        for (UserProjectListVo vo : vos) {
+            if (vo.getId().equals(project.getId())) {
+                vo.setIsCaptain(true);
+            }
+        }
+        return vos;
 
     }
 
@@ -350,6 +361,51 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     public List<Option<Long>> listProjectOptions() {
         return this.list().stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
 
+    }
+
+    /**
+     * 获取管理员首页每日增加的项目数量折线图/柱状图
+     *
+     * @param days 天数
+     * @return
+     */
+    @Override
+    public List<Map<String, Object>> getEcharts(int days) {
+        LocalDate today = LocalDate.now();
+        LocalDate startDate = today.minusDays(days - 1);
+        LocalDateTime startDateTime = startDate.atStartOfDay();
+
+        // 一次性查出需要时间段内所有的 Project
+        LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
+        wrapper.ge(Project::getCreateTime, startDateTime);
+        List<Project> projects = this.list(wrapper);
+
+        // 初始化每天的计数器
+        Map<String, Integer> dateCountMap = new LinkedHashMap<>();
+        for (int i = 0; i < days; i++) {
+            LocalDate date = startDate.plusDays(i);
+            dateCountMap.put(date.toString(), 0);
+        }
+
+        // 遍历所有项目，根据日期归类
+        for (Project project : projects) {
+            LocalDate createDate = project.getCreateTime().toLocalDate();
+            String dateStr = createDate.toString();
+            if (dateCountMap.containsKey(dateStr)) {
+                dateCountMap.put(dateStr, dateCountMap.get(dateStr) + 1);
+            }
+        }
+
+        // 组装返回
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : dateCountMap.entrySet()) {
+            Map<String, Object> map = new HashMap<>();
+            map.put("date", entry.getKey());
+            map.put("count", entry.getValue());
+            result.add(map);
+        }
+
+        return result;
     }
 }
 
