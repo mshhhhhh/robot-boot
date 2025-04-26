@@ -27,7 +27,8 @@ public class ResourceImportListener extends AnalysisEventListener<ResourceImport
      * Excel 导入结果
      */
     @Getter
-    private final ExcelResult excelResult;
+    private final ExcelResult excelResult = new ExcelResult(); // 每次都创建新的
+
     private final ResourceService resourceService;
     private final ConverterUtil converterUtil;
 
@@ -38,7 +39,6 @@ public class ResourceImportListener extends AnalysisEventListener<ResourceImport
 
 
     public ResourceImportListener() {
-        this.excelResult = SpringUtil.getBean(ExcelResult.class);
         this.resourceService = SpringUtil.getBean(ResourceService.class);
         this.converterUtil = SpringUtil.getBean(ConverterUtil.class);
     }

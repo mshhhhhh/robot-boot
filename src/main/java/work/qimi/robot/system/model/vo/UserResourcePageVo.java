@@ -41,8 +41,8 @@ public class UserResourcePageVo {
     @Schema(description = "借用原因")
     private String borrowReason;
 
-    @Schema(description = "预计归还时间")
-    private LocalDateTime expectedReturnTime;
+    @Schema(description = "实际归还时间")
+    private LocalDateTime actualReturnTime;
 
     @Schema(description = "借用天数")
     private Integer days;
