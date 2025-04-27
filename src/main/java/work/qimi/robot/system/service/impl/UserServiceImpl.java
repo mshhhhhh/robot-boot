@@ -2,6 +2,7 @@ package work.qimi.robot.system.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;
+import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
@@ -12,12 +13,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.common.utils.EmailService;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
@@ -33,6 +36,7 @@ import work.qimi.robot.system.service.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 
@@ -66,6 +70,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Autowired
     @Lazy  // 避免循环依赖
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private EmailService emailService;
+
+    @Autowired
+    private RedisTemplate<String, String> redisTemplate;
 
 
     /**
@@ -508,26 +518,65 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }).toList();
 
 
-        return new Page<TeacherPageVo>(page.getCurrent(),page.getSize(),page.getTotal()).setRecords(voList);
+        return new Page<TeacherPageVo>(page.getCurrent(), page.getSize(), page.getTotal()).setRecords(voList);
     }
 
     @Override
+    @Transactional
     public boolean sendEmail(EmailForm emailForm) {
         // 重置密码发送邮件 todo
 
-        return false;
+        if (StrUtil.isBlank(emailForm.getUsername())) {
+            throw new BusinessException("账号不能为空");
+        }
+
+        User user = this.getOne(new LambdaQueryWrapper<User>().eq(User::getUsername, emailForm.getUsername()));
+
+        if (user == null) {
+            throw new BusinessException("账号不存在");
+        }
+
+        String email = user.getEmail();
+        if (email == null) {
+            throw new BusinessException("该账号未绑定邮箱");
+        }
+
+        // 生成验证码
+        String code = RandomUtil.randomNumbers(6);
+
+        // 发邮件
+        emailService.sendEmail(email, "重置密码", "您的验证码为:" + code + "\n 有效期为5分钟");
+
+        // 将验证码保存到redis中
+        redisTemplate.opsForValue().set(emailForm.getUsername(), code, 300, TimeUnit.SECONDS);
+
+        return true;
     }
 
     @Override
-    public boolean forgetPassword(UserRegisterForm userRegisterForm) {
-        return false;
+    public boolean forgetPassword(EmailForm emailForm) {
+        // 重置密码
+        // 从redis中获取验证码
+        String code = redisTemplate.opsForValue().get(emailForm.getUsername());
+
+        if (StrUtil.isBlank(code) || !code.equals(emailForm.getCode())) {
+            throw new BusinessException("验证码错误");
+        }
+
+        User user = this.getOne(new LambdaQueryWrapper<User>().eq(User::getUsername, emailForm.getUsername()));
+        if (user == null) {
+            throw new BusinessException("账号不存在");
+        }
+
+        user.setPassword(passwordEncoder.encode(emailForm.getPassword()));
+        return this.updateById(user);
+
     }
 
     @Override
     public boolean removeMember(Long studentId) {
         // todo 移除成员
 //        userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, studentId).eq(UserProject::get))
-
 
         User student = this.getById(studentId);
 

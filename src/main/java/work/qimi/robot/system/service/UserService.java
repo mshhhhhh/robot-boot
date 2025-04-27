@@ -60,7 +60,7 @@ public interface UserService extends IService<User> {
 
     boolean sendEmail(@Valid EmailForm emailForm);
 
-    boolean forgetPassword(@Valid UserRegisterForm userRegisterForm);
+    boolean forgetPassword(@Valid EmailForm emailForm);
 
     boolean removeMember(Long studentId);
 }

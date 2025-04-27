@@ -10,7 +10,13 @@ import lombok.Data;
 @Data
 public class EmailForm {
 
+    @Schema(description = "用户名")
+    private String username;
+
     @Schema(description = "验证码")
-    private String email;
+    private String code;
+
+    @Schema(description = "新密码")
+    private String password;
 
 }

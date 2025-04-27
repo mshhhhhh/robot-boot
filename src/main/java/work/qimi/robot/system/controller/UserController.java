@@ -182,13 +182,13 @@ public class UserController {
 
     @Operation(summary = "重置密码")
     @PostMapping("/forget")
-    public Result<?> forgetPassword(@RequestBody @Valid UserRegisterForm userRegisterForm) {
-        return Result.judge(userService.forgetPassword(userRegisterForm));
+    public Result<?> forgetPassword(@RequestBody @Valid EmailForm emailForm) {
+        return Result.judge(userService.forgetPassword(emailForm));
     }
 
     @Operation(summary = "忘记密码发送验证码")
     @PostMapping("/sendEmail")
-    public Result<?> forgetPassword(@RequestBody @Valid EmailForm emailForm) {
+    public Result<?> sendEmail(@RequestBody @Valid EmailForm emailForm) {
         return Result.judge(userService.sendEmail(emailForm));
     }
 
