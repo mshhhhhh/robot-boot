@@ -133,5 +133,12 @@ public interface ProjectService extends IService<Project> {
      * @return 任务列表
      */
     List<TaskVo> getTaskDetail(Long projectId, String studentId);
+
+    /**
+     * 学生查看自己参与的项目
+     * @param query 查询条件
+     * @return 项目分页信息
+     */
+    IPage<ProjectPageVo> getMyProject(ProjectPageQuery query);
 }
 

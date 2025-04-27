@@ -42,6 +42,15 @@ public class ProjectController {
         return PageResult.success(page);
     }
 
+    @Operation(summary = "学生的我的项目列表")
+    @GetMapping("/getMyProject")
+    public PageResult<ProjectPageVo> getMyProject(ProjectPageQuery query) {
+        IPage<ProjectPageVo> page = projectService.getMyProject(query);
+        return PageResult.success(page);
+    }
+
+
+
     @Operation(summary = "项目表单数据")
     @GetMapping("/{projectId}/form")
     public Result<ProjectForm> getUserForm(

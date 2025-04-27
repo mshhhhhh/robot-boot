@@ -495,5 +495,80 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         }
         return List.of();
     }
+
+    /**
+     * 学生查看自己参与的项目
+     *
+     * @param query 查询条件
+     * @return 项目分页信息
+     */
+    @Override
+    public IPage<ProjectPageVo> getMyProject(ProjectPageQuery query) {
+        // todo 我的项目分页信息
+
+        // 当前学生的id
+        Long userId = SecurityUtils.getUserId();
+        List<UserProject> userProjectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId));
+        if (userProjectList.isEmpty()) {
+            return new Page<>();
+        }
+        // 当前学生参与的项目id
+        List<Long> projectIds2 = userProjectList.stream().map(UserProject::getProjectId).toList();
+
+
+        Page<Project> projectPage = new Page<>(query.getPageNum(), query.getPageSize());
+
+        LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
+        wrapper.like(query.getName() != null, Project::getName, query.getName());
+        wrapper.eq(query.getStatus() != null, Project::getStatus, query.getStatus());
+        wrapper.in(Project::getId, projectIds2);
+
+        IPage<Project> page = this.page(projectPage, wrapper);
+
+        // 如果没有数据直接返回
+        if (page.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        List<Project> projectList = page.getRecords();
+
+        // 获取项目id对应项目进度(节点)map
+        List<Long> projectIds = projectList.stream().map(Project::getId).toList();
+        List<ProjectNode> userProjects = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().in(ProjectNode::getProjectId, projectIds));
+        Map<Long, List<ProjectNode>> map = userProjects.stream().collect(Collectors.groupingBy(ProjectNode::getProjectId));
+
+        // 获取教师id对应教师姓名map
+        List<Long> teacherIds = projectList.stream().map(Project::getTeacherId).toList();
+        List<User> users = userService.listByIds(teacherIds);
+        Map<Long, String> teacherMap = users.stream().collect(Collectors.toMap(User::getId, User::getName));
+
+        // 对象转换
+        List<ProjectPageVo> list = projectList.stream().map(project -> {
+            ProjectPageVo projectPageVo = new ProjectPageVo();
+            BeanUtil.copyProperties(project, projectPageVo);
+
+            // 补全项目信息
+            projectPageVo.setTeacherName(teacherMap.get(project.getTeacherId()));
+            List<ProjectNode> projectNodes = map.get(project.getId());
+            if (projectNodes == null || projectNodes.isEmpty()) {
+                projectPageVo.setProcess(0F);
+            } else {
+                List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
+                if (nodeList.isEmpty()) {
+                    // 如果没有当前节点为1的节点,证明所有都已完成
+                    projectPageVo.setProcess(1F);
+                } else {
+                    float sort = nodeList.get(0).getSort();
+                    float percent = (sort - 1) / projectNodes.size();
+                    projectPageVo.setProcess(percent * 100);
+                }
+
+            }
+
+            return projectPageVo;
+        }).toList();
+
+        return new Page<ProjectPageVo>(query.getPageNum(), query.getPageSize(), page.getTotal()).setRecords(list);
+    }
 }
 
