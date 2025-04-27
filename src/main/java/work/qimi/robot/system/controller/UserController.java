@@ -193,11 +193,19 @@ public class UserController {
     }
 
 
-    @Operation(summary = "移除成员")
+    @Operation(summary = "教师移除成员")
     @PostMapping("/remove/{studentId}")
     public Result<?> removeMember(@PathVariable Long studentId) {
         return Result.judge(userService.removeMember(studentId));
     }
+
+    @Operation(summary = "主动退出教师")
+    @PostMapping("/quit")
+    public Result<?> quitTeacher() {
+        return Result.judge(userService.quitTeacher());
+    }
+
+
 
 
 }

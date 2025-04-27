@@ -76,6 +76,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
+    @Autowired
+    private UserResourceService userResourceService;
+    @Autowired
+    private UserService userService;
 
 
     /**
@@ -581,6 +585,42 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User student = this.getById(studentId);
 
         return false;
+    }
+
+    /**
+     * 主动退出教师
+     * @return 是否成功
+     */
+    @Override
+    @Transactional
+    public boolean quitTeacher() {
+        Long userId = SecurityUtils.getUserId();
+        // 判断资源是否有未归还的
+        LambdaQueryWrapper<UserResource> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(UserResource::getUserId, userId)
+                .eq(UserResource::getIsReturn, 0);
+        if (!userResourceService.list(wrapper).isEmpty()) {
+            throw new BusinessException("您还有未归还的资源，请先归还");
+        }
+
+        // 判断是否有未完成的项目
+        LambdaQueryWrapper<UserProject> wrapper2 = new LambdaQueryWrapper<>();
+        wrapper2.eq(UserProject::getUserId, userId);
+        List<UserProject> userProjects = userProjectService.list(wrapper2);
+        if (!userProjects.isEmpty()) {
+            List<Long> projectIds = userProjects.stream().map(UserProject::getProjectId).toList();
+            List<Project> projects = projectService.listByIds(projectIds);
+            for (Project project : projects) {
+                if (project.getStatus() != 2) {
+                    throw new BusinessException("您还有未完成的项目，请先完成");
+                }
+            }
+        }
+
+        // 退出教师
+        User user = userService.getById(userId);
+        user.setTeacherId(null);
+        return userService.updateById(user);
     }
 
 

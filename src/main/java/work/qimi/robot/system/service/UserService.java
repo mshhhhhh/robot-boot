@@ -63,4 +63,6 @@ public interface UserService extends IService<User> {
     boolean forgetPassword(@Valid EmailForm emailForm);
 
     boolean removeMember(Long studentId);
+
+    boolean quitTeacher();
 }
