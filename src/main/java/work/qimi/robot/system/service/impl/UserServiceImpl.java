@@ -618,9 +618,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
 
         // 退出教师
-        User user = userService.getById(userId);
+        User user = this.getById(userId);
         user.setTeacherId(null);
-        return userService.updateById(user);
+        return this.updateById(user);
     }
 
 
