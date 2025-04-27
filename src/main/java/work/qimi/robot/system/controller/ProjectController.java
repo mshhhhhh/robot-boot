@@ -14,6 +14,7 @@ import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
+import work.qimi.robot.system.model.vo.TaskVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
 import work.qimi.robot.system.service.ProjectService;
 
@@ -135,6 +136,11 @@ public class ProjectController {
         return Result.success(projectService.getStudentProject());
     }
 
+    @Operation(summary = "教师查看某个项目下的某个成员的具体任务")
+    @GetMapping("/getTaskDetail/{projectId}/{studentId}")
+    public Result<List<TaskVo>> getTaskDetail(@Parameter(description = "项目id") @PathVariable Long projectId, @PathVariable String studentId) {
+        return Result.success(projectService.getTaskDetail(projectId,studentId));
+    }
 
 }
 

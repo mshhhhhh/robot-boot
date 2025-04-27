@@ -9,6 +9,7 @@ import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
 import work.qimi.robot.system.model.vo.ProjectPageVo;
+import work.qimi.robot.system.model.vo.TaskVo;
 import work.qimi.robot.system.model.vo.UserProjectListVo;
 
 import java.util.List;
@@ -124,5 +125,13 @@ public interface ProjectService extends IService<Project> {
      * @return 是否成功
      */
     boolean startProject(Long projectId, StartProjectForm startProjectForm);
+
+    /**
+     * 教师查看某个项目下的某个成员的具体任务
+     * @param projectId 项目id
+     * @param studentId 学生id
+     * @return 任务列表
+     */
+    List<TaskVo> getTaskDetail(Long projectId, String studentId);
 }
 

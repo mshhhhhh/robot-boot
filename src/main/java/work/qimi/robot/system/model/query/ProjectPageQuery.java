@@ -19,4 +19,8 @@ public class ProjectPageQuery extends BasePageQuery {
     @Schema(description = "负责教师")
     private Long teacherId;
 
+    @Schema(description = "项目状态")
+    private Integer status;
+
+
 }

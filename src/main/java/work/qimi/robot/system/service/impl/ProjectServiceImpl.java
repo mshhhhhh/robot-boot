@@ -57,6 +57,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         LambdaQueryWrapper<Project> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(query.getTeacherId() != null, Project::getTeacherId, query.getTeacherId());
         wrapper.like(query.getName() != null, Project::getName, query.getName());
+        wrapper.eq(query.getStatus() != null, Project::getStatus, query.getStatus());
 
         IPage<Project> page = this.page(projectPage, wrapper);
 
@@ -477,6 +478,22 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         }
 
         return projectNodeService.saveBatch(projectNodes);
+    }
+
+    /**
+     * 教师查看某个项目下的某个成员的具体任务
+     *
+     * @param projectId 项目id
+     * @param studentId 学生id
+     * @return 任务列表
+     */
+    @Override
+    public List<TaskVo> getTaskDetail(Long projectId, String studentId) {
+        List<Task> taskList = taskService.list(new LambdaQueryWrapper<Task>().eq(Task::getProjectId, projectId).eq(Task::getUserId, studentId));
+        if (taskList != null) {
+            return converterUtil.convertList(taskList, TaskVo.class);
+        }
+        return List.of();
     }
 }
 
