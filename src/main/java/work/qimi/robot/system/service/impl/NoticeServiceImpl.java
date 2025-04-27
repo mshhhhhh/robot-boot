@@ -1,5 +1,6 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
@@ -7,19 +8,23 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.NoticeMapper;
 import work.qimi.robot.system.model.entity.Notice;
+import work.qimi.robot.system.model.entity.User;
 import work.qimi.robot.system.model.form.NoticeForm;
 import work.qimi.robot.system.model.query.NoticePageQuery;
 import work.qimi.robot.system.model.vo.UserNoticePageVo;
 import work.qimi.robot.system.service.NoticeService;
+import work.qimi.robot.system.service.UserService;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -33,6 +38,8 @@ import java.util.stream.Collectors;
 public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> implements NoticeService {
 
     private final ConverterUtil converterUtil;
+    @Autowired
+    private UserService userService;
 
     /**
      * 获取当前登录用户的通知公告列表
@@ -57,11 +64,23 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
         wrapper.orderByDesc(Notice::getCreateTime);
 
         Page<Notice> noticePage = this.page(page, wrapper);
-        if (noticePage.getRecords().isEmpty()) {
+        List<Notice> records = noticePage.getRecords();
+        if (records.isEmpty()) {
             return new Page<>();
         }
 
-        return converterUtil.convertPage(noticePage, UserNoticePageVo.class);
+        List<Long> createByList = records.stream().map(Notice::getCreateBy).toList();
+        // 获取创建人id对应的用户名
+        Map<Long, String> map = userService.listByIds(createByList).stream().collect(Collectors.toMap(User::getId, User::getName));
+
+        List<UserNoticePageVo> list = records.stream().map(item -> {
+            UserNoticePageVo vo = new UserNoticePageVo();
+            BeanUtil.copyProperties(item, vo);
+            vo.setCreateName(map.get(item.getCreateBy()));
+            return vo;
+        }).toList();
+
+        return new Page<UserNoticePageVo>(noticePage.getCurrent(), noticePage.getSize(), noticePage.getTotal()).setRecords(list);
     }
 
     /**

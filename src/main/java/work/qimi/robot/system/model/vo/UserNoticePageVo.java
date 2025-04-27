@@ -22,14 +22,15 @@ public class UserNoticePageVo {
     @Schema(description = "通知标题")
     private String title;
 
+    @Schema(description = "已读未读")
+    private Boolean isRead;
 
     @Schema(description = "发布人姓名")
-    private String publisherName;
+    private String createName;
 
     @Schema(description = "发布时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
-    private LocalDateTime publishTime;
-
+    private LocalDateTime createTime;
 
 
 }
