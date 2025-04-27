@@ -1,5 +1,6 @@
 package work.qimi.robot.system.service.impl;
 
+import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.lang.Assert;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -18,6 +19,9 @@ import work.qimi.robot.system.service.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * (UserResource)表服务实现类
@@ -140,22 +144,62 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
 
         Page<UserResource> userResourcePage = this.page(page, wrapper);
 
-        return converterUtil.convertPage(userResourcePage, UserResourcePageVo.class);
+        if (userResourcePage.getTotal() == 0) {
+            return new Page<>();
+        }
+
+        List<UserResource> records = userResourcePage.getRecords();
+
+        // 获取学生id
+        List<Long> studentIds = records.stream().map(UserResource::getUserId).toList();
+        // 学生id对应学生信息
+        List<User> users = userService.listByIds(studentIds);
+        Map<Long, User> map = users.stream().collect(Collectors.toMap(User::getId, item -> item));
+
+        // 获取负责教师id
+        Set<Long> teacherIds = users.stream().map(User::getTeacherId).collect(Collectors.toSet());
+        // 教师id对应教师信息
+        Map<Long, User> teacherMap = userService.listByIds(teacherIds).stream().collect(Collectors.toMap(User::getId, item -> item));
+
+        // 获取设备id
+        List<Long> resourceIds = records.stream().map(UserResource::getResourceId).toList();
+        // 设备id对应设备信息
+        Map<Long, Resource> resourceMap = resourceService.listByIds(resourceIds).stream().collect(Collectors.toMap(Resource::getId, item -> item));
+
+        List<UserResourcePageVo> list = records.stream().map(item -> {
+            UserResourcePageVo vo = new UserResourcePageVo();
+            BeanUtil.copyProperties(item, vo);
+
+            User user = map.get(item.getUserId());
+            vo.setAvatar(user.getAvatar());
+            vo.setName(user.getName());
+            vo.setMobile(user.getMobile());
+            vo.setUsername(user.getUsername());
+            vo.setTeacherName(teacherMap.get(user.getTeacherId()).getName());
+
+            Resource resource = resourceMap.get(item.getResourceId());
+            if (resource != null) {
+
+                vo.setResourceName(resource.getName());
+                vo.setIsSupplies(resource.getIsSupplies());
+            } else {
+                vo.setResourceName("设备已删除");
+                vo.setIsSupplies(false);
+            }
+
+
+            return vo;
+        }).toList();
+
+        return new Page<UserResourcePageVo>(userResourcePage.getCurrent(), userResourcePage.getSize(), userResourcePage.getTotal()).setRecords(list);
 
         /**
          * 返回值
-         *                 "avatar": null,
-         *                 "name": null,
-         *                 "mobile": null,
-         *                 "teacherName": null,
-         *                 "username": null,
-         *                 "resourceName": null,
          *                 "borrowNum": 1,
          *                 "borrowReason": "借来玩玩",
          *                 "expectedReturnTime": "2025-04-14 23:22:54",
          *                 "actualReturnTime": "2025-04-14 23:23:01",
          *                 "isReturn": 0,
-         *                 "isSupplies": null,
          *                 "createTime": "2025-04-14 23:23:24"
          */
     }
