@@ -580,11 +580,31 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public boolean removeMember(Long studentId) {
         // todo 移除成员
-//        userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, studentId).eq(UserProject::get))
+        // 判断资源是否有未归还的
+        LambdaQueryWrapper<UserResource> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(UserResource::getUserId, studentId)
+                .eq(UserResource::getIsReturn, 0);
+        if (!userResourceService.list(wrapper).isEmpty()) {
+            throw new BusinessException("此成员还有未归还的资源，无法移除");
+        }
+
+        // 判断是否有未完成的项目
+        LambdaQueryWrapper<UserProject> wrapper2 = new LambdaQueryWrapper<>();
+        wrapper2.eq(UserProject::getUserId, studentId);
+        List<UserProject> userProjects = userProjectService.list(wrapper2);
+        if (!userProjects.isEmpty()) {
+            List<Long> projectIds = userProjects.stream().map(UserProject::getProjectId).toList();
+            List<Project> projects = projectService.listByIds(projectIds);
+            for (Project project : projects) {
+                if (project.getStatus() != 2) {
+                    throw new BusinessException("此成员还有未完成的项目，无法移除");
+                }
+            }
+        }
 
         User student = this.getById(studentId);
-
-        return false;
+        student.setTeacherId(null);
+        return this.updateById(student);
     }
 
     /**
