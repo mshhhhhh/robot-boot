@@ -4,8 +4,6 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
 import work.qimi.robot.common.base.BaseEntity;
 
-import java.time.LocalDateTime;
-
 /**
  * (Approve)实体类
  *
@@ -65,14 +63,6 @@ public class Approve extends BaseEntity {
      * 申请说明
      */
     private String applyReason;
-    /**
-     * 创建时间
-     */
-    private LocalDateTime createTime;
-    /**
-     * 更新时间
-     */
-    private LocalDateTime updateTime;
     /**
      * 逻辑删除标识(0-未删除 1-已删除)
      */
