@@ -570,5 +570,31 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         return new Page<ProjectPageVo>(query.getPageNum(), query.getPageSize(), page.getTotal()).setRecords(list);
     }
+
+    /**
+     * 获取我的项目下拉列表
+     *
+     * @return 下拉列表
+     */
+    @Override
+    public List<Option<Long>> getMyProjectList() {
+        // 获取当前用户id
+        Long userId = SecurityUtils.getUserId();
+
+        // 此学生对应的项目
+        List<UserProject> projectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId));
+
+        if (projectList.isEmpty()) {
+            return List.of();
+        }
+
+        return this.listByIds(projectList.stream()
+                        .map(UserProject::getProjectId)
+                        .toList())
+                .stream()
+                .map(item -> new Option<>(item.getId(), item.getName()))
+                .toList();
+
+    }
 }
 

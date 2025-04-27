@@ -35,6 +35,7 @@ public class ProjectController {
     @Autowired
     private ProjectService projectService;
 
+    // todo 这里是获取的所有的项目信息,学生的项目管理,老师的项目管理
     @Operation(summary = "项目列表")
     @GetMapping("/list")
     public PageResult<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
@@ -150,6 +151,16 @@ public class ProjectController {
     public Result<List<TaskVo>> getTaskDetail(@Parameter(description = "项目id") @PathVariable Long projectId, @PathVariable String studentId) {
         return Result.success(projectService.getTaskDetail(projectId,studentId));
     }
+
+
+    @Operation(summary = "学生获取我的项目下拉列表")
+    @GetMapping("/getMyProjectList")
+    public Result<List<Option<Long>>> getMyProjectList() {
+        List<Option<Long>> list = projectService.getMyProjectList();
+        return Result.success(list);
+    }
+
+
 
 }
 

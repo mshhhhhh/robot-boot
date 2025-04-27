@@ -140,5 +140,11 @@ public interface ProjectService extends IService<Project> {
      * @return 项目分页信息
      */
     IPage<ProjectPageVo> getMyProject(ProjectPageQuery query);
+
+    /**
+     * 获取我的项目下拉列表
+     * @return 下拉列表
+     */
+    List<Option<Long>> getMyProjectList();
 }
 
