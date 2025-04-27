@@ -37,9 +37,6 @@ public class Approve extends BaseEntity {
      * 2教师的设备借用审批/
      * 3教师的项目成员审批/
      * 4学生的被老师邀请进项目的审批
-     * 5学生自己看的设备借用记录/
-     * 6学生自己看的申请进团队的审批
-     * 7学生自己看的申请进项目的审批
      * )
      */
     private Integer type;

@@ -54,4 +54,12 @@ public interface NoticeService extends IService<Notice> {
      * @return 是否成功
      */
     boolean sendNotice(@Valid NoticeForm noticeForm);
+
+    /**
+     * 发消息
+     * @param to 给谁
+     * @param title 标题
+     * @param content 内容
+     */
+    void sendMessage(Long to, String title, String content);
 }

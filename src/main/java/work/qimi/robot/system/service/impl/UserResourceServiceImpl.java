@@ -9,6 +9,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.common.utils.SendMessageUtils;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.UserResourceMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -42,6 +43,8 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
     private UserRoleService userRoleService;
     @Autowired
     private RoleService roleService;
+    @Autowired
+    private SendMessageUtils sendMessageUtils;
 
     /**
      * 借用资源
@@ -213,6 +216,9 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
     @Override
     public boolean urgeReturn(Long userResourceId) {
         UserResource userResource = this.getById(userResourceId);
+        Resource resource = resourceService.getById(userResource.getResourceId());
+        sendMessageUtils.sendNotice(userResource.getUserId(), "催还通知", "请尽快归还您借用的" + resource.getName());
+
 
         return false;
     }

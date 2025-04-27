@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.common.utils.SendMessageUtils;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ApproveMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -50,6 +51,8 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     private UserResourceService userResourceService;
     @Autowired
     private UserProjectService userProjectService;
+    @Autowired
+    private SendMessageUtils sendMessageUtils;
 
     /**
      * 分页查询
@@ -130,7 +133,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
     }
 
     /**
-     * 通过审批,做一些事儿,todo 并发消息通知
+     * 通过审批,做一些事儿
      *
      * @param approveId id
      * @return 是否成功
@@ -181,16 +184,21 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
 
                 result = userResourceService.save(userResource);
 
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批通知", "您借用" + resource.getName() + "的审批已通过!请尽快领取");
 
             }
             case 1 -> {
                 // 1 教师的人员流动审批，将其加入教师团队
                 Long teacherId = approve.getApproverId();
+                User teacher = userService.getById(teacherId);
                 Long userId = approve.getUserId();
                 User user = userService.getById(userId);
                 user.setTeacherId(teacherId);
                 user.setInsertTime(LocalDateTime.now());
                 result = userService.updateById(user);
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批通知", "您申请加入" + teacher.getName() + "老师团队的审批已通过!");
 
             }
             case 2 -> {
@@ -205,25 +213,35 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
             }
             case 3 -> {
                 // 3 教师的项目成员审批，将学生加入项目组
+                Project project = projectService.getById(approve.getProjectId());
                 UserProject userProject = new UserProject();
                 userProject.setProjectId(approve.getProjectId());
                 userProject.setUserId(approve.getUserId());
                 result = userProjectService.save(userProject);
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批通知", "您申请加入" + project.getName() + "项目的审批已通过!");
+
             }
             case 4 -> {
                 // 4 学生的被老师邀请进项目的审批，加入项目组
+                Project project = projectService.getById(approve.getProjectId());
                 UserProject userProject = new UserProject();
                 userProject.setProjectId(approve.getProjectId());
                 userProject.setUserId(approve.getApproverId());
+                User student = userService.getById(approve.getApproverId());
                 result = userProjectService.save(userProject);
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批通知", student.getName() + "已同意加入" + project.getName() + "项目!");
+
             }
         }
+
 
         return result;
     }
 
     /**
-     * 拒绝审批,改变审批单状态,todo 并发通知
+     * 拒绝审批,改变审批单状态
      *
      * @param approveId id
      * @return 是否成功
@@ -234,6 +252,53 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         Approve approve = this.getById(approveId);
         approve.setStatus(2);
         approve.setRejectReason(rejectReason);
+
+        switch (approve.getType()) {
+            case 0 -> {
+                Resource resource = resourceService.getById(approve.getResourceId());
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批拒绝通知",
+                        "管理员拒绝了您借用" + resource.getName() + "的审批,理由是"
+                                + rejectReason);
+
+            }
+            case 1 -> {
+                User teacher = userService.getById(approve.getApproverId());
+
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批拒绝通知",
+                        teacher.getName()+"老师拒绝了您加入ta团队的审批"+",理由是"
+                                + rejectReason);
+            }
+            case 2 -> {
+                User teacher = userService.getById(approve.getApproverId());
+                Resource resource = resourceService.getById(approve.getResourceId());
+
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批拒绝通知",
+                        teacher.getName()+"老师拒绝了您借用"+resource.getName()+"的审批"+",理由是"
+                                + rejectReason);
+            }
+            case 3 -> {
+                User teacher = userService.getById(approve.getApproverId());
+                Project project = projectService.getById(approve.getProjectId());
+
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批拒绝通知",
+                        teacher.getName()+"老师拒绝了您加入"+project.getName()+"项目的审批"+",理由是"
+                                + rejectReason);
+            }
+            case 4 -> {
+
+                User student = userService.getById(approve.getApproverId());
+                Project project = projectService.getById(approve.getProjectId());
+                // 通过审批发通知
+                sendMessageUtils.sendNotice(approve.getUserId(), "审批拒绝通知",
+                        student.getName()+"拒绝了您邀请ta加入"+project.getName()+"项目"+",理由是"
+                                + rejectReason);
+            }
+        }
+
 
 
         return this.updateById(approve);
@@ -251,8 +316,9 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
         Integer type = approveForm.getType();
         Approve approve = converterUtil.convert(approveForm, Approve.class);
         approve.setStatus(0);
-        approve.setUserId(SecurityUtils.getUserId());
-        User user = userService.getById(SecurityUtils.getUserId());
+        Long userId = SecurityUtils.getUserId();
+        approve.setUserId(userId);
+        User user = userService.getById(userId);
 
         /**
          * type必传
@@ -272,13 +338,20 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 // 申请加入教师团队的审批
                 approve.setTitle(user.getName() + "申请加入您的团队");
                 approve.setApproverId(approveForm.getTeacherId());
-            }
+                User teacher = userService.getById(approveForm.getTeacherId());
 
+                // 发起审批发通知
+                sendMessageUtils.sendNotice(userId, "审批通知", "您已申请加入" + teacher.getName() + "老师的团队,请等待老师审批!");
+
+            }
             case 2 -> {
                 // 发给教师设备借用审批
                 approve.setApproverId(user.getTeacherId());
                 Resource resource = resourceService.getById(approveForm.getResourceId());
                 approve.setTitle(user.getName() + "申请借用" + resource.getName());
+                // 发起审批发通知
+                sendMessageUtils.sendNotice(userId, "审批通知", "您已申请借用" + resource.getName() + ",请等待审批!");
+
             }
             case 3 -> {
                 // 教师的项目成员审批
@@ -286,15 +359,22 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 approve.setProjectId(approveForm.getProjectId());
                 Project project = projectService.getById(approveForm.getProjectId());
                 approve.setTitle(user.getName() + "申请加入" + project.getName() + "项目");
+                // 发起审批发通知
+                sendMessageUtils.sendNotice(userId, "审批通知", "您已申请加入" + project.getName() + "项目,请等待审批!");
+
             }
             case 4 -> {
                 // 学生的被老师邀请进项目的审批
                 approve.setProjectId(approveForm.getProjectId());
                 approve.setApproverId(approveForm.getStudentId());
+                User student = userService.getById(approveForm.getStudentId());
                 Long teacherId = SecurityUtils.getUserId();
                 User teacher = userService.getById(teacherId);
                 Project project = projectService.getById(approveForm.getProjectId());
                 approve.setTitle(teacher.getName() + "邀请您加入" + project.getName() + "项目");
+                // 发起审批发通知
+                sendMessageUtils.sendNotice(userId, "审批通知", "您已邀请"+student.getName()+"加入" + project.getName() + "项目,请等待ta的答复!");
+
             }
 
             default -> {

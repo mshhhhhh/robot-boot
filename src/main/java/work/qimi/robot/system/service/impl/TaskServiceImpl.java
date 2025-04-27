@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.common.utils.SendMessageUtils;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.TaskMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -48,6 +49,8 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
     private UserServiceImpl userService;
     @Autowired
     private ConverterUtil converterUtil;
+    @Autowired
+    private SendMessageUtils sendMessageUtils;
 
     /**
      * 获取我的任务分页信息
@@ -204,7 +207,12 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
     @Override
     public boolean giveTask(GiveTaskForm form) {
         Task task = converterUtil.convert(form, Task.class);
+        Project project = projectService.getById(form.getProjectId());
         task.setStatus(0);
+
+        // 发通知
+        sendMessageUtils.sendNotice(form.getStudentId(), "分配任务通知",
+                project.getName() + "项目的队长给您分配了任务,请尽快完成!");
         return this.save(task);
     }
 
@@ -270,7 +278,6 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
             result.put("completed", completed);
             return result;
         }
-
 
 
         for (Task task : taskList) {

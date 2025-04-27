@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
+import work.qimi.robot.common.utils.SendMessageUtils;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.system.mapper.ProjectMapper;
 import work.qimi.robot.system.model.entity.*;
@@ -47,7 +48,8 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     private UserProjectService userProjectService;
     @Autowired
     private TaskService taskService;
-
+    @Autowired
+    private SendMessageUtils sendMessageUtils;
 
     @Override
     public IPage<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
@@ -353,6 +355,10 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     public boolean setCaptain(Long projectId, Long userId) {
         Project project = this.getById(projectId);
         project.setCaptainId(userId);
+
+        // 发消息给队长
+        sendMessageUtils.sendNotice(userId, "您被设置为队长!", "您的指导教师将您设置为" + project.getName() + "项目的队长");
+
         return this.updateById(project);
     }
 

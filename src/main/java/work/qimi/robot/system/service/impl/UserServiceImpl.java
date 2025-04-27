@@ -21,6 +21,7 @@ import work.qimi.robot.common.exception.BusinessException;
 import work.qimi.robot.common.model.Option;
 import work.qimi.robot.common.utils.ConverterUtil;
 import work.qimi.robot.common.utils.EmailService;
+import work.qimi.robot.common.utils.SendMessageUtils;
 import work.qimi.robot.core.security.util.SecurityUtils;
 import work.qimi.robot.shared.auth.model.UserAuthInfo;
 import work.qimi.robot.system.mapper.UserMapper;
@@ -79,6 +80,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Autowired
     @Lazy  // 避免循环依赖
     private UserResourceService userResourceService;
+
+    @Autowired
+    private SendMessageUtils sendMessageUtils;
 
 
 
@@ -578,6 +582,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
+    @Transactional
     public boolean removeMember(Long studentId) {
         // todo 移除成员
         // 判断资源是否有未归还的
@@ -604,6 +609,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         User student = this.getById(studentId);
         student.setTeacherId(null);
+
+        // 移除之前发个消息
+        User teacher = this.getById(SecurityUtils.getUserId());
+        sendMessageUtils.sendNotice(studentId,"移除通知","教师"+teacher.getName()+"已将您移除ta的团队");
+
         return this.updateById(student);
     }
 
@@ -637,8 +647,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             }
         }
 
-        // 退出教师
         User user = this.getById(userId);
+
+        // 推出之前发个消息
+        User teacher = this.getById(SecurityUtils.getUserId());
+        sendMessageUtils.sendNotice(user.getTeacherId(),"退出通知","学生"+user.getName()+"已退出您的团队");
+
+
+        // 退出教师
+
         user.setTeacherId(null);
         return this.updateById(user);
     }

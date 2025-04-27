@@ -155,4 +155,15 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
         return this.saveBatch(notices);
     }
 
+    @Override
+    public void sendMessage(Long to, String title, String content) {
+        Notice notice = new Notice();
+        notice.setTitle(title);
+        notice.setContent(content);
+        notice.setTargetUserId(to);
+        notice.setIsRead(0);
+        this.updateById(notice);
+    }
+
+
 }
