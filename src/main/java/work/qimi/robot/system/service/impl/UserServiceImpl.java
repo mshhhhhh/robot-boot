@@ -77,6 +77,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Autowired
     private RedisTemplate<String, String> redisTemplate;
     @Autowired
+    @Lazy  // 避免循环依赖
     private UserResourceService userResourceService;
     @Autowired
     private UserService userService;
