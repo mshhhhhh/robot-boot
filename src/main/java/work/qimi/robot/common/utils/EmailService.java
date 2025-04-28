@@ -17,7 +17,7 @@ public class EmailService {
     public void sendEmail(String to, String subject, String content) {
         SimpleMailMessage message = new SimpleMailMessage();
         // 发件人（需与配置的 username 一致）
-        message.setFrom("13322239224@163.com");
+        message.setFrom("1150898151@qq.com");
         message.setTo(to);
         message.setSubject(subject);
         message.setText(content);
