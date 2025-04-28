@@ -610,7 +610,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      * @return 下拉列表
      */
     @Override
-    public List<Option<Long>> getMyCaptainProjectList(Integer flag) {
+    public List<ProjectVo> getMyCaptainProjectList(Integer flag) {
         // 获取我担任过队长的所有项目
         List<Project> myProjects = this.list(new LambdaQueryWrapper<Project>().eq(Project::getCaptainId, SecurityUtils.getUserId()));
 
@@ -625,10 +625,10 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
             if (projects.isEmpty()) {
                 return List.of();
             }
-            return projects.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+            return converterUtil.convertList(projects, ProjectVo.class);
         }
 
-        return myProjects.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+        return converterUtil.convertList(myProjects, ProjectVo.class);
     }
 
     /**
@@ -637,12 +637,12 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      * @return 下拉列表
      */
     @Override
-    public List<Option<Long>> getProjectNodeList(Long projectId) {
+    public List<ProjectNodeVo> getProjectNodeList(Long projectId) {
         List<ProjectNode> nodes = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().eq(ProjectNode::getProjectId, projectId));
         if (nodes.isEmpty()) {
             return List.of();
         }
-        return nodes.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+        return converterUtil.convertList(nodes, ProjectNodeVo.class);
     }
 
     /**
@@ -652,14 +652,14 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      * @return 下拉列表
      */
     @Override
-    public List<Option<Long>> getProjectMemberList(Long projectId) {
+    public List<StudentVo> getProjectMemberList(Long projectId) {
 
         List<UserProject> userProjects = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, projectId));
 
         if (!userProjects.isEmpty()) {
             List<Long> userIds = userProjects.stream().map(UserProject::getUserId).toList();
             List<User> users = userService.listByIds(userIds);
-            return users.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+            return converterUtil.convertList(users, StudentVo.class);
         }
 
         return List.of();

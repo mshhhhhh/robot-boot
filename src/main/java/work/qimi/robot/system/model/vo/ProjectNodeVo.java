@@ -14,6 +14,10 @@ import lombok.Setter;
 @Setter
 @Schema(description = "项目节点视图对象")
 public class ProjectNodeVo {
+
+    @Schema(description = "节点id")
+    private Long id;
+
     @Schema(description = "节点名")
     private String name;
 

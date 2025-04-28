@@ -12,6 +12,8 @@ import lombok.Data;
 @Schema(description = "成员信息视图对象")
 @Data
 public class StudentVo {
+    @Schema(description = "用户id")
+    private Long id;
 
     @Schema(description = "成员名称")
     private String name;

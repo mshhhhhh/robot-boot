@@ -13,9 +13,7 @@ import work.qimi.robot.common.result.Result;
 import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
-import work.qimi.robot.system.model.vo.ProjectPageVo;
-import work.qimi.robot.system.model.vo.TaskVo;
-import work.qimi.robot.system.model.vo.UserProjectListVo;
+import work.qimi.robot.system.model.vo.*;
 import work.qimi.robot.system.service.ProjectService;
 
 import java.util.List;
@@ -159,25 +157,25 @@ public class ProjectController {
         return Result.success(list);
     }
 
-    @Operation(summary = "队长获取我的担任队长的项目的下拉列表")
+    @Operation(summary = "队长获取我担任队长的项目列表")
     @GetMapping("/getMyCaptainProjectList")
-    public Result<List<Option<Long>>> getMyCaptainProjectList(@RequestParam Integer flag) {
+    public Result<List<ProjectVo>> getMyCaptainProjectList(@RequestParam Integer flag) {
         // flag 0是获取历史所有项目,1是获取当前进行中的项目
-        List<Option<Long>> list = projectService.getMyCaptainProjectList(flag);
+        List<ProjectVo> list = projectService.getMyCaptainProjectList(flag);
         return Result.success(list);
     }
 
     @Operation(summary = "获取项目节点下拉列表")
     @GetMapping("/getProjectNodeList/{projectId}")
-    public Result<List<Option<Long>>> getProjectNodeList(@PathVariable Long projectId) {
-        List<Option<Long>> list = projectService.getProjectNodeList(projectId);
+    public Result<List<ProjectNodeVo>> getProjectNodeList(@PathVariable Long projectId) {
+        List<ProjectNodeVo> list = projectService.getProjectNodeList(projectId);
         return Result.success(list);
     }
 
     @Operation(summary = "获取项目下成员下拉列表")
     @GetMapping("/getProjectMemberList/{projectId}")
-    public Result<List<Option<Long>>> getProjectMemberList(@PathVariable Long projectId) {
-        List<Option<Long>> list = projectService.getProjectMemberList(projectId);
+    public Result<List<StudentVo>> getProjectMemberList(@PathVariable Long projectId) {
+        List<StudentVo> list = projectService.getProjectMemberList(projectId);
         return Result.success(list);
     }
 

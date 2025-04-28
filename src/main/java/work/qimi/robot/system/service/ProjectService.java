@@ -8,9 +8,7 @@ import work.qimi.robot.system.model.entity.Project;
 import work.qimi.robot.system.model.form.ProjectForm;
 import work.qimi.robot.system.model.form.StartProjectForm;
 import work.qimi.robot.system.model.query.ProjectPageQuery;
-import work.qimi.robot.system.model.vo.ProjectPageVo;
-import work.qimi.robot.system.model.vo.TaskVo;
-import work.qimi.robot.system.model.vo.UserProjectListVo;
+import work.qimi.robot.system.model.vo.*;
 
 import java.util.List;
 import java.util.Map;
@@ -152,18 +150,18 @@ public interface ProjectService extends IService<Project> {
      * @param flag 判断历史项目还是当前进行中的项目
      * @return 下拉列表
      */
-    List<Option<Long>> getMyCaptainProjectList(Integer flag);
+    List<ProjectVo> getMyCaptainProjectList(Integer flag);
 
     /**
      * 获取项目节点下拉列表
      * @return 下拉列表
      */
-    List<Option<Long>> getProjectNodeList(Long projectId);
+    List<ProjectNodeVo> getProjectNodeList(Long projectId);
 
     /**
      * 获取项目成员下拉列表
      * @return 下拉列表
      */
-    List<Option<Long>> getProjectMemberList(Long projectId);
+    List<StudentVo> getProjectMemberList(Long projectId);
 }
 
