@@ -146,5 +146,24 @@ public interface ProjectService extends IService<Project> {
      * @return 下拉列表
      */
     List<Option<Long>> getMyProjectList();
+
+    /**
+     * 队长获取我的担任队长的项目的下拉列表
+     * @param flag 判断历史项目还是当前进行中的项目
+     * @return 下拉列表
+     */
+    List<Option<Long>> getMyCaptainProjectList(Integer flag);
+
+    /**
+     * 获取项目节点下拉列表
+     * @return 下拉列表
+     */
+    List<Option<Long>> getProjectNodeList(Long projectId);
+
+    /**
+     * 获取项目成员下拉列表
+     * @return 下拉列表
+     */
+    List<Option<Long>> getProjectMemberList(Long projectId);
 }
 

@@ -602,5 +602,67 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
                 .toList();
 
     }
+
+    /**
+     * 队长获取我的担任队长的项目的下拉列表
+     *
+     * @param flag 判断历史项目还是当前进行中的项目
+     * @return 下拉列表
+     */
+    @Override
+    public List<Option<Long>> getMyCaptainProjectList(Integer flag) {
+        // 获取我担任过队长的所有项目
+        List<Project> myProjects = this.list(new LambdaQueryWrapper<Project>().eq(Project::getCaptainId, SecurityUtils.getUserId()));
+
+        // 如果没有项目直接返回
+        if (myProjects.isEmpty()) {
+            return List.of();
+        }
+
+        // 如果flag是1,则获取当前进行中的项目
+        if (flag == 1) {
+            List<Project> projects = myProjects.stream().filter(item -> item.getStatus() == 1).toList();
+            if (projects.isEmpty()) {
+                return List.of();
+            }
+            return projects.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+        }
+
+        return myProjects.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+    }
+
+    /**
+     * 获取项目节点下拉列表
+     *
+     * @return 下拉列表
+     */
+    @Override
+    public List<Option<Long>> getProjectNodeList(Long projectId) {
+        List<ProjectNode> nodes = projectNodeService.list(new LambdaQueryWrapper<ProjectNode>().eq(ProjectNode::getProjectId, projectId));
+        if (nodes.isEmpty()) {
+            return List.of();
+        }
+        return nodes.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+    }
+
+    /**
+     * 获取项目成员下拉列表
+     *
+     * @param projectId 项目id
+     * @return 下拉列表
+     */
+    @Override
+    public List<Option<Long>> getProjectMemberList(Long projectId) {
+
+        List<UserProject> userProjects = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, projectId));
+
+        if (!userProjects.isEmpty()) {
+            List<Long> userIds = userProjects.stream().map(UserProject::getUserId).toList();
+            List<User> users = userService.listByIds(userIds);
+            return users.stream().map(item -> new Option<>(item.getId(), item.getName())).toList();
+        }
+
+        return List.of();
+    }
 }
 

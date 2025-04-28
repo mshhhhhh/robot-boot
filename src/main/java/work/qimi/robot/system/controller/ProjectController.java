@@ -51,7 +51,6 @@ public class ProjectController {
     }
 
 
-
     @Operation(summary = "项目表单数据")
     @GetMapping("/{projectId}/form")
     public Result<ProjectForm> getUserForm(
@@ -109,8 +108,8 @@ public class ProjectController {
 
     @Operation(summary = "启动项目")
     @PostMapping("/start/{projectId}")
-    public Result<?> startProject(@PathVariable Long projectId,@RequestBody @Valid StartProjectForm startProjectForm) {
-        return Result.judge(projectService.startProject(projectId,startProjectForm));
+    public Result<?> startProject(@PathVariable Long projectId, @RequestBody @Valid StartProjectForm startProjectForm) {
+        return Result.judge(projectService.startProject(projectId, startProjectForm));
     }
 
 
@@ -149,7 +148,7 @@ public class ProjectController {
     @Operation(summary = "教师查看某个项目下的某个成员的具体任务")
     @GetMapping("/getTaskDetail/{projectId}/{studentId}")
     public Result<List<TaskVo>> getTaskDetail(@Parameter(description = "项目id") @PathVariable Long projectId, @PathVariable String studentId) {
-        return Result.success(projectService.getTaskDetail(projectId,studentId));
+        return Result.success(projectService.getTaskDetail(projectId, studentId));
     }
 
 
@@ -159,6 +158,29 @@ public class ProjectController {
         List<Option<Long>> list = projectService.getMyProjectList();
         return Result.success(list);
     }
+
+    @Operation(summary = "队长获取我的担任队长的项目的下拉列表")
+    @GetMapping("/getMyCaptainProjectList")
+    public Result<List<Option<Long>>> getMyCaptainProjectList(@RequestParam Integer flag) {
+        // flag 0是获取历史所有项目,1是获取当前进行中的项目
+        List<Option<Long>> list = projectService.getMyCaptainProjectList(flag);
+        return Result.success(list);
+    }
+
+    @Operation(summary = "获取项目节点下拉列表")
+    @GetMapping("/getProjectNodeList/{projectId}")
+    public Result<List<Option<Long>>> getProjectNodeList(@PathVariable Long projectId) {
+        List<Option<Long>> list = projectService.getProjectNodeList(projectId);
+        return Result.success(list);
+    }
+
+    @Operation(summary = "获取项目下成员下拉列表")
+    @GetMapping("/getProjectMemberList/{projectId}")
+    public Result<List<Option<Long>>> getProjectMemberList(@PathVariable Long projectId) {
+        List<Option<Long>> list = projectService.getProjectMemberList(projectId);
+        return Result.success(list);
+    }
+
 
 
 
