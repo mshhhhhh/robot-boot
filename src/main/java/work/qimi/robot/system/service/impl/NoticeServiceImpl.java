@@ -162,7 +162,7 @@ public class NoticeServiceImpl extends ServiceImpl<NoticeMapper, Notice> impleme
         notice.setContent(content);
         notice.setTargetUserId(to);
         notice.setIsRead(0);
-        this.updateById(notice);
+        this.save(notice);
     }
 
 
