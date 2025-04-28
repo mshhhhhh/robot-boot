@@ -65,6 +65,8 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         LambdaQueryWrapper<Task> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getName() != null, Task::getName, query.getName());
         wrapper.eq(query.getProjectId() != null, Task::getProjectId, query.getProjectId());
+        // 只获取当前登录用户的任务
+        wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
 
         Page<Task> taskPage = this.page(page, wrapper);
 
@@ -159,11 +161,23 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
      */
     @Override
     public IPage<CaptainTaskPageVo> getCaptainTaskPageInfo(CaptainTaskPageQuery query) {
+        // 获取我担任队长的项目
+        List<Project> myProjects = projectService.list(new LambdaQueryWrapper<Project>().eq(Project::getCaptainId, SecurityUtils.getUserId()));
+        if (myProjects.isEmpty()) {
+            return new Page<>();
+        }
+        Set<Long> myProjectIds = myProjects.stream().map(item -> item.getId()).collect(Collectors.toSet());
+
         Page<Task> page = new Page<>(query.getPageNum(), query.getPageSize());
 
         LambdaQueryWrapper<Task> wrapper = new LambdaQueryWrapper<>();
         wrapper.like(query.getName() != null, Task::getName, query.getName());
         wrapper.eq(query.getProjectId() != null, Task::getProjectId, query.getProjectId());
+        // 获取当前用户的任务
+        wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
+        // 我担任队长的项目
+        wrapper.in(Task::getProjectId, myProjectIds);
+
 
         Page<Task> taskPage = this.page(page, wrapper);
 
