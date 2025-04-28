@@ -1,6 +1,8 @@
 package work.qimi.robot.system.model.entity;
 
 
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Getter;
 import lombok.Setter;
@@ -40,11 +42,13 @@ public class Notice extends BaseEntity {
     /**
      * 创建人ID
      */
+    @TableField(fill = FieldFill.INSERT)
     private Long createBy;
 
     /**
      * 更新人ID
      */
+    @TableField(fill = FieldFill.UPDATE)
     private Long updateBy;
 
     /**
