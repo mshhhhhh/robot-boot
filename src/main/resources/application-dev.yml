@@ -32,10 +32,10 @@ spring:
           # 连接池中的最小空闲连接 默认0
           min-idle: 0
   mail:
-    host: smtp.163.com    # 邮件服务器地址（如 smtp.163.com）
+    host: smtp.qq.com    # 邮件服务器地址（如 smtp.163.com）
     port: 465                 # 端口（SSL 一般为 465）
-    username: 13322239224@163.com
-    password: MDdqAQH2TXs4jbxR
+    username: 1150898151@qq.com
+    password: pqhlmsbmnatzbahc
     protocol: smtp
     properties:
       mail.smtp.ssl.enable: true
