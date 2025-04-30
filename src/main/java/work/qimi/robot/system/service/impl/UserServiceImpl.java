@@ -351,7 +351,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 修改用户
         boolean result = this.updateById(entity);
-
+// 修改用户,角色集合可以为空
 //        if (result) {
 //            // 保存用户角色
 //            userRoleService.saveUserRoles(entity.getId(), userForm.getRoleIds());
