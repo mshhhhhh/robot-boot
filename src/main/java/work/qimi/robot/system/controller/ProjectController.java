@@ -33,7 +33,6 @@ public class ProjectController {
     @Autowired
     private ProjectService projectService;
 
-    // todo 这里是获取的所有的项目信息,学生的项目管理,老师的项目管理
     @Operation(summary = "项目列表")
     @GetMapping("/list")
     public PageResult<ProjectPageVo> getProjectPageList(ProjectPageQuery query) {
