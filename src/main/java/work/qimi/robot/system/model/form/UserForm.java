@@ -2,7 +2,6 @@ package work.qimi.robot.system.model.form;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import lombok.Data;
 import org.hibernate.validator.constraints.Range;
@@ -63,7 +62,7 @@ public class UserForm {
     private Integer status;
 
     @Schema(description="角色ID集合")
-    @NotEmpty(message = "用户角色不能为空")
+//    @NotEmpty(message = "用户角色不能为空")
     private List<Long> roleIds;
 
     @Schema(description="参加过的项目")
