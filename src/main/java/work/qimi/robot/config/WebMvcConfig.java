@@ -9,7 +9,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.text.SimpleDateFormat;
@@ -58,15 +57,17 @@ public class WebMvcConfig implements WebMvcConfigurer {
         converters.add(1, jackson2HttpMessageConverter);
     }
 
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**")
-                .allowedOrigins("http://121.36.211.137:5174")
-                .allowedMethods("*")
-                .allowedHeaders("*")
-                .allowCredentials(true);
-    }
-
+//    @Override
+//    public void addCorsMappings(CorsRegistry registry) {
+//        // 所有路径
+//        registry.addMapping("/**")
+//                // 允许所有来源
+//                .allowedOriginPatterns("*")
+//                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+//                .allowedHeaders("*")
+//                // 允许携带 cookie
+//                .allowCredentials(true);
+//    }
 
 //    /**
 //     * 配置校验器
