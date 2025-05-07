@@ -496,7 +496,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         Page<User> userPage = new Page<>(query.getPageNum(), query.getPageSize());
 
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(query.getName() != null, User::getName, query.getName());
+        wrapper.like(query.getName() != null, User::getName, query.getName());
         wrapper.in(User::getId, teacherIds);
 
         Page<User> page = this.page(userPage, wrapper);
