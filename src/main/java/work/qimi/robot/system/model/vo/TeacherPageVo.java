@@ -20,6 +20,9 @@ public class TeacherPageVo {
     @Schema(description = "教师id")
     private Long id;
 
+    @Schema(description = "用户名")
+    private String username;
+
     @Schema(description = "姓名")
     private String name;
 
