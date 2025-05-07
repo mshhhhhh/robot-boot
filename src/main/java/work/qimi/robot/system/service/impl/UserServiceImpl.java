@@ -507,7 +507,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 教师列表
         List<User> teacherList = page.getRecords();
-        List<Long> teacherIds2 = teacherList.stream().map(User::getTeacherId).toList();
+        List<Long> teacherIds2 = teacherList.stream().map(User::getId).toList();
         // 教师对应的学生列表
         List<User> studentList = this.list(new LambdaQueryWrapper<User>().in(User::getTeacherId, teacherIds2));
         // 教师id对应学生列表map
