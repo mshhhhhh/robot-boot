@@ -374,6 +374,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 approve.setTitle(teacher.getName() + "邀请您加入" + project.getName() + "项目");
                 // 发起审批发通知
                 sendMessageUtils.sendNotice(userId, "审批通知", "您已邀请"+student.getName()+"加入" + project.getName() + "项目,请等待ta的答复!");
+                sendMessageUtils.sendNotice(student.getId(), "审批通知", user.getName()+"老师已邀请您加入" + project.getName() + "项目,尽快答复!");
 
             }
 

@@ -354,10 +354,18 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
     @Override
     public boolean setCaptain(Long projectId, Long userId) {
         Project project = this.getById(projectId);
+
+        // 移除原队长
+        userRoleService.remove(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId, project.getCaptainId()).eq(UserRole::getRoleId, 3L));
+
         project.setCaptainId(userId);
 
         // 发消息给队长
         sendMessageUtils.sendNotice(userId, "您被设置为队长!", "您的指导教师将您设置为" + project.getName() + "项目的队长");
+
+        // 给此用户加角色
+        userRoleService.save(new UserRole(userId, 3L));
+
 
         return this.updateById(project);
     }
