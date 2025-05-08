@@ -173,6 +173,9 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 userResource.setResourceId(approve.getResourceId());
                 userResource.setUserId(approve.getUserId());
                 userResource.setBorrowReason(approve.getApplyReason());
+                userResource.setDays(approve.getDays());
+                userResource.setBorrowNum(approve.getNum());
+
 
                 // 申请人id
                 Long userId = approve.getUserId();
