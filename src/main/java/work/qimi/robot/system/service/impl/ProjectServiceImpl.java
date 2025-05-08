@@ -364,7 +364,10 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         sendMessageUtils.sendNotice(userId, "您被设置为队长!", "您的指导教师将您设置为" + project.getName() + "项目的队长");
 
         // 给此用户加角色
-        userRoleService.save(new UserRole(userId, 3L));
+        List<UserRole> userRoleList = userRoleService.list(new LambdaQueryWrapper<UserRole>().eq(UserRole::getUserId, userId).eq(UserRole::getRoleId, 3L));
+        if (userRoleList.isEmpty()) {
+            userRoleService.save(new UserRole(userId, 3L));
+        }
 
 
         return this.updateById(project);
