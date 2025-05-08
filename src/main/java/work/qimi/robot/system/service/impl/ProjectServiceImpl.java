@@ -521,8 +521,6 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
      */
     @Override
     public IPage<ProjectPageVo> getMyProject(ProjectPageQuery query) {
-        // todo 我的项目分页信息
-
         // 当前学生的id
         Long userId = SecurityUtils.getUserId();
         List<UserProject> userProjectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId));
@@ -573,7 +571,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
                 List<ProjectNode> nodeList = projectNodes.stream().filter(projectNode -> projectNode.getCurrentNode() == 1).toList();
                 if (nodeList.isEmpty()) {
                     // 如果没有当前节点为1的节点,证明所有都已完成
-                    projectPageVo.setProcess(1F);
+                    projectPageVo.setProcess(100F);
                 } else {
                     float sort = nodeList.get(0).getSort();
                     float percent = (sort - 1) / projectNodes.size();
