@@ -51,10 +51,6 @@ public class Task  extends BaseEntity {
      */
     private Integer status;
 
-    /**
-     * 附件
-     */
-    private String attachment;
 
     /**
      * 是否删除(0-否 1-是)
