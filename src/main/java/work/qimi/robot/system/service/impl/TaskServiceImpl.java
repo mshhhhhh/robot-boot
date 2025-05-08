@@ -301,7 +301,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
             } else if (task.getStatus() == 1) {
                 completing++;
             } else if (task.getStatus() == 2) {
-                completing++;
+                completed++;
             }
         }
 
