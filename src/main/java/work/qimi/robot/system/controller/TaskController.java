@@ -4,12 +4,11 @@ package work.qimi.robot.system.controller;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.annotation.Resource;
-import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import work.qimi.robot.common.result.PageResult;
 import work.qimi.robot.common.result.Result;
-import work.qimi.robot.system.model.form.GiveTaskForm;
 import work.qimi.robot.system.model.query.CaptainTaskPageQuery;
+import work.qimi.robot.system.model.form.GiveTaskForm;
 import work.qimi.robot.system.model.query.MyTaskPageQuery;
 import work.qimi.robot.system.model.vo.CaptainTaskPageVo;
 import work.qimi.robot.system.model.vo.MyTaskPageVo;
@@ -57,13 +56,13 @@ public class TaskController {
 
     @Operation(summary = "队长分配任务")
     @PostMapping("/give")
-    public Result<?> giveTask(@RequestBody @Valid GiveTaskForm form) {
+    public Result<?> giveTask(GiveTaskForm form) {
         return Result.judge(taskService.giveTask(form));
     }
 
     @Operation(summary = "队长修改分配任务")
     @PostMapping("/update")
-    public Result<?> updateTask(@RequestBody @Valid GiveTaskForm form) {
+    public Result<?> updateTask(GiveTaskForm form) {
         return Result.judge(taskService.updateTask(form));
     }
 
