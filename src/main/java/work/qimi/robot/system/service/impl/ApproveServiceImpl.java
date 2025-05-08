@@ -208,6 +208,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
                 approveToAdmin.setId(null);
                 approveToAdmin.setApproverId(7L);
                 approveToAdmin.setStatus(0);
+                approveToAdmin.setType(0);
                 result = this.save(approveToAdmin);
 
             }
