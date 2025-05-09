@@ -650,7 +650,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         User user = this.getById(userId);
 
         // 推出之前发个消息
-        User teacher = this.getById(SecurityUtils.getUserId());
+//        User teacher = this.getById(SecurityUtils.getUserId());
         sendMessageUtils.sendNotice(user.getTeacherId(),"退出通知","学生"+user.getName()+"已退出您的团队");
 
 

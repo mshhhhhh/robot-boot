@@ -1,5 +1,7 @@
 package work.qimi.robot.system.model.entity;
 
+import com.baomidou.mybatisplus.annotation.FieldStrategy;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
@@ -16,6 +18,7 @@ public class User extends BaseEntity {
     /**
      * 绑定的教师id
      */
+    @TableField(value = "teacher_id", updateStrategy = FieldStrategy.IGNORED)
     private Long teacherId;
 
     /**
