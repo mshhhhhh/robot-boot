@@ -60,6 +60,7 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         wrapper.eq(query.getTeacherId() != null, Project::getTeacherId, query.getTeacherId());
         wrapper.like(query.getName() != null, Project::getName, query.getName());
         wrapper.eq(query.getStatus() != null, Project::getStatus, query.getStatus());
+        wrapper.orderByDesc(Project::getCreateTime);
 
         IPage<Project> page = this.page(projectPage, wrapper);
 

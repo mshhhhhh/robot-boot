@@ -67,6 +67,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         wrapper.eq(query.getProjectId() != null, Task::getProjectId, query.getProjectId());
         // 只获取当前登录用户的任务
         wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
+        wrapper.orderByDesc(Task::getCreateTime);
 
         Page<Task> taskPage = this.page(page, wrapper);
 
@@ -177,6 +178,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         wrapper.eq(Task::getUserId, SecurityUtils.getUserId());
         // 我担任队长的项目
         wrapper.in(Task::getProjectId, myProjectIds);
+        wrapper.orderByDesc(Task::getCreateTime);
 
 
         Page<Task> taskPage = this.page(page, wrapper);
