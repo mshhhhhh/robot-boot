@@ -674,5 +674,24 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
 
         return List.of();
     }
+
+    /**
+     * 退出项目
+     *
+     * @param projectId 项目id
+     * @return 是否成功
+     */
+    @Override
+    public boolean quitProject(Long projectId) {
+        Long userId = SecurityUtils.getUserId();
+        Project project = this.getById(projectId);
+
+        if (project.getStatus() != 0) {
+            throw new BusinessException("项目已开始,无法退出");
+        }
+
+        return userProjectService.remove(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId).eq(UserProject::getProjectId, projectId));
+
+    }
 }
 

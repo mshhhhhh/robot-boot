@@ -163,5 +163,12 @@ public interface ProjectService extends IService<Project> {
      * @return 下拉列表
      */
     List<StudentVo> getProjectMemberList(Long projectId);
+
+    /**
+     * 退出项目
+     * @param projectId 项目id
+     * @return 是否成功
+     */
+    boolean quitProject(Long projectId);
 }
 

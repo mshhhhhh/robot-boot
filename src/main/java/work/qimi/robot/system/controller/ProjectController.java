@@ -179,6 +179,12 @@ public class ProjectController {
     }
 
 
+    @Operation(summary = "学生主动退出项目")
+    @PostMapping("/quit-project/{projectId}")
+    public Result<?> quitProject(@PathVariable Long projectId) {
+        return Result.judge(projectService.quitProject(projectId));
+    }
+
 
 
 }

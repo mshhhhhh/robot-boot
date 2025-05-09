@@ -219,6 +219,16 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
             case 3 -> {
                 // 3 教师的项目成员审批，将学生加入项目组
                 Project project = projectService.getById(approve.getProjectId());
+                // 项目总人数
+                Integer num = project.getNum();
+
+                // 查询目前多少人了
+                List<UserProject> userProjectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, approve.getProjectId()));
+
+                if (!userProjectList.isEmpty() && userProjectList.size() >= num){
+                    throw new BusinessException("项目人数已满");
+                }
+
                 UserProject userProject = new UserProject();
                 userProject.setProjectId(approve.getProjectId());
                 userProject.setUserId(approve.getUserId());
@@ -230,6 +240,15 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
             case 4 -> {
                 // 4 学生的被老师邀请进项目的审批，加入项目组
                 Project project = projectService.getById(approve.getProjectId());
+                // 项目总人数
+                Integer num = project.getNum();
+
+                // 查询目前多少人了
+                List<UserProject> userProjectList = userProjectService.list(new LambdaQueryWrapper<UserProject>().eq(UserProject::getProjectId, approve.getProjectId()));
+
+                if (!userProjectList.isEmpty() && userProjectList.size() >= num){
+                    throw new BusinessException("项目人数已满");
+                }
                 UserProject userProject = new UserProject();
                 userProject.setProjectId(approve.getProjectId());
                 userProject.setUserId(approve.getApproverId());
