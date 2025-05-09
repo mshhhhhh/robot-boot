@@ -223,6 +223,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
         Task task = converterUtil.convert(form, Task.class);
         Project project = projectService.getById(form.getProjectId());
         task.setStatus(0);
+        task.setUserId(form.getStudentId());
 
         // 发通知
         sendMessageUtils.sendNotice(form.getStudentId(), "分配任务通知",
@@ -300,7 +301,7 @@ public class TaskServiceImpl extends ServiceImpl<TaskMapper, Task> implements Ta
             } else if (task.getStatus() == 1) {
                 completing++;
             } else if (task.getStatus() == 2) {
-                completing++;
+                completed++;
             }
         }
 

@@ -220,7 +220,7 @@ public class UserResourceServiceImpl extends ServiceImpl<UserResourceMapper, Use
         sendMessageUtils.sendNotice(userResource.getUserId(), "催还通知", "请尽快归还您借用的" + resource.getName());
 
 
-        return false;
+        return true;
     }
 
 
