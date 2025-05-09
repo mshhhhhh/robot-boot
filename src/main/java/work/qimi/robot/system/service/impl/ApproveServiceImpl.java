@@ -70,6 +70,7 @@ public class ApproveServiceImpl extends ServiceImpl<ApproveMapper, Approve> impl
             wrapper.between(Approve::getCreateTime, query.getTimes().get(0), query.getTimes().get(1));
         }
         wrapper.eq(query.getStatus() != null, Approve::getStatus, query.getStatus());
+        wrapper.orderByDesc(Approve::getCreateTime);
 
         // 获取当前用户id
         Long userId = SecurityUtils.getUserId();
