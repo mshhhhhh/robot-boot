@@ -185,6 +185,12 @@ public class ProjectController {
         return Result.judge(projectService.quitProject(projectId));
     }
 
+    @Operation(summary = "教师移除项目成员")
+    @PostMapping("/remove-project/{projectId}/{userId}")
+    public Result<?> removeProject(@PathVariable Long projectId, @PathVariable Long userId) {
+        return Result.judge(projectService.removeProject(projectId,userId));
+    }
+
 
 
 }

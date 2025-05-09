@@ -170,5 +170,13 @@ public interface ProjectService extends IService<Project> {
      * @return 是否成功
      */
     boolean quitProject(Long projectId);
+
+    /**
+     * 教师移除项目成员
+     * @param projectId 项目id
+     * @param userId 用户id
+     * @return 是否成功
+     */
+    boolean removeProject(Long projectId, Long userId);
 }
 

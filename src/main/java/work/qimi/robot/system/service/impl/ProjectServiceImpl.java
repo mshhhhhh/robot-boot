@@ -693,5 +693,25 @@ public class ProjectServiceImpl extends ServiceImpl<ProjectMapper, Project> impl
         return userProjectService.remove(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId).eq(UserProject::getProjectId, projectId));
 
     }
+
+    /**
+     * 教师移除项目成员
+     *
+     * @param projectId 项目id
+     * @param userId    用户id
+     * @return 是否成功
+     */
+    @Override
+    public boolean removeProject(Long projectId, Long userId) {
+        Project project = this.getById(projectId);
+
+        if (project.getStatus() != 0) {
+            throw new BusinessException("项目已开始,无法移除");
+        }
+
+        return userProjectService.remove(new LambdaQueryWrapper<UserProject>().eq(UserProject::getUserId, userId).eq(UserProject::getProjectId, projectId));
+
+
+    }
 }
 
