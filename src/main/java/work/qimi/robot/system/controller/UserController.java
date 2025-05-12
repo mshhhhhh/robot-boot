@@ -115,7 +115,7 @@ public class UserController {
     }
 
     @Operation(summary = "修改用户状态")
-    @PatchMapping(value = "/{userId}/status")
+    @PostMapping(value = "/{userId}/status")
 //    @Log(value = "修改用户状态", module = LogModuleEnum.USER)
     public Result<Void> updateUserStatus(
             @Parameter(description = "用户ID") @PathVariable Long userId,
